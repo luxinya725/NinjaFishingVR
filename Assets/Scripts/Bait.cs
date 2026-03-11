@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 public class Bait : MonoBehaviour
 {
-    [Header("Race Settings")]
-    public int fishToSpawn = 4;
-    public float spawnRadius = 5f;
+    [Header("Attraction Settings")]
+    public float attractionRadius = 8f;
+    public int maxFishToAttract = 3; // Only attract this many fish at once
     
     private FishRaceManager raceManager;
     private bool raceOver = false;
@@ -13,34 +13,50 @@ public class Bait : MonoBehaviour
 
     void Start()
     {
-        // Find the manager in the scene
         raceManager = FindObjectOfType<FishRaceManager>();
-        
-        // In a real game, you'd call this when the bait hits the water. 
-        // For testing, we start the race immediately when the bait spawns!
-        StartFishing(); 
+        AttractNearbyFish();
     }
 
-    public void StartFishing()
+    public void AttractNearbyFish()
     {
         raceOver = false;
         activeCompetitors.Clear();
-        
-        // Tell the manager to spawn fish around us
-        if (raceManager != null)
+
+        if (raceManager == null) return;
+
+        // Check every fish in the lake
+        foreach (FishCompetitor fish in raceManager.allActiveFish)
         {
-            activeCompetitors = raceManager.SpawnCompetitors(this, fishToSpawn, spawnRadius);
+            // Make sure the fish isn't already racing for another bait
+            if (fish.currentState == FishCompetitor.FishState.Idle) 
+            {
+                // Calculate how far away the fish is
+                float distanceToBait = Vector3.Distance(transform.position, fish.transform.position);
+
+                // If it's inside our radius, add it to the race!
+                if (distanceToBait <= attractionRadius)
+                {
+                    activeCompetitors.Add(fish);
+                    fish.StartRace(this);
+
+                    // Stop checking if we've reached our maximum allowed competitors
+                    if (activeCompetitors.Count >= maxFishToAttract)
+                    {
+                        break; 
+                    }
+                }
+            }
         }
     }
 
     public void DeclareWinner(FishCompetitor winner)
     {
-        if (raceOver) return; // Prevents ties
+        if (raceOver) return;
 
         raceOver = true;
-        Debug.Log($"<color=green>HOOKED! {winner.myData.fishName} won the race!</color>");
+        Debug.Log($"Hooked! {winner.myData.fishName} won!");
 
-        // Clean up the losers
+        // Tell the losers to go back to wandering
         foreach (FishCompetitor fish in activeCompetitors)
         {
             if (fish != winner && fish != null)
@@ -50,8 +66,9 @@ public class Bait : MonoBehaviour
         }
         
         activeCompetitors.Clear();
-        
-        // Parent the winning fish to the bait so it dangles from your line
         winner.transform.SetParent(this.transform);
+        
+        // Optional: Remove the winner from the lake's master list so it doesn't get counted anymore
+        raceManager.allActiveFish.Remove(winner);
     }
 }

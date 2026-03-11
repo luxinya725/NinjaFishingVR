@@ -700,6 +700,9 @@ MonoBehaviour:
   allAvailableFish:
   - {fileID: 11400000, guid: cfb2c7f1def064349a4c14f302c986fb, type: 2}
   - {fileID: 11400000, guid: 444302486ba087b479196919a5572308, type: 2}
+  totalFishInLake: 10
+  lakeRadius: 25
+  allActiveFish: []
 --- !u!4 &1396613579
 Transform:
   m_ObjectHideFlags: 0
@@ -874,8 +877,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c480dc1838c3e1542b3c1ef4475bb0b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bait
-  fishToSpawn: 5
-  spawnRadius: 20
+  attractionRadius: 8
+  maxFishToAttract: 3
 --- !u!1 &2102629066
 GameObject:
   m_ObjectHideFlags: 0

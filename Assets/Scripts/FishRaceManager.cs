@@ -3,54 +3,36 @@ using System.Collections.Generic;
 
 public class FishRaceManager : MonoBehaviour
 {
-    [Header("Fish Database")]
+    [Header("Lake Settings")]
     public List<FishData> allAvailableFish;
+    public int totalFishInLake = 30;
+    public float lakeRadius = 25f; // How big the spawn area is
 
-    // Called by the Bait
-    public List<FishCompetitor> SpawnCompetitors(Bait bait, int amount, float radius)
+    // The master list of every fish in the scene
+    [HideInInspector] 
+    public List<FishCompetitor> allActiveFish = new List<FishCompetitor>();
+
+    void Start()
     {
-        List<FishCompetitor> spawnedFish = new List<FishCompetitor>();
-
-        for (int i = 0; i < amount; i++)
-        {
-            FishData chosenFishData = ChooseRandomFishByWeight();
-            if (chosenFishData == null || chosenFishData.fishPrefab == null) continue;
-
-            // Calculate a random point exactly on the edge of the circle
-            Vector2 randomCirclePoint = Random.insideUnitCircle.normalized * radius;
-            Vector3 spawnPos = bait.transform.position + new Vector3(randomCirclePoint.x, 0, randomCirclePoint.y);
-
-            // Spawn the fish
-            GameObject newFishObj = Instantiate(chosenFishData.fishPrefab, spawnPos, Quaternion.identity);
-            FishCompetitor competitorScript = newFishObj.GetComponent<FishCompetitor>();
-
-            // Start the race for this specific fish
-            competitorScript.StartRace(bait, chosenFishData);
-            spawnedFish.Add(competitorScript);
-        }
-
-        return spawnedFish;
+        PopulateLake();
     }
 
-    private FishData ChooseRandomFishByWeight()
+    private void PopulateLake()
     {
-        float totalWeight = 0;
-        foreach (FishData fish in allAvailableFish)
+        for (int i = 0; i < totalFishInLake; i++)
         {
-            totalWeight += fish.spawnWeight;
-        }
+            FishData chosenData = allAvailableFish[Random.Range(0, allAvailableFish.Count)];
+            
+            // Pick a random spot in the lake
+            Vector2 randomSpot = Random.insideUnitCircle * lakeRadius;
+            Vector3 spawnPos = transform.position + new Vector3(randomSpot.x, 0, randomSpot.y);
 
-        float randomRoll = Random.Range(0, totalWeight);
-
-        foreach (FishData fish in allAvailableFish)
-        {
-            randomRoll -= fish.spawnWeight;
-            if (randomRoll <= 0)
-            {
-                return fish;
-            }
+            GameObject newFish = Instantiate(chosenData.fishPrefab, spawnPos, Quaternion.identity);
+            FishCompetitor fishScript = newFish.GetComponent<FishCompetitor>();
+            
+            // Initialize the fish but don't start a race!
+            fishScript.InitializeIdle(chosenData, this);
+            allActiveFish.Add(fishScript);
         }
-        
-        return allAvailableFish[0]; // Fallback
     }
 }
