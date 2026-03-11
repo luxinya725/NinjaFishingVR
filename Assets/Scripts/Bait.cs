@@ -1,79 +1,94 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+[RequireComponent(typeof(Rigidbody))]
 public class Bait : MonoBehaviour
 {
     [Header("Attraction Settings")]
     public float attractionRadius = 8f;
-    public int maxFishToAttract = 3; // Only attract this many fish at once
-    public float attractionCheckInterval = 0.25f;
+    public int maxFishToAttract = 3;
     
     private FishRaceManager raceManager;
     private bool raceOver = false;
+    private bool isInWater = false;
     private List<FishCompetitor> activeCompetitors = new List<FishCompetitor>();
-    private FishCompetitor hookedFish;
-    private float nextAttractionCheckTime;
+    private FishCompetitor caughtFish; // Tracks the fish currently on the hook
 
     void Start()
     {
-        TryFindRaceManager();
-        nextAttractionCheckTime = Time.time;
+        // Modern, faster Unity method for finding the manager
+        raceManager = Object.FindAnyObjectByType<FishRaceManager>();
     }
 
-    void Update()
+    void OnTriggerEnter(Collider other)
     {
-        if (raceOver || hookedFish != null)
+        // Triggers only when hitting the water for the first time
+        if (!isInWater && other.CompareTag("water"))
         {
-            return;
-        }
+            isInWater = true;
+            
+            Rigidbody rb = GetComponent<Rigidbody>();
+            rb.linearDamping = 5f; // Slow the bobber down so it floats
 
-        if (Time.time < nextAttractionCheckTime)
+            Debug.Log("Splash! Attracting fish...");
+            AttractNearbyFish();
+        }
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        // Triggers when the bait gets pulled out of the water
+        if (other.CompareTag("water"))
         {
-            return;
-        }
+            isInWater = false;
+            raceOver = false;
+            
+            // Reset the physics so it throws normally next time
+            Rigidbody rb = GetComponent<Rigidbody>();
+            rb.linearDamping = 0f; 
 
-        nextAttractionCheckTime = Time.time + attractionCheckInterval;
-        AttractNearbyFish();
+            Debug.Log("Bait left the water! Resetting...");
+
+            // 1. If fish were racing but hadn't won yet, tell them to stop and go back to wandering
+            foreach (FishCompetitor fish in activeCompetitors)
+            {
+                if (fish != null) 
+                {
+                    fish.OnLoseRace();
+                }
+            }
+            activeCompetitors.Clear();
+
+            // 2. If we actually caught a fish, clear it from the hook
+            if (caughtFish != null)
+            {
+                // Here is where you would normally add it to your inventory or score!
+                // For now, we just destroy the 3D model to clear the hook.
+                Destroy(caughtFish.gameObject);
+                caughtFish = null;
+            }
+        }
     }
 
     public void AttractNearbyFish()
     {
-        if (raceOver || hookedFish != null)
-        {
-            return;
-        }
+        raceOver = false;
+        activeCompetitors.Clear();
 
-        if (!TryFindRaceManager())
-        {
-            return;
-        }
+        if (raceManager == null) return;
 
-        activeCompetitors.RemoveAll(fish => fish == null || !fish.IsTargeting(this));
-
-        // Check every fish in the lake
         foreach (FishCompetitor fish in raceManager.allActiveFish)
         {
-            if (fish == null || activeCompetitors.Count >= maxFishToAttract)
-            {
-                continue;
-            }
-
-            if (activeCompetitors.Contains(fish))
-            {
-                continue;
-            }
-
-            // Make sure the fish isn't already racing for another bait
             if (fish.currentState == FishCompetitor.FishState.Idle) 
             {
-                // Calculate how far away the fish is
                 float distanceToBait = Vector3.Distance(transform.position, fish.transform.position);
 
-                // If it's inside our radius, add it to the race!
                 if (distanceToBait <= attractionRadius)
                 {
                     activeCompetitors.Add(fish);
                     fish.StartRace(this);
+
+                    if (activeCompetitors.Count >= maxFishToAttract) break; 
                 }
             }
         }
@@ -81,66 +96,31 @@ public class Bait : MonoBehaviour
 
     public void DeclareWinner(FishCompetitor winner)
     {
-        if (raceOver || winner == null) return;
-
+        if (raceOver) return;
         raceOver = true;
-        hookedFish = winner;
+        
         Debug.Log($"Hooked! {winner.myData.fishName} won!");
 
         // Tell the losers to go back to wandering
         foreach (FishCompetitor fish in activeCompetitors)
         {
-            if (fish != winner && fish != null)
+            if (fish != winner && fish != null) 
             {
                 fish.OnLoseRace();
             }
         }
         
         activeCompetitors.Clear();
-        winner.transform.SetParent(this.transform, true);
         
-        // Optional: Remove the winner from the lake's master list so it doesn't get counted anymore
-        if (raceManager != null)
-        {
-            raceManager.allActiveFish.Remove(winner);
-        }
-    }
+        // Remove the winner from the lake's active population
+        raceManager.allActiveFish.Remove(winner);
 
-    void OnDisable()
-    {
-        ReleaseActiveCompetitors();
-    }
-
-    void OnDestroy()
-    {
-        ReleaseActiveCompetitors();
-    }
-
-    private bool TryFindRaceManager()
-    {
-        if (raceManager == null)
-        {
-            raceManager = FindObjectOfType<FishRaceManager>();
-        }
-
-        return raceManager != null;
-    }
-
-    private void ReleaseActiveCompetitors()
-    {
-        if (raceOver || hookedFish != null)
-        {
-            return;
-        }
-
-        foreach (FishCompetitor fish in activeCompetitors)
-        {
-            if (fish != null && fish.IsTargeting(this))
-            {
-                fish.OnLoseRace();
-            }
-        }
-
-        activeCompetitors.Clear();
+        // Officially catch the fish and snap it to the hook
+        winner.OnCaught(); 
+        winner.transform.SetParent(this.transform); 
+        winner.transform.localPosition = Vector3.zero; 
+        
+        // Remember who we caught so we can destroy/collect it when exiting the water
+        caughtFish = winner; 
     }
 }
