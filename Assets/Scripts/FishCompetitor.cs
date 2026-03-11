@@ -34,8 +34,14 @@ public class FishCompetitor : MonoBehaviour
         {
             WanderAroundLake();
         }
-        else if (currentState == FishState.Racing && targetBait != null)
+        else if (currentState == FishState.Racing)
         {
+            if (targetBait == null)
+            {
+                OnLoseRace();
+                return;
+            }
+
             SwimToBait();
         }
     }
@@ -77,5 +83,10 @@ public class FishCompetitor : MonoBehaviour
         targetBait = null;
         currentState = FishState.Idle;
         PickNewWanderTarget();
+    }
+
+    public bool IsTargeting(Bait bait)
+    {
+        return targetBait == bait;
     }
 }   

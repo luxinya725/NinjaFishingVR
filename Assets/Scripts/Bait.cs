@@ -6,27 +6,63 @@ public class Bait : MonoBehaviour
     [Header("Attraction Settings")]
     public float attractionRadius = 8f;
     public int maxFishToAttract = 3; // Only attract this many fish at once
+    public float attractionCheckInterval = 0.25f;
     
     private FishRaceManager raceManager;
     private bool raceOver = false;
     private List<FishCompetitor> activeCompetitors = new List<FishCompetitor>();
+    private FishCompetitor hookedFish;
+    private float nextAttractionCheckTime;
 
     void Start()
     {
-        raceManager = FindObjectOfType<FishRaceManager>();
+        TryFindRaceManager();
+        nextAttractionCheckTime = Time.time;
+    }
+
+    void Update()
+    {
+        if (raceOver || hookedFish != null)
+        {
+            return;
+        }
+
+        if (Time.time < nextAttractionCheckTime)
+        {
+            return;
+        }
+
+        nextAttractionCheckTime = Time.time + attractionCheckInterval;
         AttractNearbyFish();
     }
 
     public void AttractNearbyFish()
     {
-        raceOver = false;
-        activeCompetitors.Clear();
+        if (raceOver || hookedFish != null)
+        {
+            return;
+        }
 
-        if (raceManager == null) return;
+        if (!TryFindRaceManager())
+        {
+            return;
+        }
+
+        activeCompetitors.RemoveAll(fish => fish == null || !fish.IsTargeting(this));
 
         // Check every fish in the lake
         foreach (FishCompetitor fish in raceManager.allActiveFish)
         {
+            if (fish == null || activeCompetitors.Count >= maxFishToAttract)
+            {
+                continue;
+            }
+
+            if (activeCompetitors.Contains(fish))
+            {
+                continue;
+            }
+
             // Make sure the fish isn't already racing for another bait
             if (fish.currentState == FishCompetitor.FishState.Idle) 
             {
@@ -38,12 +74,6 @@ public class Bait : MonoBehaviour
                 {
                     activeCompetitors.Add(fish);
                     fish.StartRace(this);
-
-                    // Stop checking if we've reached our maximum allowed competitors
-                    if (activeCompetitors.Count >= maxFishToAttract)
-                    {
-                        break; 
-                    }
                 }
             }
         }
@@ -51,9 +81,10 @@ public class Bait : MonoBehaviour
 
     public void DeclareWinner(FishCompetitor winner)
     {
-        if (raceOver) return;
+        if (raceOver || winner == null) return;
 
         raceOver = true;
+        hookedFish = winner;
         Debug.Log($"Hooked! {winner.myData.fishName} won!");
 
         // Tell the losers to go back to wandering
@@ -66,9 +97,50 @@ public class Bait : MonoBehaviour
         }
         
         activeCompetitors.Clear();
-        winner.transform.SetParent(this.transform);
+        winner.transform.SetParent(this.transform, true);
         
         // Optional: Remove the winner from the lake's master list so it doesn't get counted anymore
-        raceManager.allActiveFish.Remove(winner);
+        if (raceManager != null)
+        {
+            raceManager.allActiveFish.Remove(winner);
+        }
+    }
+
+    void OnDisable()
+    {
+        ReleaseActiveCompetitors();
+    }
+
+    void OnDestroy()
+    {
+        ReleaseActiveCompetitors();
+    }
+
+    private bool TryFindRaceManager()
+    {
+        if (raceManager == null)
+        {
+            raceManager = FindObjectOfType<FishRaceManager>();
+        }
+
+        return raceManager != null;
+    }
+
+    private void ReleaseActiveCompetitors()
+    {
+        if (raceOver || hookedFish != null)
+        {
+            return;
+        }
+
+        foreach (FishCompetitor fish in activeCompetitors)
+        {
+            if (fish != null && fish.IsTargeting(this))
+            {
+                fish.OnLoseRace();
+            }
+        }
+
+        activeCompetitors.Clear();
     }
 }
