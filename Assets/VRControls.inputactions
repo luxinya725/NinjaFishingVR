@@ -1,0 +1,55 @@
+{
+    "version": 1,
+    "name": "VRControls",
+    "maps": [
+        {
+            "name": "XR",
+            "id": "39d6f190-72d0-4540-8d96-d9044f849c05",
+            "actions": [
+                {
+                    "name": "ReelStick",
+                    "type": "Value",
+                    "id": "3036aaa1-4b7c-4132-9b21-99480807cba2",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "ReelRelease",
+                    "type": "Button",
+                    "id": "22c476c4-66de-46c5-8193-665ec8fd2393",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "b84dde60-a253-427b-86b2-5b9dd5b7bbc2",
+                    "path": "<XRController>{RightHand}/thumbstick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ReelStick",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "23e567f4-0c7c-4f0c-a3cd-1c3977110dd8",
+                    "path": "<XRController>{RightHand}/{GripButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ReelRelease",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
