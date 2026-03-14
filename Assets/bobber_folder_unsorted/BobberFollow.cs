@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class BobberLine : MonoBehaviour
 {
     public Transform rodTip;
+    public Rigidbody bobber;
 
     [Header("Line")]
     public float lineLength = 5f;
@@ -26,16 +27,13 @@ public class BobberLine : MonoBehaviour
     public InputActionProperty reelReleaseAction;
     public InputActionProperty reelStickAction;
 
-    Rigidbody rb;
     Vector3 lastRodTipPos;
 
     void Start()
     {
-        rb = GetComponent<Rigidbody>();
-
-        rb.useGravity = true;
-        rb.linearDamping = 1.2f;
-        rb.angularDamping = 10f;
+        bobber.useGravity = true;
+        bobber.linearDamping = 1.2f;
+        bobber.angularDamping = 10f;
 
         lastRodTipPos = rodTip.position;
     }
@@ -48,7 +46,7 @@ public class BobberLine : MonoBehaviour
         // casting impulse
         if (rodVelocity.magnitude > castVelocityThreshold)
         {
-            rb.linearVelocity += rodVelocity * castMultiplier;
+            bobber.linearVelocity += rodVelocity * castMultiplier;
         }
 
         HandleSlack();
@@ -81,15 +79,15 @@ public class BobberLine : MonoBehaviour
 
         Vector3 tensionForce = stretch * tensionStrength * -dir;
 
-        rb.AddForce(tensionForce);
+        bobber.AddForce(tensionForce);
 
-        float velocityAlongLine = Vector3.Dot(rb.linearVelocity, dir);
-        rb.AddForce(tensionDamping * velocityAlongLine * -dir);
+        float velocityAlongLine = Vector3.Dot(bobber.linearVelocity, dir);
+        bobber.AddForce(tensionDamping * velocityAlongLine * -dir);
 
         if (!reelReleased)
         {
-            Vector3 sidewaysVel = rb.linearVelocity - Vector3.Project(rb.linearVelocity, dir);
-            rb.linearVelocity -= sidewaysVel * 0.2f;
+            Vector3 sidewaysVel = bobber.linearVelocity - Vector3.Project(bobber.linearVelocity, dir);
+            bobber.linearVelocity -= sidewaysVel * 0.2f;
         }
     }
 

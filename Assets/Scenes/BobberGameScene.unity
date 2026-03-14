@@ -712,6 +712,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1964964508}
     - target: {fileID: 688534032131431552, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 688534032131431552, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
       propertyPath: minLength
       value: -1
       objectReference: {fileID: 0}
@@ -799,11 +803,17 @@ PrefabInstance:
       propertyPath: m_AngularDamping
       value: 0.5
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 688534032131431552, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
+--- !u!54 &773159425 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 8448189500737546700, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
+  m_PrefabInstance: {fileID: 773159424}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &859882106 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3475118261464492563, guid: 9f3369e30fbd31f4bb596b1a99babe83, type: 3}
@@ -1043,8 +1053,63 @@ PrefabInstance:
     - {fileID: 2744891225078372740, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4497325014573758251, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1487758478}
   m_SourcePrefab: {fileID: 100100000, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+--- !u!1 &1487758477 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4497325014573758251, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+  m_PrefabInstance: {fileID: 1487758476}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1487758478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487758477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d858c08d504d6c42930f2181c4c1742, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  rodTip: {fileID: 1964964508}
+  bobber: {fileID: 773159425}
+  lineLength: 10
+  tensionStrength: 20
+  tensionDamping: 6
+  castVelocityThreshold: 5
+  castMultiplier: 0.2
+  reelSpeed: 10
+  minLength: -1
+  maxLength: 8
+  reelReleased: 0
+  reelReleaseAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Reel Release
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: a13195b8-112e-461f-bbd2-73b206110915
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  reelStickAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Reel Stick
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 78783e85-5bb6-4ed8-a2ab-7031b1993850
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
 --- !u!1001 &1581709876
 PrefabInstance:
   m_ObjectHideFlags: 0
