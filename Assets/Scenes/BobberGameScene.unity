@@ -1005,6 +1005,38 @@ PrefabInstance:
       propertyPath: bobber
       value: 
       objectReference: {fileID: 1362208938}
+    - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: fishingRod
+      value: 
+      objectReference: {fileID: 1487758478}
+    - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: ropeColorMap.key0.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: ropeColorMap.key0.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: ropeColorMap.key0.r
+      value: 0.64769757
+      objectReference: {fileID: 0}
+    - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: ropeColorMap.key1.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: ropeColorMap.key1.g
+      value: 0.23511355
+      objectReference: {fileID: 0}
+    - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: ropeColorMap.key1.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: ropeColorMap.m_Mode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -1078,16 +1110,12 @@ MonoBehaviour:
   rodTip: {fileID: 1964964508}
   bobber: {fileID: 773159425}
   lineLength: 10
-  tensionStrength: 20
-  tensionDamping: 6
-  castVelocityThreshold: 5
-  castMultiplier: 0.2
-  reelSpeed: 10
-  minLength: -1
-  maxLength: 8
+  reelSpeed: 2
+  minLength: 0
+  maxLength: 15
   reelReleased: 0
   reelReleaseAction:
-    m_UseReference: 0
+    m_UseReference: 1
     m_Action:
       m_Name: Reel Release
       m_Type: 0
@@ -1097,9 +1125,9 @@ MonoBehaviour:
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
-    m_Reference: {fileID: 0}
+    m_Reference: {fileID: -9121651348960833617, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
   reelStickAction:
-    m_UseReference: 0
+    m_UseReference: 1
     m_Action:
       m_Name: Reel Stick
       m_Type: 0
@@ -1109,7 +1137,41 @@ MonoBehaviour:
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
-    m_Reference: {fileID: 0}
+    m_Reference: {fileID: 9145271342325753257, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
+  castPowerCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: -0.0032907606
+      outSlope: -0.0032907606
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.13373114
+    - serializedVersion: 3
+      time: 11.442533
+      value: 1.0852506
+      inSlope: 0.24480811
+      outSlope: 0.24480811
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.83622783
+    - serializedVersion: 3
+      time: 15.086405
+      value: 4.0384154
+      inSlope: 0.6325399
+      outSlope: 0.6325399
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.2574272
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceCorrection: 0.2
 --- !u!1001 &1581709876
 PrefabInstance:
   m_ObjectHideFlags: 0
