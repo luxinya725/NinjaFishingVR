@@ -18,7 +18,7 @@ public class FishingLine : MonoBehaviour
         mat = GetComponent<Renderer>().material;
     }
 
-    void Update()
+    void LateUpdate()
     {
         float realLength = (bobber.position - rodTip.position).magnitude;
         float ratio = realLength / fishingRod.lineLength;

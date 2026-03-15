@@ -6,11 +6,14 @@ public class RodLogic : MonoBehaviour
     public Transform rodTip;
     public Rigidbody bobber;
 
+    public Transform spool;
+
     [Header("Line")]
     public float lineLength = 5f;
 
     [Header("Reel")]
     public float reelSpeed = 10f;
+    public float reelRotateAnimSpeed = 10f;
     public float minLength = 0.01f;
     public float maxLength = 20f;
 
@@ -25,6 +28,8 @@ public class RodLogic : MonoBehaviour
 
     Vector3 lastRodTipPos;
 
+    float prevLength;
+
     void Start()
     {
         bobber.useGravity = true;
@@ -36,7 +41,6 @@ public class RodLogic : MonoBehaviour
 
     void FixedUpdate()
     {
-
         // Vector3 rodToBobber = (bobber.position - rodTip.position).normalized;
         // float alignment = Vector3.Dot(rodVelocity, rodToBobber);
 
@@ -61,7 +65,6 @@ public class RodLogic : MonoBehaviour
 
         if (reelReleased)
         {
-            // line can freely extend
             if (dist > lineLength)
                 lineLength = Mathf.Min(dist, maxLength);
         }
@@ -100,6 +103,11 @@ public class RodLogic : MonoBehaviour
 
         lineLength += stick.y * reelSpeed * Time.deltaTime;
         lineLength = Mathf.Clamp(lineLength, minLength, maxLength);
+
+
+        float delta = lineLength - prevLength;
+        prevLength = lineLength;
+        spool.Rotate(0f, 0f, delta * reelRotateAnimSpeed);
     }
 
     void OnEnable()
