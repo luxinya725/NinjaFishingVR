@@ -88,10 +88,12 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 8574412962073106934, guid: 9d04d5317d58f3643b677935eb130a1a, type: 2}
     instantiationMode: 1
-  - dependency: {fileID: 919132149155446097, guid: e1ce054be31c09b428101191fbec1b3c, type: 3}
+  - dependency: {fileID: 2800000, guid: 3bf22c3e5f9b9ea4a9bcf54af6eb7cd0, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 11400000, guid: b70436d1194084b4b8076db2e3691e8b, type: 2}
     instantiationMode: 1
+  - dependency: {fileID: 919132149155446097, guid: cc7de4b047c3d03408a0bd0ac7a44ed7, type: 3}
+    instantiationMode: 0
   - dependency: {fileID: 15600000, guid: 740b35aec239ba141bc63384c347c01b, type: 2}
     instantiationMode: 1
   - dependency: {fileID: 7850428070620968522, guid: c44cf54d252110c4ba162c6a5f22c3e8, type: 3}

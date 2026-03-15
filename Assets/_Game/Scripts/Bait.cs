@@ -17,13 +17,13 @@ public class Bait : MonoBehaviour
     void Start()
     {
         // Modern, faster Unity method for finding the manager
-        raceManager = Object.FindAnyObjectByType<FishRaceManager>();
+        raceManager = FindAnyObjectByType<FishRaceManager>();
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision other)
     {
         // Triggers only when hitting the water for the first time
-        if (!isInWater && other.CompareTag("water"))
+        if (!isInWater && other.gameObject.CompareTag("water"))
         {
             isInWater = true;
             
@@ -35,10 +35,10 @@ public class Bait : MonoBehaviour
         }
     }
 
-    void OnTriggerExit(Collider other)
+    private void OnCollisionExit(Collision other)
     {
         // Triggers when the bait gets pulled out of the water
-        if (other.CompareTag("water"))
+        if (other.gameObject.CompareTag("water"))
         {
             isInWater = false;
             raceOver = false;
@@ -52,7 +52,7 @@ public class Bait : MonoBehaviour
             // 1. If fish were racing but hadn't won yet, tell them to stop and go back to wandering
             foreach (FishCompetitor fish in activeCompetitors)
             {
-                if (fish != null) 
+                if (fish != null)
                 {
                     fish.OnLoseRace();
                 }
