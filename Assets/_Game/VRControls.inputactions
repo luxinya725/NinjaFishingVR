@@ -40,7 +40,7 @@
                 {
                     "name": "",
                     "id": "23e567f4-0c7c-4f0c-a3cd-1c3977110dd8",
-                    "path": "<XRController>{RightHand}/{GripButton}",
+                    "path": "<XRController>{RightHand}/{TriggerButton}",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
