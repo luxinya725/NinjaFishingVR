@@ -1,13 +1,22 @@
 using UnityEngine;
 using System.Collections.Generic;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
 
 [RequireComponent(typeof(Rigidbody))]
 public class Bait : MonoBehaviour
 {
     [Header("Attraction Settings")]
     public float attractionRadius = 8f;
+    public float biteRadius = 2f;
     public int maxFishToAttract = 3;
-    
+
+    // TODO: Dummy exposed property that can be used to start the
+    //  hook sequence.
+    public bool hooked = false;
+
     private FishRaceManager raceManager;
     private bool raceOver = false;
     private bool isInWater = false;
@@ -66,6 +75,7 @@ public class Bait : MonoBehaviour
                 // For now, we just destroy the 3D model to clear the hook.
                 Destroy(caughtFish.gameObject);
                 caughtFish = null;
+                hooked = false;
             }
         }
     }
@@ -98,7 +108,8 @@ public class Bait : MonoBehaviour
     {
         if (raceOver) return;
         raceOver = true;
-        
+
+        hooked = true;
         Debug.Log($"Hooked! {winner.myData.fishName} won!");
 
         // Tell the losers to go back to wandering
@@ -123,4 +134,20 @@ public class Bait : MonoBehaviour
         // Remember who we caught so we can destroy/collect it when exiting the water
         caughtFish = winner; 
     }
+
+    // GIZMO DRAWING - only visible in scene view
+#if UNITY_EDITOR
+    void OnDrawGizmosSelected()
+    {
+        Vector2 origin = transform.position;
+
+        // Draw attraction radius
+        Handles.color = Color.red;
+        Handles.DrawWireDisc(origin, Vector3.up, attractionRadius);
+
+        // Draw bite radius
+        Handles.color = Color.green;
+        Handles.DrawWireDisc(origin, Vector3.up, biteRadius);
+    }
+#endif
 }
