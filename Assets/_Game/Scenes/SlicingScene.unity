@@ -746,7 +746,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcf25bd21cbf64bc2af7f96954bf3b21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
-  fishPrefab: {fileID: 5681111530473045537, guid: 3c6694684a189457389e4ca1ce69b9cf, type: 3}
+  fishPrefab: {fileID: 7850428070620968522, guid: c44cf54d252110c4ba162c6a5f22c3e8, type: 3}
   minInterval: 1
   maxInterval: 3
   minSpawnCount: 1
