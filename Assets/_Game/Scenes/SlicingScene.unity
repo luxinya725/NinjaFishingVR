@@ -753,6 +753,7 @@ MonoBehaviour:
   maxSpawnCount: 3
   upForce: 5
   sideForce: 2
+  slicingTargetScale: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!4 &1553535123
 Transform:
   m_ObjectHideFlags: 0

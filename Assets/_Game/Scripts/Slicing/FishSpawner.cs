@@ -13,6 +13,8 @@ public class FishSpawner : MonoBehaviour
   public float upForce = 5f;
   public float sideForce = 2f;
 
+  public Vector3 slicingTargetScale = new Vector3(0.5f, 0.5f, 0.5f);
+
   private float timer;
   private float nextSpawnTime;
 
@@ -53,6 +55,8 @@ public class FishSpawner : MonoBehaviour
   void SpawnSingleFish()
   {
     GameObject newFish = Instantiate(fishPrefab, transform.position, Random.rotation);
+
+    newFish.transform.localScale = slicingTargetScale;
 
     Rigidbody rb = newFish.GetComponent<Rigidbody>();
     if (rb != null)
