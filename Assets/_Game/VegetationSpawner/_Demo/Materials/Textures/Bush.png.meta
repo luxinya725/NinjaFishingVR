@@ -119,5 +119,5 @@ AssetOrigin:
   productId: 177192
   packageName: Vegetation Spawner
   packageVersion: 1.1.0
-  assetPath: Assets/VegetationSpawner/_Demo/Materials/Textures/Bush.png
+  assetPath: Assets/_Game/VegetationSpawner/_Demo/Materials/Textures/Bush.png
   uploadId: 712351
