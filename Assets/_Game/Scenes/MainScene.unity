@@ -738,7 +738,7 @@ PrefabInstance:
       objectReference: {fileID: 1484808942}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.364
+      value: 15.761198
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalPosition.y
@@ -746,7 +746,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.759
+      value: 21.930428
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalRotation.w
@@ -817,8 +817,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -1293,7 +1293,8 @@ MonoBehaviour:
   biteRadius: 2
   maxFishToAttract: 3
   hooked: 0
-  hookTargetCircle: {fileID: 0}
+  hookTargetCircle: {fileID: -8679921383154817045, guid: f892a327688db594592da14314933410, type: 3}
+  instantiateHookCircleIfAssetReference: 1
   hookTargetRadius: 0.4
   hookTargetMaxOffset: 1.2
   progressFillPerSecondEasy: 0.5
@@ -1308,6 +1309,8 @@ MonoBehaviour:
   hookProgressSlider: {fileID: 0}
   hookProgressImage: {fileID: 0}
   maxFishSwimSpeedForDifficulty: 8
+  showHookDebugOverlay: 0
+  debugOverlayPosition: {x: 20, y: 20}
 --- !u!1 &1812224600
 GameObject:
   m_ObjectHideFlags: 0

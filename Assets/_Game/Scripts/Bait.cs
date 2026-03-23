@@ -21,6 +21,8 @@ public class Bait : MonoBehaviour
     [Header("Hook Minigame")]
     [Tooltip("Visual target the player tries to keep the bobber inside (Dimitra's glowing circle model).")]
     public Transform hookTargetCircle;
+    [Tooltip("If the assigned hook target circle is a prefab/asset, spawn a runtime instance so it can be shown in scene.")]
+    public bool instantiateHookCircleIfAssetReference = true;
     [Tooltip("Radius around the moving circle that counts as inside.")]
     public float hookTargetRadius = 0.4f;
     [Tooltip("How far the moving circle can drift from the hook start point.")]
@@ -48,6 +50,10 @@ public class Bait : MonoBehaviour
     public Image hookProgressImage;
     [Tooltip("Used to normalize swim speed into difficulty. Set close to your fastest fish speed.")]
     public float maxFishSwimSpeedForDifficulty = 8f;
+    [Header("Hook Minigame Debug")]
+    [Tooltip("Shows a simple runtime HUD with hook state, inside/outside, and progress for tuning.")]
+    public bool showHookDebugOverlay = false;
+    public Vector2 debugOverlayPosition = new Vector2(20f, 20f);
 
     private FishRaceManager raceManager;
     private bool raceOver = false;
@@ -66,15 +72,20 @@ public class Bait : MonoBehaviour
     private Vector3 hookCenterPosition;
     private Vector3 hookCirclePosition;
     private Vector3 circleDirection = Vector3.forward;
+    private bool lastBobberInsideCircle = false;
+    private float lastFishDifficulty = 0f;
+    private Transform activeHookTargetCircle;
 
     void Start()
     {
         // Modern, faster Unity method for finding the manager
         raceManager = FindAnyObjectByType<FishRaceManager>();
 
-        if (hookTargetCircle != null)
+        activeHookTargetCircle = ResolveHookTargetCircle();
+
+        if (activeHookTargetCircle != null)
         {
-            hookTargetCircle.gameObject.SetActive(false);
+            activeHookTargetCircle.gameObject.SetActive(false);
         }
 
         SetProgressVisual(0f);
@@ -220,6 +231,7 @@ public class Bait : MonoBehaviour
         directionTimer = 0f;
 
         float fishDifficulty = GetFishDifficulty(hookedWinner.myData);
+        lastFishDifficulty = fishDifficulty;
         activeFillPerSecond = Mathf.Lerp(progressFillPerSecondEasy, progressFillPerSecondHard, fishDifficulty);
         activeDrainPerSecond = Mathf.Lerp(progressDrainPerSecondEasy, progressDrainPerSecondHard, fishDifficulty);
         activeCircleSpeed = Mathf.Lerp(circleSpeedEasy, circleSpeedHard, fishDifficulty);
@@ -231,10 +243,19 @@ public class Bait : MonoBehaviour
             DespawnAllNonHookedFish();
         }
 
-        if (hookTargetCircle != null)
+        if (activeHookTargetCircle == null)
         {
-            hookTargetCircle.gameObject.SetActive(true);
-            hookTargetCircle.position = hookCirclePosition;
+            activeHookTargetCircle = ResolveHookTargetCircle();
+        }
+
+        if (activeHookTargetCircle != null)
+        {
+            activeHookTargetCircle.gameObject.SetActive(true);
+            activeHookTargetCircle.position = hookCirclePosition;
+        }
+        else
+        {
+            Debug.LogWarning("Hook minigame started without a visible target circle. Assign a scene object or prefab to hookTargetCircle.");
         }
 
         SetProgressVisual(hookProgress);
@@ -244,9 +265,9 @@ public class Bait : MonoBehaviour
     {
         hookMinigameActive = false;
 
-        if (hookTargetCircle != null)
+        if (activeHookTargetCircle != null)
         {
-            hookTargetCircle.gameObject.SetActive(false);
+            activeHookTargetCircle.gameObject.SetActive(false);
         }
 
         if (raceManager != null)
@@ -290,9 +311,9 @@ public class Bait : MonoBehaviour
 
         hookCirclePosition.y = transform.position.y;
 
-        if (hookTargetCircle != null)
+        if (activeHookTargetCircle != null)
         {
-            hookTargetCircle.position = hookCirclePosition;
+            activeHookTargetCircle.position = hookCirclePosition;
         }
     }
 
@@ -303,6 +324,7 @@ public class Bait : MonoBehaviour
             new Vector2(hookCirclePosition.x, hookCirclePosition.z));
 
         bool bobberInsideCircle = horizontalDistance <= hookTargetRadius;
+        lastBobberInsideCircle = bobberInsideCircle;
         float delta = (bobberInsideCircle ? activeFillPerSecond : -activeDrainPerSecond) * Time.deltaTime;
         hookProgress = Mathf.Clamp01(hookProgress + delta);
         SetProgressVisual(hookProgress);
@@ -310,12 +332,46 @@ public class Bait : MonoBehaviour
         if (hookProgress >= 1f)
         {
             fishWasCaught = true;
+            Debug.Log("Fish caught! Hook minigame complete.");
             EndHookMinigame(keepCaughtFish: true);
         }
         else if (hookProgress <= 0f)
         {
             fishWasCaught = false;
+            Debug.Log("Fish escaped! Hook minigame failed.");
             EndHookMinigame(keepCaughtFish: false);
+        }
+    }
+
+    private Transform ResolveHookTargetCircle()
+    {
+        if (hookTargetCircle == null)
+        {
+            return null;
+        }
+
+        GameObject sourceObject = hookTargetCircle.gameObject;
+        if (sourceObject.scene.IsValid())
+        {
+            return hookTargetCircle;
+        }
+
+        if (!instantiateHookCircleIfAssetReference)
+        {
+            Debug.LogWarning("hookTargetCircle is an asset reference, but instantiateHookCircleIfAssetReference is disabled.");
+            return null;
+        }
+
+        GameObject runtimeCircle = Instantiate(sourceObject, transform.position, Quaternion.identity);
+        runtimeCircle.name = sourceObject.name + " (Runtime)";
+        return runtimeCircle.transform;
+    }
+
+    private void OnDestroy()
+    {
+        if (activeHookTargetCircle != null && hookTargetCircle != null && activeHookTargetCircle != hookTargetCircle)
+        {
+            Destroy(activeHookTargetCircle.gameObject);
         }
     }
 
@@ -346,6 +402,11 @@ public class Bait : MonoBehaviour
             return 0.5f;
         }
 
+        if (fish.minigameDifficulty > 0f)
+        {
+            return Mathf.Clamp01(fish.minigameDifficulty);
+        }
+
         float speedT = Mathf.InverseLerp(0f, Mathf.Max(0.01f, maxFishSwimSpeedForDifficulty), fish.swimSpeed);
         float biteT = 1f - Mathf.Clamp01(fish.biteProbability);
         return Mathf.Clamp01((speedT + biteT) * 0.5f);
@@ -373,6 +434,33 @@ public class Bait : MonoBehaviour
         {
             hookProgressImage.fillAmount = progress01;
         }
+    }
+
+    private void OnGUI()
+    {
+        if (!showHookDebugOverlay)
+        {
+            return;
+        }
+
+        float x = debugOverlayPosition.x;
+        float y = debugOverlayPosition.y;
+        float lineHeight = 20f;
+
+        GUI.color = Color.white;
+        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Hook Active: {hookMinigameActive}");
+        y += lineHeight;
+        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Hooked: {hooked} | Caught: {fishWasCaught}");
+        y += lineHeight;
+
+        string zoneState = lastBobberInsideCircle ? "INSIDE" : "OUTSIDE";
+        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Bobber Zone: {zoneState}");
+        y += lineHeight;
+
+        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Progress: {hookProgress:0.00}");
+        y += lineHeight;
+
+        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Difficulty: {lastFishDifficulty:0.00}");
     }
 
     // GIZMO DRAWING - only visible in scene view
