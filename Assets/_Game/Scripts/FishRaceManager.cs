@@ -27,6 +27,8 @@ public class FishRaceManager : MonoBehaviour
 
     [HideInInspector] public List<FishCompetitor> allActiveFish = new List<FishCompetitor>();
 
+    private bool environmentSuspended = false;
+
     void Start()
     {
         // Start the gradual spawning process
@@ -48,6 +50,11 @@ public class FishRaceManager : MonoBehaviour
 
     public void SpawnSingleFish()
     {
+        if (environmentSuspended)
+        {
+            return;
+        }
+
         // 1. Use the weighted sampling instead of pure random
         FishData chosenData = ChooseRandomFishByWeight();
         if (chosenData == null || chosenData.fishPrefab == null) return;
@@ -89,6 +96,11 @@ public class FishRaceManager : MonoBehaviour
     // --- DESPAWN & REPLENISH ---
     private void EnvironmentTick()
     {
+        if (environmentSuspended)
+        {
+            return;
+        }
+
         // Iterate backwards when removing items from a list!
         for (int i = allActiveFish.Count - 1; i >= 0; i--)
         {
@@ -142,5 +154,10 @@ public class FishRaceManager : MonoBehaviour
         }
 
         return new Vector3(targetX, waterSurfaceY - 1f, targetZ); 
+    }
+
+    public void SetEnvironmentSuspended(bool suspended)
+    {
+        environmentSuspended = suspended;
     }
 }

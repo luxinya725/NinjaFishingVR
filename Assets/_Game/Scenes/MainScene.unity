@@ -141,7 +141,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &33992961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,7 +182,7 @@ Transform:
   m_GameObject: {fileID: 33992960}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.33906636, z: 0, w: 0.94076246}
-  m_LocalPosition: {x: 2.6717634, y: 10.25, z: 16.51859}
+  m_LocalPosition: {x: 3.9476871, y: 10.25, z: 18.058727}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1293,6 +1293,21 @@ MonoBehaviour:
   biteRadius: 2
   maxFishToAttract: 3
   hooked: 0
+  hookTargetCircle: {fileID: 0}
+  hookTargetRadius: 0.4
+  hookTargetMaxOffset: 1.2
+  progressFillPerSecondEasy: 0.5
+  progressFillPerSecondHard: 0.25
+  progressDrainPerSecondEasy: 0.3
+  progressDrainPerSecondHard: 0.65
+  circleSpeedEasy: 0.5
+  circleSpeedHard: 1.75
+  directionChangeIntervalEasy: 1.2
+  directionChangeIntervalHard: 0.35
+  startingMinigameProgress: 0.5
+  hookProgressSlider: {fileID: 0}
+  hookProgressImage: {fileID: 0}
+  maxFishSwimSpeedForDifficulty: 8
 --- !u!1 &1812224600
 GameObject:
   m_ObjectHideFlags: 0
