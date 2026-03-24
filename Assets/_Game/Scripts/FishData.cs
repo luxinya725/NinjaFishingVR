@@ -15,4 +15,8 @@ public class FishData : ScriptableObject
 
     [Tooltip("Chance of biting (0-1)")]
     public float biteProbability = 0.2f;
+
+    [Range(0f, 1f)]
+    [Tooltip("Hook minigame difficulty: 0 = easy, 1 = hard. If <= 0, Bait can infer difficulty from fish stats.")]
+    public float minigameDifficulty = 0f;
 }

@@ -92,7 +92,7 @@ public class FishCompetitor : MonoBehaviour
             if (Random.value < myData.biteProbability)
             {
                 targetBait.DeclareWinner(this);
-                Debug.Log("CAUGHT!");
+                Debug.Log("Fish hooked. Starting hook minigame.");
             }
             else
             {
