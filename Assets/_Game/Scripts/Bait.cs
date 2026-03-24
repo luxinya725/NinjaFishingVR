@@ -23,6 +23,8 @@ public class Bait : MonoBehaviour
     private List<FishCompetitor> activeCompetitors = new List<FishCompetitor>();
     private FishCompetitor caughtFish; // Tracks the fish currently on the hook
 
+    [SerializeField] private AudioClip splashSoundClip;
+
     void Start()
     {
         // Modern, faster Unity method for finding the manager
@@ -41,6 +43,9 @@ public class Bait : MonoBehaviour
 
             Debug.Log("Splash! Attracting fish...");
             AttractNearbyFish();
+
+            // Play sound effect
+            SoundFXManager.instance.PlaySoundFXClip(splashSoundClip, transform, 1f);
         }
     }
 
