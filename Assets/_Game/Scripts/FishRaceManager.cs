@@ -8,6 +8,8 @@ public class FishRaceManager : MonoBehaviour
     public List<FishData> allAvailableFish;
     public int totalFishInLake = 30;
     public float lakeRadius = 25f; 
+    [Tooltip("Optional center point for fish spawning (assign your boat transform). If left empty, this object's transform is used.")]
+    public Transform spawnCenter;
 
     [Header("Environment Settings")]
     [Tooltip("How often (in seconds) the lake checks for despawns")]
@@ -26,6 +28,8 @@ public class FishRaceManager : MonoBehaviour
     public float bottomClearance = 0.5f; 
 
     [HideInInspector] public List<FishCompetitor> allActiveFish = new List<FishCompetitor>();
+
+    private bool environmentSuspended = false;
 
     void Start()
     {
@@ -48,6 +52,11 @@ public class FishRaceManager : MonoBehaviour
 
     public void SpawnSingleFish()
     {
+        if (environmentSuspended)
+        {
+            return;
+        }
+
         // 1. Use the weighted sampling instead of pure random
         FishData chosenData = ChooseRandomFishByWeight();
         if (chosenData == null || chosenData.fishPrefab == null) return;
@@ -89,6 +98,11 @@ public class FishRaceManager : MonoBehaviour
     // --- DESPAWN & REPLENISH ---
     private void EnvironmentTick()
     {
+        if (environmentSuspended)
+        {
+            return;
+        }
+
         // Iterate backwards when removing items from a list!
         for (int i = allActiveFish.Count - 1; i >= 0; i--)
         {
@@ -123,24 +137,64 @@ public class FishRaceManager : MonoBehaviour
     // --- DEPTH RAYCASTING ---
     public Vector3 GetRandomUnderwaterPosition()
     {
-        Vector2 randomSpot = Random.insideUnitCircle * lakeRadius;
-        float targetX = transform.position.x + randomSpot.x;
-        float targetZ = transform.position.z + randomSpot.y;
-
-        Vector3 rayStart = new Vector3(targetX, waterSurfaceY + 50f, targetZ);
-        
-        if (Physics.Raycast(rayStart, Vector3.down, out RaycastHit hit, 100f, terrainLayer))
+        Vector3 centerPosition = spawnCenter != null ? spawnCenter.position : transform.position;
+        const int maxAttempts = 8;
+        for (int i = 0; i < maxAttempts; i++)
         {
-            float terrainY = hit.point.y;
-            float lowestPoint = terrainY + bottomClearance;
-            float highestPoint = waterSurfaceY - 0.5f; 
+            Vector2 randomSpot = Random.insideUnitCircle * lakeRadius;
+            float targetX = centerPosition.x + randomSpot.x;
+            float targetZ = centerPosition.z + randomSpot.y;
 
-            if (highestPoint > lowestPoint)
+            if (TryGetTerrainHeightAt(targetX, targetZ, out float terrainY))
             {
-                return new Vector3(targetX, Random.Range(lowestPoint, highestPoint), targetZ);
+                float lowestPoint = terrainY + bottomClearance;
+                float highestPoint = waterSurfaceY - 0.5f;
+
+                if (highestPoint > lowestPoint)
+                {
+                    return new Vector3(targetX, Random.Range(lowestPoint, highestPoint), targetZ);
+                }
+
+                // If there is no underwater room here, clamp to terrain clearance so we never spawn underground.
+                return new Vector3(targetX, lowestPoint, targetZ);
             }
         }
 
-        return new Vector3(targetX, waterSurfaceY - 1f, targetZ); 
+        float fallbackX = centerPosition.x;
+        float fallbackZ = centerPosition.z;
+        float fallbackY = waterSurfaceY - 1f;
+        if (TryGetTerrainHeightAt(fallbackX, fallbackZ, out float fallbackTerrainY))
+        {
+            fallbackY = Mathf.Max(fallbackY, fallbackTerrainY + bottomClearance);
+        }
+
+        return new Vector3(fallbackX, fallbackY, fallbackZ);
+    }
+
+    private bool TryGetTerrainHeightAt(float x, float z, out float terrainY)
+    {
+        int raycastMask = terrainLayer.value == 0 ? Physics.DefaultRaycastLayers : terrainLayer.value;
+        Vector3 rayStart = new Vector3(x, waterSurfaceY + 200f, z);
+
+        if (Physics.Raycast(rayStart, Vector3.down, out RaycastHit hit, 500f, raycastMask, QueryTriggerInteraction.Ignore))
+        {
+            terrainY = hit.point.y;
+            return true;
+        }
+
+        Terrain activeTerrain = Terrain.activeTerrain;
+        if (activeTerrain != null)
+        {
+            terrainY = activeTerrain.SampleHeight(new Vector3(x, 0f, z)) + activeTerrain.transform.position.y;
+            return true;
+        }
+
+        terrainY = waterSurfaceY - 2f;
+        return false;
+    }
+
+    public void SetEnvironmentSuspended(bool suspended)
+    {
+        environmentSuspended = suspended;
     }
 }

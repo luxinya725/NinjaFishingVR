@@ -6,5 +6,5 @@ AssetOrigin:
   productId: 177192
   packageName: Vegetation Spawner
   packageVersion: 1.1.0
-  assetPath: Assets/VegetationSpawner/Runtime/VegetationSpawner.Grass.cs
+  assetPath: Assets/_Game/VegetationSpawner/Runtime/VegetationSpawner.Grass.cs
   uploadId: 712351

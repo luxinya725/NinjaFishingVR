@@ -10,5 +10,5 @@ AssetOrigin:
   productId: 177192
   packageName: Vegetation Spawner
   packageVersion: 1.1.0
-  assetPath: Assets/VegetationSpawner/_Demo/VegetationSpawnerExample.unity
+  assetPath: Assets/_Game/VegetationSpawner/_Demo/VegetationSpawnerExample.unity
   uploadId: 712351
