@@ -967,6 +967,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundAMBManager
   ambienceClips:
   - {fileID: 8300000, guid: f30c8052428f647a3aab79c9adb6257c, type: 3}
+  - {fileID: 8300000, guid: d418febd5f59541169ca27e2cadd5832, type: 3}
 --- !u!4 &1034338480
 Transform:
   m_ObjectHideFlags: 0
