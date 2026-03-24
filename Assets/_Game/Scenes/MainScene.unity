@@ -1558,6 +1558,7 @@ MonoBehaviour:
   maxFishSwimSpeedForDifficulty: 8
   showHookDebugOverlay: 0
   debugOverlayPosition: {x: 20, y: 20}
+  splashSoundClip: {fileID: 8300000, guid: 484632461fc9a4d87ba4bd4277ea2e5f, type: 3}
 --- !u!1001 &1623570469
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2057,3 +2058,4 @@ SceneRoots:
   - {fileID: 1172675890}
   - {fileID: 1669497369}
   - {fileID: 390465863}
+  - {fileID: 782763918}
