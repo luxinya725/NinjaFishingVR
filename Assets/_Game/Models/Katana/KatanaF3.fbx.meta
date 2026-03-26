@@ -1,9 +1,79 @@
 fileFormatVersion: 2
-guid: f2b27cae8f8b0184badf2edc01772a64
+guid: 7b91190219c367d4da1d1298aee12626
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Blade.001
+    second: {fileID: 2100000, guid: 59792b4379ff5b944986c350bb75b7f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Blade2.001
+    second: {fileID: 2100000, guid: 14c5435ec9f29364eb66350a14c1035f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fabric
+    second: {fileID: 2100000, guid: 2cde4776ff6a5e84290be3ee5a9a2f77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Middle
+    second: {fileID: 2100000, guid: c3584eb5b39b7ac45b011613daa46ca4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood
+    second: {fileID: 2100000, guid: 5dcb5be0fda67c649aa343ede07a9844, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Cloth_BaseColor
+    second: {fileID: 2800000, guid: 8fb5e0adcfef7d64f87db45ce7b4a9d5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Cloth_Normal
+    second: {fileID: 2800000, guid: f55246ecdfb779444aafa72abd992cb9, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Fittings_Metallic
+    second: {fileID: 2800000, guid: 706846de2c7d2de4091fa43bb6625f53, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Fittings_Roughness
+    second: {fileID: 2800000, guid: c64cde0b878390045bc42eb9fa3092dc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SwordBack_Roughness
+    second: {fileID: 2800000, guid: 6185be6b359f6fb4bafc0d92b07c9d01, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SwordFront_Metallic
+    second: {fileID: 2800000, guid: 0308368649c5a9d46bb575fa6cec2825, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Wood
+    second: {fileID: 2800000, guid: b43095367b6b74249bfca0db44fb6f4f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: swordBack_Metallic
+    second: {fileID: 2800000, guid: 58b14e1b7936ee24b9f4022352698dca, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: swordFront_Roughness
+    second: {fileID: 2800000, guid: f7d2f3fa08e3f9d4ea32411379eac32a, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

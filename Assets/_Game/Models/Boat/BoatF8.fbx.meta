@@ -1,9 +1,89 @@
 fileFormatVersion: 2
-guid: 2dea2bfd8676f4106be668ee829f209b
+guid: 392e217e7143146479d8e8bbea35cf41
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Anchor holes
+    second: {fileID: 2100000, guid: d21c0002fe4491240bc077a2285bc930, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor.001
+    second: {fileID: 2100000, guid: c69d6e5f8057c394280abae74c897748, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RailingsMetal
+    second: {fileID: 2100000, guid: eea0841df526dba4e929be4b21b60b2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ship
+    second: {fileID: 2100000, guid: 2e6575352189c734a9c2025b0459868d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel
+    second: {fileID: 2100000, guid: 8cf7f27d011b3d4439c5796d2b839aad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood
+    second: {fileID: 2100000, guid: 3d514337f842b9c4280f6883f532feaa, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BoadBody_Normal
+    second: {fileID: 2800000, guid: 9d604fb367cf86049b201b863c812fd5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BoatBody_BaseColor
+    second: {fileID: 2800000, guid: f4c4652803190524f94538c64e85f961, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BoatBody_Roughness
+    second: {fileID: 2800000, guid: 1bf6d2d62c1cbd6409f8563d3383d92b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: FloorWood_BaseColor
+    second: {fileID: 2800000, guid: a8c78ebf70f24d8439b7b467471f879a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: FloorWood_Roughness
+    second: {fileID: 2800000, guid: a6ae28cb63bf16b49a855cdc5aa7fed6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: FrontCircles_Metallic
+    second: {fileID: 2800000, guid: da05aaceb44a6c047a528696d489fbfc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: FrontCircles_Roughness
+    second: {fileID: 2800000, guid: a4d23e0ef91eac944be0f318f3e09977, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Railing_Metallic
+    second: {fileID: 2800000, guid: 1e509fb4ca96f3846a758aec424d2dcb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Railing_Roughness
+    second: {fileID: 2800000, guid: 6eba018d2c536844e83733ae151f9ac3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Wheel_Roughness
+    second: {fileID: 2800000, guid: cb5ac339e026df9468b69119c7714646, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

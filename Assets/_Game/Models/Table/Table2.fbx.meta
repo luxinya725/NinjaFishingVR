@@ -1,9 +1,24 @@
 fileFormatVersion: 2
-guid: f24f691ecb5c541baba37eee3b66744d
+guid: f8f1e98794ceb194e87f6466033e98f8
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood table
+    second: {fileID: 2100000, guid: 3b131db4faa12ef4d9092ab20a380939, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: TableWood_BaseColor
+    second: {fileID: 2800000, guid: 083d181f2a7312d4d9f7cc67fe4507b8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: TableWood_Normal
+    second: {fileID: 2800000, guid: 42d87ec59966e1a47a8d6a51f7df4024, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
