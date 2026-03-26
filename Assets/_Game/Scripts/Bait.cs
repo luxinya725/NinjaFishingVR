@@ -76,6 +76,8 @@ public class Bait : MonoBehaviour
     private float lastFishDifficulty = 0f;
     private Transform activeHookTargetCircle;
 
+    [SerializeField] private AudioClip splashSoundClip;
+
     void Start()
     {
         // Modern, faster Unity method for finding the manager
@@ -114,6 +116,9 @@ public class Bait : MonoBehaviour
 
             Debug.Log("Splash! Attracting fish...");
             AttractNearbyFish();
+
+            // Play sound effect
+            SoundFXManager.instance.PlaySoundFXClip(splashSoundClip, transform, 1f);
         }
     }
 
