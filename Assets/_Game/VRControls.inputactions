@@ -16,9 +16,18 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "ReelRelease",
+                    "name": "RightHandTrigger",
                     "type": "Button",
                     "id": "22c476c4-66de-46c5-8193-665ec8fd2393",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "RightHandGrip",
+                    "type": "Button",
+                    "id": "06fdc787-3794-4e23-ae93-d839a28df771",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -44,7 +53,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "ReelRelease",
+                    "action": "RightHandTrigger",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ce305aff-5005-4f50-b7f8-637e1c4b9177",
+                    "path": "<XRController>{RightHand}/{GripButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RightHandGrip",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

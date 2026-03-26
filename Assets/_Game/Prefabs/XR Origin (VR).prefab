@@ -66,6 +66,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Inputs.InputActionManager
   m_ActionAssets:
   - {fileID: -944628639613478452, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  - {fileID: -944628639613478452, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
 --- !u!114 &2154806212080100500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -489,8 +490,8 @@ MonoBehaviour:
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
-    m_InputActionReferencePerformed: {fileID: 5667446173830999989, guid: b6d5c44ebe3244b7692e81ae8265eb22, type: 3}
-    m_InputActionReferenceValue: {fileID: 5667446173830999989, guid: b6d5c44ebe3244b7692e81ae8265eb22, type: 3}
+    m_InputActionReferencePerformed: {fileID: -2919835138950672249, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
+    m_InputActionReferenceValue: {fileID: -2919835138950672249, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
     m_ObjectReferenceObject: {fileID: 0}
     m_ManualPerformed: 0
     m_ManualValue: 0
@@ -519,8 +520,8 @@ MonoBehaviour:
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
-    m_InputActionReferencePerformed: {fileID: -2439264783773714294, guid: b6d5c44ebe3244b7692e81ae8265eb22, type: 3}
-    m_InputActionReferenceValue: {fileID: -2439264783773714294, guid: b6d5c44ebe3244b7692e81ae8265eb22, type: 3}
+    m_InputActionReferencePerformed: {fileID: -9121651348960833617, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
+    m_InputActionReferenceValue: {fileID: -9121651348960833617, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
     m_ObjectReferenceObject: {fileID: 0}
     m_ManualPerformed: 0
     m_ManualValue: 0
