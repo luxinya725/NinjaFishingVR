@@ -1450,7 +1450,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bait
   hooked: 0
   attractionRefreshInterval: 0.75
-  caughtFishBoatLandingPoint: {fileID: 0}
+  caughtFishBoatLandingPoint: {fileID: 1336852824}
   boatCollisionMask:
     serializedVersion: 2
     m_Bits: 4294967295

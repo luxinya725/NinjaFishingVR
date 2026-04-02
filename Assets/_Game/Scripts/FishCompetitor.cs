@@ -28,6 +28,8 @@ public class FishCompetitor : MonoBehaviour
     [SerializeField] private float biteAttemptInterval = 0.35f;
     private Vector3 initialBitePosition;
     private float surfaceTopOffset;
+    [SerializeField] private float maxAttractedTimeBeforeBite = 3.5f;
+    private float attractedStateElapsed;
     private int failedBiteAttempts;
     private float biteStateElapsed;
     private float biteAttemptTimer;
@@ -72,6 +74,7 @@ public class FishCompetitor : MonoBehaviour
 
         targetBait = bait;
         currentState = FishState.Attracted;
+        attractedStateElapsed = 0f;
         failedBiteAttempts = 0;
         biteStateElapsed = 0f;
         biteAttemptTimer = 0f;
@@ -132,16 +135,24 @@ public class FishCompetitor : MonoBehaviour
 
     private void SwimToBait()
     {
+        attractedStateElapsed += Time.deltaTime;
         transform.LookAt(targetBait.BaitTransform.position);
 
         // Check if fish is close enough to start biting
-        if (Vector3.Distance(transform.position, targetBait.BaitTransform.position) <= targetBait.BiteRadius)
+        bool shouldStartBiting = IsWithinBiteRange();
+        if (!shouldStartBiting && maxAttractedTimeBeforeBite > 0f && attractedStateElapsed >= maxAttractedTimeBeforeBite)
+        {
+            shouldStartBiting = IsCloseEnoughForForcedBiteStart();
+        }
+
+        if (shouldStartBiting)
         {
             initialBitePosition = transform.position;
             currentState = FishState.Biting;
             biteStateElapsed = 0f;
             failedBiteAttempts = 0;
             biteAttemptTimer = 0f;
+            attractedStateElapsed = 0f;
         }
         Vector3 nextPos = Vector3.MoveTowards(transform.position, targetBait.BaitTransform.position, myData.swimSpeed * Time.deltaTime);
         nextPos = ClampBelowWaterSurface(nextPos, biteSurfaceClearance);
@@ -290,8 +301,22 @@ public class FishCompetitor : MonoBehaviour
         float horizontalDistance = new Vector2(toBait.x, toBait.z).magnitude;
         float verticalDistance = Mathf.Abs(toBait.y);
         float dynamicHorizontalRange = Mathf.Max(biteHorizontalRange, (targetBait.BiteRadius > 0f ? targetBait.BiteRadius * 0.85f : 0.45f));
-        float dynamicVerticalTolerance = Mathf.Max(biteVerticalTolerance, targetBait.BiteRadius);
+        float verticalCompensation = Mathf.Max(0f, surfaceTopOffset + Mathf.Abs(biteSurfaceClearance));
+        float dynamicVerticalTolerance = Mathf.Max(biteVerticalTolerance, targetBait.BiteRadius + verticalCompensation);
         return horizontalDistance <= dynamicHorizontalRange && verticalDistance <= dynamicVerticalTolerance;
+    }
+
+    private bool IsCloseEnoughForForcedBiteStart()
+    {
+        if (!HasTargetBait())
+        {
+            return false;
+        }
+
+        Vector3 toBait = targetBait.BaitTransform.position - transform.position;
+        float horizontalDistance = new Vector2(toBait.x, toBait.z).magnitude;
+        float forcedRange = Mathf.Max(targetBait.BiteRadius * 1.5f, biteHorizontalRange * 2f);
+        return horizontalDistance <= forcedRange;
     }
 
     private void IgnoreTaggedColliders(string targetTag)
@@ -354,6 +379,7 @@ public class FishCompetitor : MonoBehaviour
     {
         targetBait = null;
         currentState = FishState.Idle;
+        attractedStateElapsed = 0f;
         failedBiteAttempts = 0;
         biteStateElapsed = 0f;
         biteAttemptTimer = 0f;

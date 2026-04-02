@@ -57,6 +57,7 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
     private BaitRaceController raceController;
     private BaitHookMinigameController hookMinigameController;
     private BaitWaterStateController waterStateController;
+    private FishRaceManager fishRaceManager;
     private FishCompetitor caughtFish;
     private float nextAttractionRefreshTime;
     private int lastHookResultState;
@@ -94,6 +95,7 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
         raceController.Initialize(this);
         hookMinigameController.Initialize(this, raceController);
         waterStateController.Initialize(this);
+        TryAutoAssignBoatLandingPoint();
 
         nextAttractionRefreshTime = Time.time;
     }
@@ -435,13 +437,14 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
     {
         releasePosition = default;
 
-        if (caughtFishBoatLandingPoint == null)
+        Transform landingPoint = ResolveBoatLandingPoint();
+        if (landingPoint == null)
         {
             return false;
         }
 
         float fishBottomOffset = GetFishBottomOffsetFromPivot();
-        Vector3 rayOrigin = caughtFishBoatLandingPoint.position + Vector3.up * Mathf.Max(0f, boatReleaseRayStartHeight);
+        Vector3 rayOrigin = landingPoint.position + Vector3.up * Mathf.Max(0f, boatReleaseRayStartHeight);
         float rayDistance = Mathf.Max(0.1f, boatReleaseRayDistance);
         float surfaceOffset = Mathf.Max(0f, boatReleaseSurfaceOffset) + fishBottomOffset;
 
@@ -451,8 +454,37 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
             return true;
         }
 
-        releasePosition = caughtFishBoatLandingPoint.position + Vector3.up * (Mathf.Max(0f, boatReleaseFallbackHeight) + fishBottomOffset);
+        releasePosition = landingPoint.position + Vector3.up * (Mathf.Max(0f, boatReleaseFallbackHeight) + fishBottomOffset);
         return true;
+    }
+
+    private Transform ResolveBoatLandingPoint()
+    {
+        if (caughtFishBoatLandingPoint != null)
+        {
+            return caughtFishBoatLandingPoint;
+        }
+
+        TryAutoAssignBoatLandingPoint();
+        return caughtFishBoatLandingPoint;
+    }
+
+    private void TryAutoAssignBoatLandingPoint()
+    {
+        if (caughtFishBoatLandingPoint != null)
+        {
+            return;
+        }
+
+        if (fishRaceManager == null)
+        {
+            fishRaceManager = FindAnyObjectByType<FishRaceManager>();
+        }
+
+        if (fishRaceManager != null && fishRaceManager.spawnCenter != null)
+        {
+            caughtFishBoatLandingPoint = fishRaceManager.spawnCenter;
+        }
     }
 
     private void EnsureFishHasSolidColliderForBoatCollision()
