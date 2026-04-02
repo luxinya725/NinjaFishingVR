@@ -18,4 +18,4 @@ MonoBehaviour:
   swimSpeed: 3.2
   despawnProbability: 9
   biteProbability: 0.35
-  minigameDifficulty: 0.7
+  minigameDifficulty: 0.607
