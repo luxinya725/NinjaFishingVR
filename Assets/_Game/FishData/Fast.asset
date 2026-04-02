@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Fast
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: Fast Fish
-  fishPrefab: {fileID: 6463943518004461391, guid: 12d0b4dc2e253594591044f7fdcc6d59, type: 3}
-  spawnWeight: 20
+  fishPrefab: {fileID: 345640926234199856, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+  spawnWeight: 10
   swimSpeed: 6
   despawnProbability: 10
+  biteProbability: 0.5
+  minigameDifficulty: 0

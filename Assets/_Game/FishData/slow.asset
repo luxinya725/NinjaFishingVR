@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: slow
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: Slow Fish
-  fishPrefab: {fileID: 6463943518004461391, guid: 12d0b4dc2e253594591044f7fdcc6d59, type: 3}
-  spawnWeight: 80
+  fishPrefab: {fileID: 3012856977156873770, guid: 6cc692da61e73468287e23ae6efa019e, type: 3}
+  spawnWeight: 1
   swimSpeed: 2
   despawnProbability: 10
+  biteProbability: 0.1
+  minigameDifficulty: 0
