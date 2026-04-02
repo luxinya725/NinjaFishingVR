@@ -29,15 +29,15 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
     [Header("Boat Release Physics")]
     [Tooltip("Layers considered solid boat surfaces when dropping fish on release.")]
     [SerializeField] private LayerMask boatCollisionMask = ~0;
-    [Tooltip("If true, a successfully caught fish auto-releases onto the boat when bobber leaves water.")]
-    [SerializeField] private bool autoReleaseOnWaterExit = true;
+    [Tooltip("Deprecated: caught fish now stays attached while pulling and is released explicitly.")]
+    [SerializeField] private bool autoReleaseOnWaterExit = false;
     [Tooltip("Height above landing point used as the ray start when resolving a release spot on boat.")]
     [SerializeField] private float boatReleaseRayStartHeight = 2.5f;
     [Tooltip("Maximum downward ray distance used to find the boat surface.")]
     [SerializeField] private float boatReleaseRayDistance = 6f;
     [Tooltip("Small upward offset from the detected surface to avoid starting inside colliders.")]
     [SerializeField] private float boatReleaseSurfaceOffset = 0.04f;
-    [Tooltip("Fallback height above landing point if no surface is hit by raycast.")]
+    [Tooltip("Fallback height above landing point when no collider surface is detected.")]
     [SerializeField] private float boatReleaseFallbackHeight = 0.35f;
     [Tooltip("Initial downward speed when releasing fish onto the boat.")]
     [SerializeField] private float boatReleaseDownwardSpeed = 0f;
@@ -51,8 +51,8 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
     [SerializeField] private bool keepCaughtFishAttachedToBobber = true;
     [Tooltip("Optional explicit action for releasing a caught fish from the bobber.")]
     [SerializeField] private InputActionProperty releaseCaughtFishAction;
-    [Tooltip("Fallback: use right controller A button (primaryButton) when no release action is assigned.")]
-    [SerializeField] private bool useRightControllerReleaseFallback = true;
+    [Tooltip("Use right controller A button (primaryButton) as fallback detach input.")]
+    [SerializeField] private bool useRightControllerAButtonFallback = true;
 
     private BaitRaceController raceController;
     private BaitHookMinigameController hookMinigameController;
@@ -211,17 +211,15 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
                 raceController.ResetCurrentRace();
             }
 
-            if (caughtFishAttachedToBobber && autoReleaseOnWaterExit)
-            {
-                ReleaseCaughtFishFromBobber(requireBoatLandingPoint: true);
-                return;
-            }
-
             if (caughtFishAttachedToBobber)
             {
                 hooked = true;
+                return;
             }
 
+            // Recover to attached carry state if outcome succeeded but flag drifted.
+            AttachCaughtFishToBobber();
+            hooked = caughtFishAttachedToBobber;
             return;
         }
 
@@ -358,6 +356,7 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
             return;
         }
 
+        // Manual release should always release the fish, even if a boat raycast misses.
         ReleaseCaughtFishFromBobber(requireBoatLandingPoint: false);
     }
 
@@ -370,10 +369,11 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
             return;
         }
 
+        EnsureFishHasSolidColliderForBoatCollision();
         bool hasBoatReleasePosition = TryGetBoatReleasePosition(out Vector3 releasePosition);
         if (requireBoatLandingPoint && !hasBoatReleasePosition)
         {
-            // Keep fish attached if no valid boat landing point is configured.
+            // For auto-release flows, keep the fish attached if no landing point exists.
             hooked = true;
             caughtFishAttachedToBobber = true;
             return;
@@ -402,8 +402,7 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
             }
             else
             {
-                Rigidbody baitBody = GetComponent<Rigidbody>();
-                fishBody.linearVelocity = baitBody != null ? baitBody.linearVelocity : Vector3.zero;
+                fishBody.linearVelocity = Vector3.zero;
             }
         }
 
@@ -426,8 +425,10 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
         fishBody.detectCollisions = true;
         fishBody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         fishBody.interpolation = RigidbodyInterpolation.Interpolate;
+        fishBody.constraints &= ~(RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezePositionZ);
         fishBody.linearVelocity = Vector3.zero;
         fishBody.angularVelocity = Vector3.zero;
+        fishBody.WakeUp();
     }
 
     private bool TryGetBoatReleasePosition(out Vector3 releasePosition)
@@ -452,6 +453,76 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
 
         releasePosition = caughtFishBoatLandingPoint.position + Vector3.up * (Mathf.Max(0f, boatReleaseFallbackHeight) + fishBottomOffset);
         return true;
+    }
+
+    private void EnsureFishHasSolidColliderForBoatCollision()
+    {
+        if (caughtFish == null)
+        {
+            return;
+        }
+
+        Collider[] existing = caughtFish.GetComponentsInChildren<Collider>(includeInactive: false);
+        for (int i = 0; i < existing.Length; i++)
+        {
+            Collider col = existing[i];
+            if (col != null && col.enabled && !col.isTrigger)
+            {
+                return;
+            }
+        }
+
+        Renderer[] renderers = caughtFish.GetComponentsInChildren<Renderer>(includeInactive: false);
+        if (renderers == null || renderers.Length == 0)
+        {
+            return;
+        }
+
+        bool hasBounds = false;
+        Bounds combined = new Bounds(caughtFish.transform.position, Vector3.zero);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            Renderer rendererComp = renderers[i];
+            if (rendererComp == null || !rendererComp.enabled)
+            {
+                continue;
+            }
+
+            if (!hasBounds)
+            {
+                combined = rendererComp.bounds;
+                hasBounds = true;
+            }
+            else
+            {
+                combined.Encapsulate(rendererComp.bounds);
+            }
+        }
+
+        if (!hasBounds)
+        {
+            return;
+        }
+
+        CapsuleCollider capsule = caughtFish.GetComponent<CapsuleCollider>();
+        if (capsule == null)
+        {
+            capsule = caughtFish.gameObject.AddComponent<CapsuleCollider>();
+        }
+
+        Vector3 localCenter = caughtFish.transform.InverseTransformPoint(combined.center);
+        Vector3 localSize = caughtFish.transform.InverseTransformVector(combined.size);
+        localSize = new Vector3(Mathf.Abs(localSize.x), Mathf.Abs(localSize.y), Mathf.Abs(localSize.z));
+
+        float radius = Mathf.Max(0.02f, Mathf.Max(localSize.x, localSize.z) * 0.5f);
+        float height = Mathf.Max(radius * 2f + 0.01f, localSize.y);
+
+        capsule.direction = 1;
+        capsule.center = localCenter;
+        capsule.radius = radius;
+        capsule.height = height;
+        capsule.isTrigger = false;
+        capsule.enabled = true;
     }
 
     private float GetFishBottomOffsetFromPivot()
@@ -509,7 +580,7 @@ public class Bait : MonoBehaviour, IBaitRaceTarget
             return true;
         }
 
-        if (!useRightControllerReleaseFallback)
+        if (!useRightControllerAButtonFallback)
         {
             return false;
         }

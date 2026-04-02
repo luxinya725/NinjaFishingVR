@@ -1277,7 +1277,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 5.200758, y: 3.9673266, z: 6.706366}
   m_Center: {x: -4.1926064, y: 2.6474493, z: 0.0396654}
@@ -1399,7 +1399,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 444302486ba087b479196919a5572308, type: 2}
   - {fileID: 11400000, guid: b70436d1194084b4b8076db2e3691e8b, type: 2}
   totalFishInLake: 1000
-  lakeRadius: 100
+  lakeRadius: 50
   spawnCenter: {fileID: 1336852824}
   environmentRefreshRate: 5
   initialSpawnDelay: 0.2
@@ -1451,7 +1451,15 @@ MonoBehaviour:
   hooked: 0
   attractionRefreshInterval: 0.75
   caughtFishBoatLandingPoint: {fileID: 0}
-  placeCaughtFishOnBoatOnCatch: 1
+  boatCollisionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  autoReleaseOnWaterExit: 1
+  boatReleaseRayStartHeight: 2.5
+  boatReleaseRayDistance: 6
+  boatReleaseSurfaceOffset: 0.04
+  boatReleaseFallbackHeight: 0.35
+  boatReleaseDownwardSpeed: 0.25
   hookResultIndicatorDuration: 1.75
   keepCaughtFishAttachedToBobber: 1
   releaseCaughtFishAction:
@@ -1466,7 +1474,7 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 0}
-  useRightControllerReleaseFallback: 1
+  useRightControllerAButtonFallback: 1
 --- !u!114 &1484808947
 MonoBehaviour:
   m_ObjectHideFlags: 0

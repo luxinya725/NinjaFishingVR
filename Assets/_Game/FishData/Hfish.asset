@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: HFish
   fishPrefab: {fileID: 3375090805001630401, guid: e66c21816c1802242b57d64d30f408c3, type: 3}
-  spawnWeight: 80
+  spawnWeight: 0
   swimSpeed: 3
   despawnProbability: 10
-  biteProbability: 0.6
+  biteProbability: 0.1
   minigameDifficulty: 0
