@@ -14,6 +14,7 @@ public class FishSpawner : MonoBehaviour
   public float sideForce = 2f;
 
   public Vector3 slicingTargetScale = new Vector3(0.5f, 0.5f, 0.5f);
+  public bool isRunning = false;
 
   private float timer;
   private float nextSpawnTime;
@@ -25,6 +26,11 @@ public class FishSpawner : MonoBehaviour
 
   void Update()
   {
+    if (!isRunning)
+    {
+      return;
+    }
+
     timer += Time.deltaTime;
 
     if (timer >= nextSpawnTime)
@@ -33,6 +39,18 @@ public class FishSpawner : MonoBehaviour
       timer = 0;
       SetNextSpawnTime();
     }
+  }
+
+  public void StartSpawning()
+  {
+    timer = 0f;
+    SetNextSpawnTime();
+    isRunning = true;
+  }
+
+  public void StopSpawning()
+  {
+    isRunning = false;
   }
 
   void SetNextSpawnTime()

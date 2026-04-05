@@ -1,36 +1,37 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class XRLoadSceneOnSelect : MonoBehaviour
 {
-    [Header("Scene To Load")]
-    public SceneReference sceneToLoad;
+  [Header("Fish Spawner")]
+  public FishSpawner fishSpawner;
 
-    XRBaseInteractable interactable;
-    bool loading = false;
+  XRBaseInteractable interactable;
 
-    void Awake()
+  void Awake()
+  {
+    interactable = GetComponent<XRBaseInteractable>();
+  }
+
+  void OnEnable()
+  {
+    interactable.activated.AddListener(OnActivate);
+  }
+
+  void OnDisable()
+  {
+    interactable.activated.RemoveListener(OnActivate);
+  }
+
+  void OnActivate(ActivateEventArgs args)
+  {
+    if (fishSpawner == null)
     {
-        interactable = GetComponent<XRBaseInteractable>();
+      Debug.LogWarning("XRLoadSceneOnSelect: fishSpawner is not assigned.", this);
+      return;
     }
 
-    void OnEnable()
-    {
-        interactable.activated.AddListener(OnActivate);
-    }
-
-    void OnDisable()
-    {
-        interactable.activated.RemoveListener(OnActivate);
-    }
-
-    void OnActivate(ActivateEventArgs args)
-    {
-        if (loading) return;
-        loading = true;
-
-        SceneManager.LoadScene(sceneToLoad.SceneName, LoadSceneMode.Single);
-    }
+    fishSpawner.StartSpawning();
+  }
 }
