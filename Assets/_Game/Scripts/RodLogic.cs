@@ -13,7 +13,6 @@ public class RodLogic : MonoBehaviour
 
     public Transform spool;
 
-    [Header("Line")]
     public float lineLength = 5f;
 
     [Header("Reel")]
@@ -23,7 +22,7 @@ public class RodLogic : MonoBehaviour
     public float maxLength = 20f;
 
     [Header("Input (Right Handle)")]
-    public bool reelReleased = false; // VR button will control this
+    private bool reelReleased = false; // VR button will control this
     public InputActionProperty reelReleaseAction;
     [Tooltip("Hold to extend the line.")]
     public InputActionProperty extendLineAction;
@@ -60,6 +59,8 @@ public class RodLogic : MonoBehaviour
     Bait bobberBait;
     FishRaceManager fishRaceManager;
     XRInputDevice cachedRightController;
+
+    private float effectiveLineLength = 0f;
 
     void Start()
     {
@@ -109,12 +110,12 @@ public class RodLogic : MonoBehaviour
 
     void HandleSlack()
     {
-        float dist = Vector3.Distance(bobber.position, rodTip.position);
+        effectiveLineLength = Vector3.Distance(bobber.position, rodTip.position);
 
         if (reelReleased)
         {
-            if (dist > lineLength)
-                lineLength = Mathf.Min(dist, maxLength);
+            if (effectiveLineLength > lineLength)
+                lineLength = Mathf.Min(effectiveLineLength, maxLength);
         }
     }
 
@@ -158,7 +159,9 @@ public class RodLogic : MonoBehaviour
             buttonInput -= 1f;
         }
 
-        lineLength += buttonInput * reelSpeed * Time.deltaTime;
+        float relLineLength = lineLength / effectiveLineLength;
+        float reelFixedSpeed = reelSpeed * relLineLength;
+        lineLength += buttonInput * reelFixedSpeed * Time.deltaTime;
         lineLength = Mathf.Clamp(lineLength, minLength, maxLength);
 
         steerInput = ReadSteerInput();

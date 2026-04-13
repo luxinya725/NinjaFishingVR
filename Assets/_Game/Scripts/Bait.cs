@@ -157,7 +157,7 @@ public partial class Bait : MonoBehaviour, IBaitRaceTarget
     private T GetOrCreateComponent<T>() where T : Component
     {
         T found = GetComponent<T>();
-        return found != null ? found : gameObject.AddComponent<T>();
+        return found ?? gameObject.AddComponent<T>();
     }
 
     public void AttractNearbyFish()

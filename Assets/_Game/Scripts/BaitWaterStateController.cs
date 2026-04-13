@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [DisallowMultipleComponent]
+[RequireComponent(typeof(Rigidbody))]
 public class BaitWaterStateController : MonoBehaviour
 {
     [SerializeField] private string waterTag = "Water";
@@ -8,6 +9,8 @@ public class BaitWaterStateController : MonoBehaviour
     [SerializeField] private float outOfWaterLinearDamping = 0f;
 
     [SerializeField] private AudioClip splashSoundClip;
+    // Alexander attempted addition:
+    [SerializeField] private AudioVariations plopVariation;
 
     private Bait owner;
     private Rigidbody cachedRigidbody;
@@ -67,7 +70,9 @@ public class BaitWaterStateController : MonoBehaviour
         Debug.Log("Splash! Attracting fish...");
         if (owner != null)
         {
-            owner.HandleWaterEntered(splashSoundClip);
+            // owner.HandleWaterEntered(splashSoundClip);
+            float speed = cachedRigidbody.linearVelocity.magnitude;
+            plopVariation.Play(Mathf.InverseLerp(0f, 4f, speed));
         }
     }
 

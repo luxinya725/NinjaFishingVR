@@ -63,10 +63,10 @@ public partial class Bait
         Rigidbody fishBody = caughtFish.GetComponent<Rigidbody>();
         if (fishBody != null)
         {
-            fishBody.isKinematic = true;
-            fishBody.useGravity = false;
             fishBody.linearVelocity = Vector3.zero;
             fishBody.angularVelocity = Vector3.zero;
+            fishBody.isKinematic = true;
+            fishBody.useGravity = false;
         }
 
         caughtFish.OnCaught();
@@ -125,14 +125,14 @@ public partial class Bait
         {
             ConfigureFishBodyForBoatCollisionDrop(fishBody);
 
-            if (hasBoatReleasePosition)
-            {
-                fishBody.linearVelocity = Vector3.down * Mathf.Max(0f, boatReleaseDownwardSpeed);
-            }
-            else
-            {
-                fishBody.linearVelocity = Vector3.zero;
-            }
+            // if (hasBoatReleasePosition)
+            // {
+            //     fishBody.linearVelocity = Vector3.down * Mathf.Max(0f, boatReleaseDownwardSpeed);
+            // }
+            // else
+            // {
+            // }
+            fishBody.linearVelocity = Vector3.zero;
         }
 
         caughtFishAttachedToBobber = false;
