@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17ef39267f70fb54c9990445c41ee5df, type: 3}
-  m_Name: Hfish
+  m_Name: Salmon
   m_EditorClassIdentifier: Assembly-CSharp::FishData
-  fishName: HFish
-  fishPrefab: {fileID: 3375090805001630401, guid: e66c21816c1802242b57d64d30f408c3, type: 3}
-  spawnWeight: 30
-  swimSpeed: 3.2
-  despawnProbability: 9
-  biteProbability: 0.35
-  minigameDifficulty: 0.607
+  fishName: Salmon
+  fishPrefab: {fileID: 345640926234199856, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+  spawnWeight: 5
+  swimSpeed: 5.5
+  despawnProbability: 12
+  biteProbability: 0.55
+  minigameDifficulty: 0.319
