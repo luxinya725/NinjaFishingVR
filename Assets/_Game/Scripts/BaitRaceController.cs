@@ -106,7 +106,7 @@ public class BaitRaceController : MonoBehaviour
 
         raceOver = true;
         string winnerName = winner.myData != null ? winner.myData.fishName : winner.name;
-        Debug.Log($"Hooked! {winnerName} won!");
+        // Debug.Log($"Hooked! {winnerName} won!");
 
         // Tell the losers to go back to wandering.
         foreach (FishCompetitor fish in activeCompetitors)

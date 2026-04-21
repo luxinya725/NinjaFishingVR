@@ -67,7 +67,7 @@ public class BaitWaterStateController : MonoBehaviour
             cachedRigidbody.linearDamping = inWaterLinearDamping;
         }
 
-        Debug.Log("Splash! Attracting fish...");
+        // Debug.Log("Splash! Attracting fish...");
         if (owner != null)
         {
             // owner.HandleWaterEntered(splashSoundClip);
@@ -97,7 +97,7 @@ public class BaitWaterStateController : MonoBehaviour
             cachedRigidbody.linearDamping = resetDamping;
         }
 
-        Debug.Log("Bait left the water! Resetting...");
+        // Debug.Log("Bait left the water! Resetting...");
 
         if (owner != null)
         {

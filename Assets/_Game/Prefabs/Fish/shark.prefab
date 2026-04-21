@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shark
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1151388028547126963, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.6
@@ -92,6 +96,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: model
       objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -105,7 +113,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3711972701172385474}
+    - targetCorrespondingSourceObject: {fileID: 8164078558771037576, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2731932243354614290}
   m_SourcePrefab: {fileID: 100100000, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
+--- !u!1 &2698603294002237830 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8164078558771037576, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
+  m_PrefabInstance: {fileID: 6070851560124814350}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &2731932243354614290
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2698603294002237830}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2432090755550338912, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
 --- !u!1 &6412728420103399775 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
@@ -176,7 +214,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 2731932243354614290}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1

@@ -119,7 +119,7 @@ public class FishingLine : MonoBehaviour
     void UpdateRopeColor()
     {
         float realLength = Vector3.Distance(rodTip.position, GetBobberAnchorPosition());
-        float maxLength = Mathf.Max(0.0001f, fishingRod.lineLength);
+        float maxLength = Mathf.Max(0.0001f, fishingRod.LineLength);
         float ratio = Mathf.Clamp01(realLength / maxLength);
 
         if (mat != null && ropeColorMap != null)
@@ -131,14 +131,14 @@ public class FishingLine : MonoBehaviour
     void SimulateRope(float dt)
     {
         int last = particles.Length - 1;
-        float segmentMaxLength = fishingRod.lineLength / (particles.Length - 1);
+        float segmentMaxLength = fishingRod.LineLength / (particles.Length - 1);
         Vector3 bobberAnchorPos = GetBobberAnchorPosition();
 
         particles[0].Pinned = true;
         particles[0].Pos = rodTip.position;
         particles[0].OldPos = previousRodTipPosition;
 
-        bool lineIsTaut = Vector3.Distance(rodTip.position, bobberAnchorPos) >= fishingRod.lineLength - tautThreshold;
+        bool lineIsTaut = Vector3.Distance(rodTip.position, bobberAnchorPos) >= fishingRod.LineLength - tautThreshold;
 
         if (!lineIsTaut)
         {
@@ -154,10 +154,6 @@ public class FishingLine : MonoBehaviour
             if (i == last)
             {
                 particles[i].Acceleration += Vector3.down * gravity * (bobberGravityMultiplier - 1f);
-
-                Vector3 steerVel = fishingRod.GetSurfaceSteeringVelocity();
-                particles[i].Acceleration += steerVel / Mathf.Max(dt, 0.0001f);
-
                 Vector3 ropeDirFromTip = (particles[i].Pos - particles[0].Pos).normalized;
                 float rodBoost = fishingRod.GetRodVelocityBoostAlong(ropeDirFromTip);
                 particles[i].Acceleration += ropeDirFromTip * rodBoost / Mathf.Max(dt, 0.0001f);
@@ -216,7 +212,7 @@ public class FishingLine : MonoBehaviour
     {
         int last = particles.Length - 1;
         Vector3 bobberAnchorPos = GetBobberAnchorPosition();
-        bool lineIsTaut = Vector3.Distance(rodTip.position, bobberAnchorPos) >= fishingRod.lineLength - tautThreshold;
+        bool lineIsTaut = Vector3.Distance(rodTip.position, bobberAnchorPos) >= fishingRod.LineLength - tautThreshold;
 
         if (!lineIsTaut)
         {

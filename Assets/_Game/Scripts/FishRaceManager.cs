@@ -78,13 +78,13 @@ public class FishRaceManager : MonoBehaviour
         // 2. Get safe position and spawn
         Vector3 spawnPos = GetRandomUnderwaterPosition();
         Quaternion spawnRotation = chosenData.fishPrefab.transform.rotation;
-        GameObject newFish = Instantiate(chosenData.fishPrefab, spawnPos, spawnRotation);
+        GameObject newFish = Instantiate(chosenData.fishPrefab, spawnPos, spawnRotation, transform);
         
         // 3. Initialize
         FishCompetitor fishScript = newFish.GetComponent<FishCompetitor>();
         if (fishScript == null)
         {
-            Debug.LogWarning($"Spawned fish prefab '{chosenData.fishPrefab.name}' is missing FishCompetitor. Destroying invalid spawn.", this);
+            // Debug.LogWarning($"Spawned fish prefab '{chosenData.fishPrefab.name}' is missing FishCompetitor. Destroying invalid spawn.", this);
             Destroy(newFish);
             return;
         }

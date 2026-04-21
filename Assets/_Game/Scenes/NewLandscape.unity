@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 557558b5f9a70094d81279118432a3fc, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 4bde008be02ae094e946cfa0cf97082f, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 78151f5e58fb9f749bd5225f789faa27, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -406,6 +406,87 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1484808951}
   m_SourcePrefab: {fileID: 100100000, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
+--- !u!1001 &260876444
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -225125408334594732, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: currentState
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 345640926234199856, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_Name
+      value: Salmon
+      objectReference: {fileID: 0}
+    - target: {fileID: 345640926234199856, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 437.21954
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 29.525
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 507.88654
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1116934745900883338, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5735942769567112754, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6344548248904919078, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7197243163048542354, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_InteractionManager
+      value: 
+      objectReference: {fileID: 1812224601}
+    - target: {fileID: 7197243163048542354, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 4294967295
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
 --- !u!114 &317094958 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
@@ -472,6 +553,10 @@ PrefabInstance:
     - target: {fileID: 1288273236230546272, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1398742816171737454, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1538793754341052327, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -572,6 +657,22 @@ PrefabInstance:
     - target: {fileID: 4497436968572029062, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_RightHand
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505508802235893756, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4839770991578208803, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5423012843122245831, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714840151905672358, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5890921695294982372, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_AndroidXRLeftHandMesh
@@ -709,9 +810,17 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 1.5
       objectReference: {fileID: 0}
+    - target: {fileID: 7975968113704794303, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7975968114817963192, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8399995415308682236, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1489,14 +1598,12 @@ MonoBehaviour:
   boatCollisionMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  autoReleaseOnWaterExit: 1
   boatReleaseRayStartHeight: 2.5
   boatReleaseRayDistance: 6
   boatReleaseSurfaceOffset: 0.04
   boatReleaseFallbackHeight: 0.35
   boatReleaseDownwardSpeed: 0.25
   hookResultIndicatorDuration: 1.75
-  keepCaughtFishAttachedToBobber: 1
   releaseCaughtFishAction:
     m_UseReference: 0
     m_Action:
@@ -1510,6 +1617,7 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: 0}
   useRightControllerAButtonFallback: 1
+  interactionManager: {fileID: 1812224601}
 --- !u!114 &1484808947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1907,9 +2015,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3467949570654971801, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4688226679039560966, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
       propertyPath: m_Name
       value: Boat
+      objectReference: {fileID: 0}
+    - target: {fileID: 7940068225172851027, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8707259750993806945, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2081,3 +2197,4 @@ SceneRoots:
   - {fileID: 3211711317668559413}
   - {fileID: 1828128162}
   - {fileID: 1026924502}
+  - {fileID: 260876444}

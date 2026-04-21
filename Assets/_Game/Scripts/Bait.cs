@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
+using UnityEngine.XR.Interaction.Toolkit;
 using XRCommonUsages = UnityEngine.XR.CommonUsages;
 using XRInputDevice = UnityEngine.XR.InputDevice;
 using XRInputDeviceCharacteristics = UnityEngine.XR.InputDeviceCharacteristics;
@@ -29,8 +30,8 @@ public partial class Bait : MonoBehaviour, IBaitRaceTarget
     [Header("Boat Release Physics")]
     [Tooltip("Layers considered solid boat surfaces when dropping fish on release.")]
     [SerializeField] private LayerMask boatCollisionMask = ~0;
-    [Tooltip("Deprecated: caught fish now stays attached while pulling and is released explicitly.")]
-    [SerializeField] private bool autoReleaseOnWaterExit = false;
+    // [Tooltip("Deprecated: caught fish now stays attached while pulling and is released explicitly.")]
+    // [SerializeField] private bool autoReleaseOnWaterExit = false;
     [Tooltip("Height above landing point used as the ray start when resolving a release spot on boat.")]
     [SerializeField] private float boatReleaseRayStartHeight = 2.5f;
     [Tooltip("Maximum downward ray distance used to find the boat surface.")]
@@ -47,8 +48,8 @@ public partial class Bait : MonoBehaviour, IBaitRaceTarget
     [SerializeField] private float hookResultIndicatorDuration = 1.75f;
 
     [Header("Caught Fish Carry & Release")]
-    [Tooltip("Deprecated toggle kept for compatibility. Successful catches now always stick to the bobber until release.")]
-    [SerializeField] private bool keepCaughtFishAttachedToBobber = true;
+    // [Tooltip("Deprecated toggle kept for compatibility. Successful catches now always stick to the bobber until release.")]
+    // [SerializeField] private bool keepCaughtFishAttachedToBobber = true;
     [Tooltip("Optional explicit action for releasing a caught fish from the bobber.")]
     [SerializeField] private InputActionProperty releaseCaughtFishAction;
     [Tooltip("Use right controller A button (primaryButton) as fallback detach input.")]
@@ -83,6 +84,9 @@ public partial class Bait : MonoBehaviour, IBaitRaceTarget
     float IBaitRaceTarget.BiteRadius => biteRadius;
 
     internal FishCompetitor CurrentCaughtFish => caughtFish;
+
+    [SerializeField]
+    private XRInteractionManager interactionManager;
 
     private void Awake()
     {
