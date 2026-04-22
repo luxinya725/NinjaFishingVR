@@ -5,9 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - Anchor
-  - water
   - Ground
   - Fish
+  - Water
   layers:
   - Default
   - TransparentFX
@@ -15,9 +15,9 @@ TagManager:
   - Ground
   - Water
   - UI
-  - 
-  - 
-  - 
+  - Bobber
+  - Block
+  - Fish
   - 
   - 
   - 

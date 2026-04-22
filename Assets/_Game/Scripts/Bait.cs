@@ -1,491 +1,281 @@
 using UnityEngine;
-using System.Collections.Generic;
-using UnityEngine.UI;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
+using UnityEngine.InputSystem;
+using UnityEngine.XR;
+using UnityEngine.XR.Interaction.Toolkit;
+using XRCommonUsages = UnityEngine.XR.CommonUsages;
+using XRInputDevice = UnityEngine.XR.InputDevice;
+using XRInputDeviceCharacteristics = UnityEngine.XR.InputDeviceCharacteristics;
+using XRInputDevices = UnityEngine.XR.InputDevices;
 
 
 [RequireComponent(typeof(Rigidbody))]
-public class Bait : MonoBehaviour
+[RequireComponent(typeof(BaitRaceController))]
+[RequireComponent(typeof(BaitHookMinigameController))]
+[RequireComponent(typeof(BaitWaterStateController))]
+[DisallowMultipleComponent]
+public partial class Bait : MonoBehaviour, IBaitRaceTarget
 {
-    [Header("Attraction Settings")]
-    public float attractionRadius = 8f;
-    public float biteRadius = 2f;
-    public int maxFishToAttract = 3;
+    [Header("Runtime State")]
+    [Tooltip("True while a fish is currently attached to this bait.")]
+    [SerializeField] private bool hooked;
 
-    // TODO: Dummy exposed property that can be used to start the
-    //  hook sequence.
-    public bool hooked = false;
+    [Header("Attraction")]
+    [Tooltip("How often to refresh nearby fish attraction while bobber is floating and no fish is hooked.")]
+    [SerializeField] private float attractionRefreshInterval = 0.75f;
 
-    [Header("Hook Minigame")]
-    [Tooltip("Visual target the player tries to keep the bobber inside (Dimitra's glowing circle model).")]
-    public Transform hookTargetCircle;
-    [Tooltip("If the assigned hook target circle is a prefab/asset, spawn a runtime instance so it can be shown in scene.")]
-    public bool instantiateHookCircleIfAssetReference = true;
-    [Tooltip("Radius around the moving circle that counts as inside.")]
-    public float hookTargetRadius = 0.4f;
-    [Tooltip("How far the moving circle can drift from the hook start point.")]
-    public float hookTargetMaxOffset = 1.2f;
-    [Tooltip("How quickly the progress fills while the bobber is inside the circle.")]
-    public float progressFillPerSecondEasy = 0.5f;
-    public float progressFillPerSecondHard = 0.25f;
-    [Tooltip("How quickly the progress drains while the bobber is outside the circle.")]
-    public float progressDrainPerSecondEasy = 0.3f;
-    public float progressDrainPerSecondHard = 0.65f;
-    [Tooltip("How fast the circle moves for easy fish.")]
-    public float circleSpeedEasy = 0.5f;
-    [Tooltip("How fast the circle moves for hard fish.")]
-    public float circleSpeedHard = 1.75f;
-    [Tooltip("Direction change interval for easy fish.")]
-    public float directionChangeIntervalEasy = 1.2f;
-    [Tooltip("Direction change interval for hard fish.")]
-    public float directionChangeIntervalHard = 0.35f;
-    [Range(0f, 1f)]
-    [Tooltip("Minigame progress starts here so fish can both be caught and escape.")]
-    public float startingMinigameProgress = 0.5f;
-    [Tooltip("Optional slider to reflect current minigame progress.")]
-    public Slider hookProgressSlider;
-    [Tooltip("Optional fill image to reflect current minigame progress.")]
-    public Image hookProgressImage;
-    [Tooltip("Used to normalize swim speed into difficulty. Set close to your fastest fish speed.")]
-    public float maxFishSwimSpeedForDifficulty = 8f;
-    [Header("Hook Minigame Debug")]
-    [Tooltip("Shows a simple runtime HUD with hook state, inside/outside, and progress for tuning.")]
-    public bool showHookDebugOverlay = false;
-    public Vector2 debugOverlayPosition = new Vector2(20f, 20f);
+    [Header("Catch Landing")]
+    [Tooltip("Optional boat landing point used when releasing a caught fish from the bobber.")]
+    [SerializeField] private Transform caughtFishBoatLandingPoint;
 
-    private FishRaceManager raceManager;
-    private bool raceOver = false;
-    private bool isInWater = false;
-    private List<FishCompetitor> activeCompetitors = new List<FishCompetitor>();
-    private FishCompetitor caughtFish; // Tracks the fish currently on the hook
+    [Header("Boat Release Physics")]
+    [Tooltip("Layers considered solid boat surfaces when dropping fish on release.")]
+    [SerializeField] private LayerMask boatCollisionMask = ~0;
+    // [Tooltip("Deprecated: caught fish now stays attached while pulling and is released explicitly.")]
+    // [SerializeField] private bool autoReleaseOnWaterExit = false;
+    [Tooltip("Height above landing point used as the ray start when resolving a release spot on boat.")]
+    [SerializeField] private float boatReleaseRayStartHeight = 2.5f;
+    [Tooltip("Maximum downward ray distance used to find the boat surface.")]
+    [SerializeField] private float boatReleaseRayDistance = 6f;
+    [Tooltip("Small upward offset from the detected surface to avoid starting inside colliders.")]
+    [SerializeField] private float boatReleaseSurfaceOffset = 0.04f;
+    [Tooltip("Fallback height above landing point when no collider surface is detected.")]
+    [SerializeField] private float boatReleaseFallbackHeight = 0.35f;
+    [Tooltip("Initial downward speed when releasing fish onto the boat.")]
+    [SerializeField] private float boatReleaseDownwardSpeed = 0f;
 
-    private bool hookMinigameActive = false;
-    private bool fishWasCaught = false;
-    private float hookProgress = 0f;
-    private float activeFillPerSecond = 0f;
-    private float activeDrainPerSecond = 0f;
-    private float activeCircleSpeed = 0f;
-    private float activeDirectionChangeInterval = 0f;
-    private float directionTimer = 0f;
-    private Vector3 hookCenterPosition;
-    private Vector3 hookCirclePosition;
-    private Vector3 circleDirection = Vector3.forward;
-    private bool lastBobberInsideCircle = false;
-    private float lastFishDifficulty = 0f;
-    private Transform activeHookTargetCircle;
+    [Header("Hook Result Indicator")]
+    [Tooltip("How long to show the catch/escape status overlay after hook minigame completes.")]
+    [SerializeField] private float hookResultIndicatorDuration = 1.75f;
 
-    [SerializeField] private AudioClip splashSoundClip;
+    [Header("Caught Fish Carry & Release")]
+    // [Tooltip("Deprecated toggle kept for compatibility. Successful catches now always stick to the bobber until release.")]
+    // [SerializeField] private bool keepCaughtFishAttachedToBobber = true;
+    [Tooltip("Optional explicit action for releasing a caught fish from the bobber.")]
+    [SerializeField] private InputActionProperty releaseCaughtFishAction;
+    [Tooltip("Use right controller A button (primaryButton) as fallback detach input.")]
+    [SerializeField] private bool useRightControllerAButtonFallback = true;
 
-    void Start()
+    private BaitRaceController raceController;
+    private BaitHookMinigameController hookMinigameController;
+    private BaitWaterStateController waterStateController;
+    private FishRaceManager fishRaceManager;
+    private FishCompetitor caughtFish;
+    private float nextAttractionRefreshTime;
+    private int lastHookResultState;
+    private float hookResultIndicatorUntilTime;
+    private bool caughtFishAttachedToBobber;
+    private XRInputDevice cachedRightController;
+
+    public bool Hooked => hooked;
+    public bool IsInWater => waterStateController != null && waterStateController.IsInWater;
+    public float biteRadius => raceController != null ? raceController.BiteRadius : 0f;
+
+    public bool HookMinigameActive => hookMinigameController != null && hookMinigameController.IsActive;
+    public bool FishWasCaughtInMinigame => hookMinigameController != null && hookMinigameController.FishWasCaught;
+    public bool LastBobberInsideCircle => hookMinigameController != null && hookMinigameController.LastBobberInsideCircle;
+    public float HookProgress => hookMinigameController != null ? hookMinigameController.HookProgress : 0f;
+    public float LastFishDifficulty => hookMinigameController != null ? hookMinigameController.LastFishDifficulty : 0f;
+    public float HookTargetRadius => hookMinigameController != null ? hookMinigameController.HookTargetRadius : 0f;
+    public Vector3 HookCirclePosition => hookMinigameController != null ? hookMinigameController.HookCirclePosition : transform.position;
+    public bool HasRecentHookResult => lastHookResultState != 0 && Time.time <= hookResultIndicatorUntilTime;
+    public bool LastHookResultWasCatch => lastHookResultState > 0;
+
+    Transform IBaitRaceTarget.BaitTransform => transform;
+    float IBaitRaceTarget.BiteRadius => biteRadius;
+
+    internal FishCompetitor CurrentCaughtFish => caughtFish;
+
+    [SerializeField]
+    private XRInteractionManager interactionManager;
+
+    private void Awake()
     {
-        // Modern, faster Unity method for finding the manager
-        raceManager = FindAnyObjectByType<FishRaceManager>();
+        raceController = GetOrCreateComponent<BaitRaceController>();
+        hookMinigameController = GetOrCreateComponent<BaitHookMinigameController>();
+        waterStateController = GetOrCreateComponent<BaitWaterStateController>();
+        GetOrCreateComponent<BaitResultIndicatorUI>();
+        GetOrCreateComponent<BaitDebugView>();
 
-        activeHookTargetCircle = ResolveHookTargetCircle();
+        raceController.Initialize(this);
+        hookMinigameController.Initialize(this, raceController);
+        waterStateController.Initialize(this);
+        TryAutoAssignBoatLandingPoint();
 
-        if (activeHookTargetCircle != null)
-        {
-            activeHookTargetCircle.gameObject.SetActive(false);
-        }
-
-        SetProgressVisual(0f);
+        nextAttractionRefreshTime = Time.time;
     }
 
-    void Update()
+    private void OnEnable()
     {
-        if (!hookMinigameActive)
+        EnableAction(releaseCaughtFishAction);
+    }
+
+    private void OnDisable()
+    {
+        DisableAction(releaseCaughtFishAction);
+    }
+
+    private void OnValidate()
+    {
+        if (Application.isPlaying)
         {
             return;
         }
 
-        UpdateHookTargetCircle();
-        UpdateHookProgress();
+        // Keep controller components present in edit mode so their serialized fields
+        // (like hook target ring references) are visible and assignable in Inspector.
+        raceController = GetOrCreateComponent<BaitRaceController>();
+        hookMinigameController = GetOrCreateComponent<BaitHookMinigameController>();
+        waterStateController = GetOrCreateComponent<BaitWaterStateController>();
+        GetOrCreateComponent<BaitResultIndicatorUI>();
+        GetOrCreateComponent<BaitDebugView>();
     }
 
-    private void OnCollisionEnter(Collision other)
+    private void Update()
     {
-        // Triggers only when hitting the water for the first time
-        if (!isInWater && other.gameObject.CompareTag("water"))
+        if (raceController != null)
         {
-            isInWater = true;
-            
-            Rigidbody rb = GetComponent<Rigidbody>();
-            rb.linearDamping = 5f; // Slow the bobber down so it floats
-
-            Debug.Log("Splash! Attracting fish...");
-            AttractNearbyFish();
-
-            // Play sound effect
-            SoundFXManager.instance.PlaySoundFXClip(splashSoundClip, transform, 1f);
+            raceController.TickRace();
         }
+
+        HandleCaughtFishReleaseInput();
+
+        if (hooked || !IsInWater || attractionRefreshInterval <= 0f)
+        {
+            return;
+        }
+
+        if (raceController != null && raceController.HasActiveRace)
+        {
+            return;
+        }
+
+        if (Time.time < nextAttractionRefreshTime)
+        {
+            return;
+        }
+
+        AttractNearbyFish();
+        nextAttractionRefreshTime = Time.time + attractionRefreshInterval;
     }
 
-    private void OnCollisionExit(Collision other)
+    private T GetOrCreateComponent<T>() where T : Component
     {
-        // Triggers when the bait gets pulled out of the water
-        if (other.gameObject.CompareTag("water"))
-        {
-            isInWater = false;
-            raceOver = false;
-
-            if (hookMinigameActive)
-            {
-                EndHookMinigame(keepCaughtFish: false);
-            }
-            
-            // Reset the physics so it throws normally next time
-            Rigidbody rb = GetComponent<Rigidbody>();
-            rb.linearDamping = 0f; 
-
-            Debug.Log("Bait left the water! Resetting...");
-
-            // 1. If fish were racing but hadn't won yet, tell them to stop and go back to wandering
-            foreach (FishCompetitor fish in activeCompetitors)
-            {
-                if (fish != null)
-                {
-                    fish.OnLoseRace();
-                }
-            }
-            activeCompetitors.Clear();
-
-            // 2. If we actually caught a fish, clear it from the hook
-            if (caughtFish != null)
-            {
-                // Here is where you would normally add it to your inventory or score!
-                // For now, we just destroy the 3D model to clear the hook.
-                Destroy(caughtFish.gameObject);
-                caughtFish = null;
-                hooked = false;
-            }
-        }
+        T found = GetComponent<T>();
+        return found ?? gameObject.AddComponent<T>();
     }
 
     public void AttractNearbyFish()
     {
-        raceOver = false;
-        activeCompetitors.Clear();
-
-        if (raceManager == null) return;
-
-        foreach (FishCompetitor fish in raceManager.allActiveFish)
+        if (raceController == null)
         {
-            if (fish.currentState == FishCompetitor.FishState.Idle) 
-            {
-                float distanceToBait = Vector3.Distance(transform.position, fish.transform.position);
-
-                if (distanceToBait <= attractionRadius)
-                {
-                    activeCompetitors.Add(fish);
-                    fish.StartRace(this);
-
-                    if (activeCompetitors.Count >= maxFishToAttract) break; 
-                }
-            }
+            return;
         }
+
+        raceController.AttractNearbyFish();
     }
 
     public void DeclareWinner(FishCompetitor winner)
     {
-        if (raceOver) return;
-        raceOver = true;
-
-        hooked = true;
-        Debug.Log($"Hooked! {winner.myData.fishName} won!");
-
-        // Tell the losers to go back to wandering
-        foreach (FishCompetitor fish in activeCompetitors)
-        {
-            if (fish != winner && fish != null) 
-            {
-                fish.OnLoseRace();
-            }
-        }
-        
-        activeCompetitors.Clear();
-        
-        // Remove the winner from the lake's active population
-        raceManager.allActiveFish.Remove(winner);
-
-        // Officially catch the fish and snap it to the hook
-        winner.OnCaught(); 
-        winner.transform.SetParent(this.transform); 
-        winner.transform.localPosition = Vector3.zero; 
-        
-        // Remember who we caught so we can destroy/collect it when exiting the water
-        caughtFish = winner; 
-
-        BeginHookMinigame(winner);
-    }
-
-    private void BeginHookMinigame(FishCompetitor hookedWinner)
-    {
-        if (hookedWinner == null)
+        if (raceController == null)
         {
             return;
         }
 
-        hookMinigameActive = true;
-        fishWasCaught = false;
-        hookProgress = Mathf.Clamp01(startingMinigameProgress);
-        hookCenterPosition = transform.position;
-        hookCirclePosition = hookCenterPosition;
-        circleDirection = RandomDirectionOnHorizontalPlane();
-        directionTimer = 0f;
+        raceController.DeclareWinner(winner);
+    }
 
-        float fishDifficulty = GetFishDifficulty(hookedWinner.myData);
-        lastFishDifficulty = fishDifficulty;
-        activeFillPerSecond = Mathf.Lerp(progressFillPerSecondEasy, progressFillPerSecondHard, fishDifficulty);
-        activeDrainPerSecond = Mathf.Lerp(progressDrainPerSecondEasy, progressDrainPerSecondHard, fishDifficulty);
-        activeCircleSpeed = Mathf.Lerp(circleSpeedEasy, circleSpeedHard, fishDifficulty);
-        activeDirectionChangeInterval = Mathf.Lerp(directionChangeIntervalEasy, directionChangeIntervalHard, fishDifficulty);
-
-        if (raceManager != null)
+    internal void OnFishWonRace(FishCompetitor winner)
+    {
+        if (winner == null)
         {
-            raceManager.SetEnvironmentSuspended(true);
-            DespawnAllNonHookedFish();
+            return;
         }
 
-        if (activeHookTargetCircle == null)
+        hooked = true;
+        caughtFish = winner;
+        hookMinigameController.Begin(winner);
+    }
+
+    internal void HandleWaterEntered(AudioClip splashSoundClip)
+    {
+        AttractNearbyFish();
+        nextAttractionRefreshTime = Time.time + attractionRefreshInterval;
+
+        if (splashSoundClip != null && SoundFXManager.instance != null)
         {
-            activeHookTargetCircle = ResolveHookTargetCircle();
+            SoundFXManager.instance.PlaySoundFXClip(splashSoundClip, transform, 1f);
+        }
+    }
+
+    internal void HandleWaterExited()
+    {
+        // If a catch already succeeded, keep that fish instead of wiping it when reeling out of water.
+        if (caughtFish != null && lastHookResultState > 0)
+        {
+            if (raceController != null)
+            {
+                raceController.ResetCurrentRace();
+            }
+
+            if (caughtFishAttachedToBobber)
+            {
+                hooked = true;
+                return;
+            }
+
+            // Recover to attached carry state if outcome succeeded but flag drifted.
+            AttachCaughtFishToBobber();
+            hooked = caughtFishAttachedToBobber;
+            return;
         }
 
-        if (activeHookTargetCircle != null)
+        ResetFishingState(destroyCaughtFish: true);
+    }
+
+    internal void HandleHookMinigameFinished(bool fishCaught)
+    {
+        lastHookResultState = fishCaught ? 1 : -1;
+        hookResultIndicatorUntilTime = Time.time + Mathf.Max(0.1f, hookResultIndicatorDuration);
+
+        if (fishCaught)
         {
-            activeHookTargetCircle.gameObject.SetActive(true);
-            activeHookTargetCircle.position = hookCirclePosition;
+            // Keep catch flow deterministic: successful fish always stays on bobber
+            // until the player releases it.
+            AttachCaughtFishToBobber();
+            if (raceController != null)
+            {
+                raceController.ResetCurrentRace();
+            }
+
+            hooked = caughtFish != null;
+            return;
+        }
+
+        ResetFishingState(destroyCaughtFish: true);
+    }
+
+    public void ResetFishingState(bool destroyCaughtFish = true)
+    {
+        if (raceController != null)
+        {
+            raceController.ResetCurrentRace();
+        }
+
+        if (hookMinigameController != null && hookMinigameController.IsActive)
+        {
+            hookMinigameController.Cancel();
+        }
+
+        if (destroyCaughtFish)
+        {
+            ReleaseCaughtFish();
         }
         else
         {
-            Debug.LogWarning("Hook minigame started without a visible target circle. Assign a scene object or prefab to hookTargetCircle.");
-        }
-
-        SetProgressVisual(hookProgress);
-    }
-
-    private void EndHookMinigame(bool keepCaughtFish)
-    {
-        hookMinigameActive = false;
-
-        if (activeHookTargetCircle != null)
-        {
-            activeHookTargetCircle.gameObject.SetActive(false);
-        }
-
-        if (raceManager != null)
-        {
-            raceManager.SetEnvironmentSuspended(false);
-        }
-
-        if (!keepCaughtFish && caughtFish != null)
-        {
-            Destroy(caughtFish.gameObject);
             caughtFish = null;
             hooked = false;
         }
 
-        SetProgressVisual(0f);
+        nextAttractionRefreshTime = Time.time + Mathf.Max(0f, attractionRefreshInterval);
     }
-
-    private void UpdateHookTargetCircle()
-    {
-        if (!isInWater)
-        {
-            return;
-        }
-
-        directionTimer -= Time.deltaTime;
-        if (directionTimer <= 0f)
-        {
-            circleDirection = RandomDirectionOnHorizontalPlane();
-            directionTimer = activeDirectionChangeInterval;
-        }
-
-        hookCirclePosition += circleDirection * activeCircleSpeed * Time.deltaTime;
-
-        Vector3 offset = hookCirclePosition - hookCenterPosition;
-        if (offset.magnitude > hookTargetMaxOffset)
-        {
-            Vector3 edgeNormal = offset.normalized;
-            hookCirclePosition = hookCenterPosition + edgeNormal * hookTargetMaxOffset;
-            circleDirection = Vector3.Reflect(circleDirection, edgeNormal);
-        }
-
-        hookCirclePosition.y = transform.position.y;
-
-        if (activeHookTargetCircle != null)
-        {
-            activeHookTargetCircle.position = hookCirclePosition;
-        }
-    }
-
-    private void UpdateHookProgress()
-    {
-        float horizontalDistance = Vector2.Distance(
-            new Vector2(transform.position.x, transform.position.z),
-            new Vector2(hookCirclePosition.x, hookCirclePosition.z));
-
-        bool bobberInsideCircle = horizontalDistance <= hookTargetRadius;
-        lastBobberInsideCircle = bobberInsideCircle;
-        float delta = (bobberInsideCircle ? activeFillPerSecond : -activeDrainPerSecond) * Time.deltaTime;
-        hookProgress = Mathf.Clamp01(hookProgress + delta);
-        SetProgressVisual(hookProgress);
-
-        if (hookProgress >= 1f)
-        {
-            fishWasCaught = true;
-            Debug.Log("Fish caught! Hook minigame complete.");
-            EndHookMinigame(keepCaughtFish: true);
-        }
-        else if (hookProgress <= 0f)
-        {
-            fishWasCaught = false;
-            Debug.Log("Fish escaped! Hook minigame failed.");
-            EndHookMinigame(keepCaughtFish: false);
-        }
-    }
-
-    private Transform ResolveHookTargetCircle()
-    {
-        if (hookTargetCircle == null)
-        {
-            return null;
-        }
-
-        GameObject sourceObject = hookTargetCircle.gameObject;
-        if (sourceObject.scene.IsValid())
-        {
-            return hookTargetCircle;
-        }
-
-        if (!instantiateHookCircleIfAssetReference)
-        {
-            Debug.LogWarning("hookTargetCircle is an asset reference, but instantiateHookCircleIfAssetReference is disabled.");
-            return null;
-        }
-
-        GameObject runtimeCircle = Instantiate(sourceObject, transform.position, Quaternion.identity);
-        runtimeCircle.name = sourceObject.name + " (Runtime)";
-        return runtimeCircle.transform;
-    }
-
-    private void OnDestroy()
-    {
-        if (activeHookTargetCircle != null && hookTargetCircle != null && activeHookTargetCircle != hookTargetCircle)
-        {
-            Destroy(activeHookTargetCircle.gameObject);
-        }
-    }
-
-    private void DespawnAllNonHookedFish()
-    {
-        if (raceManager == null)
-        {
-            return;
-        }
-
-        for (int i = raceManager.allActiveFish.Count - 1; i >= 0; i--)
-        {
-            FishCompetitor fish = raceManager.allActiveFish[i];
-            if (fish == null || fish == caughtFish)
-            {
-                continue;
-            }
-
-            raceManager.allActiveFish.RemoveAt(i);
-            Destroy(fish.gameObject);
-        }
-    }
-
-    private float GetFishDifficulty(FishData fish)
-    {
-        if (fish == null)
-        {
-            return 0.5f;
-        }
-
-        if (fish.minigameDifficulty > 0f)
-        {
-            return Mathf.Clamp01(fish.minigameDifficulty);
-        }
-
-        float speedT = Mathf.InverseLerp(0f, Mathf.Max(0.01f, maxFishSwimSpeedForDifficulty), fish.swimSpeed);
-        float biteT = 1f - Mathf.Clamp01(fish.biteProbability);
-        return Mathf.Clamp01((speedT + biteT) * 0.5f);
-    }
-
-    private Vector3 RandomDirectionOnHorizontalPlane()
-    {
-        Vector2 random = Random.insideUnitCircle;
-        if (random.sqrMagnitude < 0.0001f)
-        {
-            random = Vector2.right;
-        }
-
-        return new Vector3(random.x, 0f, random.y).normalized;
-    }
-
-    private void SetProgressVisual(float progress01)
-    {
-        if (hookProgressSlider != null)
-        {
-            hookProgressSlider.value = progress01;
-        }
-
-        if (hookProgressImage != null)
-        {
-            hookProgressImage.fillAmount = progress01;
-        }
-    }
-
-    private void OnGUI()
-    {
-        if (!showHookDebugOverlay)
-        {
-            return;
-        }
-
-        float x = debugOverlayPosition.x;
-        float y = debugOverlayPosition.y;
-        float lineHeight = 20f;
-
-        GUI.color = Color.white;
-        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Hook Active: {hookMinigameActive}");
-        y += lineHeight;
-        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Hooked: {hooked} | Caught: {fishWasCaught}");
-        y += lineHeight;
-
-        string zoneState = lastBobberInsideCircle ? "INSIDE" : "OUTSIDE";
-        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Bobber Zone: {zoneState}");
-        y += lineHeight;
-
-        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Progress: {hookProgress:0.00}");
-        y += lineHeight;
-
-        GUI.Label(new Rect(x, y, 450f, lineHeight), $"Difficulty: {lastFishDifficulty:0.00}");
-    }
-
-    // GIZMO DRAWING - only visible in scene view
-#if UNITY_EDITOR
-    void OnDrawGizmosSelected()
-    {
-        Vector2 origin = transform.position;
-
-        // Draw attraction radius
-        Handles.color = Color.red;
-        Handles.DrawWireDisc(origin, Vector3.up, attractionRadius);
-
-        // Draw bite radius
-        Handles.color = Color.green;
-        Handles.DrawWireDisc(origin, Vector3.up, biteRadius);
-
-        // Draw hook minigame target radius
-        Handles.color = Color.yellow;
-        Vector3 circleCenter = Application.isPlaying ? hookCirclePosition : transform.position;
-        Handles.DrawWireDisc(new Vector2(circleCenter.x, circleCenter.z), Vector3.up, hookTargetRadius);
-    }
-#endif
 }
