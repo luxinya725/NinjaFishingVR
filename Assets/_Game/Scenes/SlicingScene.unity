@@ -379,10 +379,15 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 2.378778, y: 31.61216, z: 4.856474}
   m_Center: {x: -0.06922048, y: 4.572216, z: -0.2761205}
+--- !u!65 &460222935 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 3032048014032204335, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+  m_PrefabInstance: {fileID: 2120262636}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &540957261
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1099,14 +1104,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcf25bd21cbf64bc2af7f96954bf3b21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
-  fishPrefab: {fileID: 7850428070620968522, guid: c44cf54d252110c4ba162c6a5f22c3e8, type: 3}
+  fishPrefab: {fileID: 345640926234199856, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
   minInterval: 1
   maxInterval: 3
   minSpawnCount: 1
   maxSpawnCount: 3
   upForce: 5
   sideForce: 2
-  slicingTargetScale: {x: 0.5, y: 0.5, z: 0.5}
+  slicingTargetScale: {x: 1, y: 1, z: 1}
+  isRunning: 0
 --- !u!4 &1553535123
 Transform:
   m_ObjectHideFlags: 0
@@ -1418,9 +1424,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3032048014032204335, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032048014032204335, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4754804661063587426, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: fishSpawner
+      value: 
+      objectReference: {fileID: 1553535122}
     - target: {fileID: 4754804661063587426, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: sceneToLoad.sceneName
       value: MainScene
@@ -1433,6 +1447,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4907013321194005563, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: m_Colliders.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4907013321194005563, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: 'm_Colliders.Array.data[0]'
+      value: 
+      objectReference: {fileID: 460222935}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

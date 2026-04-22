@@ -1594,7 +1594,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bait
   hooked: 0
   attractionRefreshInterval: 0.75
-  caughtFishBoatLandingPoint: {fileID: 1336852824}
+  caughtFishBoatLandingPoint: {fileID: 0}
   boatCollisionMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -1602,22 +1602,22 @@ MonoBehaviour:
   boatReleaseRayDistance: 6
   boatReleaseSurfaceOffset: 0.04
   boatReleaseFallbackHeight: 0.35
-  boatReleaseDownwardSpeed: 0.25
+  boatReleaseDownwardSpeed: 0
   hookResultIndicatorDuration: 1.75
   releaseCaughtFishAction:
     m_UseReference: 0
     m_Action:
-      m_Name: Release Caught Fish
+      m_Name: 
       m_Type: 0
       m_ExpectedControlType: 
-      m_Id: e0c6e8b2-cbb9-4d91-a71a-ca6b267b4c46
+      m_Id: 80677d3f-cd6d-4b49-854a-b6bd1af00bcd
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 0}
   useRightControllerAButtonFallback: 1
-  interactionManager: {fileID: 1812224601}
+  interactionManager: {fileID: 0}
 --- !u!114 &1484808947
 MonoBehaviour:
   m_ObjectHideFlags: 0

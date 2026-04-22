@@ -43,6 +43,7 @@ public class FishSpawner : MonoBehaviour
 
   public void StartSpawning()
   {
+    Debug.Log("Oi?");
     timer = 0f;
     SetNextSpawnTime();
     isRunning = true;
@@ -72,9 +73,9 @@ public class FishSpawner : MonoBehaviour
 
   void SpawnSingleFish()
   {
-    GameObject newFish = Instantiate(fishPrefab, transform.position, Random.rotation);
-
-    newFish.transform.localScale = slicingTargetScale;
+    GameObject newFish = Instantiate(fishPrefab, transform.position, Random.rotation, transform);
+    newFish.GetComponent<FishCompetitor>().currentState = FishCompetitor.FishState.Caught;
+    // newFish.transform.localScale = slicingTargetScale;
 
     Rigidbody rb = newFish.GetComponent<Rigidbody>();
     if (rb != null)

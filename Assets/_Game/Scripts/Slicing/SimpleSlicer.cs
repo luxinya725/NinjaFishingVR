@@ -7,6 +7,7 @@ public class SimpleSlicer : MonoBehaviour
 
   void OnTriggerEnter(Collider other)
   {
+    Debug.Log(other);
     if (other.CompareTag("Fish"))
     {
       Vector3 spawnPos = other.transform.position;
