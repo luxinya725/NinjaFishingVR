@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public partial class Bait
 {
@@ -60,14 +61,7 @@ public partial class Bait
         fishTransform.localPosition = Vector3.zero;
         fishTransform.localRotation = Quaternion.identity;
 
-        Rigidbody fishBody = caughtFish.GetComponent<Rigidbody>();
-        if (fishBody != null)
-        {
-            fishBody.isKinematic = true;
-            fishBody.useGravity = false;
-            fishBody.linearVelocity = Vector3.zero;
-            fishBody.angularVelocity = Vector3.zero;
-        }
+        FishPhysicsUtility.SetFishKinematic(caughtFish);
 
         caughtFish.OnCaught();
         caughtFishAttachedToBobber = true;
@@ -98,7 +92,6 @@ public partial class Bait
             return;
         }
 
-        EnsureFishHasSolidColliderForBoatCollision();
         bool hasBoatReleasePosition = TryGetBoatReleasePosition(out Vector3 releasePosition);
         if (requireBoatLandingPoint && !hasBoatReleasePosition)
         {
@@ -120,20 +113,9 @@ public partial class Bait
             }
         }
 
-        Rigidbody fishBody = caughtFish.GetComponent<Rigidbody>();
-        if (fishBody != null)
-        {
-            ConfigureFishBodyForBoatCollisionDrop(fishBody);
-
-            if (hasBoatReleasePosition)
-            {
-                fishBody.linearVelocity = Vector3.down * Mathf.Max(0f, boatReleaseDownwardSpeed);
-            }
-            else
-            {
-                fishBody.linearVelocity = Vector3.zero;
-            }
-        }
+        FishPhysicsUtility.SetFishDynamic(caughtFish);
+        var xr_interactable = caughtFish.GetComponent<XRGrabInteractable>();
+        xr_interactable.interactionManager = interactionManager;
 
         caughtFishAttachedToBobber = false;
         hooked = false;

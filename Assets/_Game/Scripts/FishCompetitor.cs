@@ -187,13 +187,13 @@ public class FishCompetitor : MonoBehaviour
             {
                 currentState = FishState.Caught;
                 targetBait.DeclareWinner(this);
-                Debug.Log("Fish hooked. Starting hook minigame.");
+                // Debug.Log("Fish hooked. Starting hook minigame.");
                 return;
             }
             else
             {
                 failedBiteAttempts++;
-                Debug.Log("failed bite, backing off");
+                // Debug.Log("failed bite, backing off");
                 currentState = FishState.BiteFail;
             }
         }

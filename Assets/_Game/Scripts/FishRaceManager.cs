@@ -7,7 +7,7 @@ public class FishRaceManager : MonoBehaviour
     [Header("Lake Settings")]
     public List<FishData> allAvailableFish;
     public int totalFishInLake = 30;
-    public float lakeRadius = 25f; 
+    public float lakeRadius = 25f;
     [Tooltip("Optional center point for fish spawning (assign your boat transform). If left empty, this object's transform is used.")]
     public Transform spawnCenter;
 
@@ -15,15 +15,15 @@ public class FishRaceManager : MonoBehaviour
     [Tooltip("How often (in seconds) the lake checks for despawns")]
     public float environmentRefreshRate = 10f;
     [Tooltip("How long to wait between spawning each fish at startup")]
-    public float initialSpawnDelay = 0.2f; 
+    public float initialSpawnDelay = 0.2f;
     [Tooltip("Max fish allowed to respawn during a single environment tick")]
-    public int maxSpawnsPerTick = 2; 
+    public int maxSpawnsPerTick = 2;
 
     [Header("Depth Constraints")]
     [Tooltip("The Y-coordinate of your water surface")]
-    public float waterSurfaceY = 0f; 
+    public float waterSurfaceY = 0f;
     [Tooltip("Set this to your Terrain layer")]
-    public LayerMask terrainLayer; 
+    public LayerMask terrainLayer;
     [Tooltip("How far above the mud the fish should stay")]
     public float bottomClearance = 0.5f;
     [Tooltip("Maximum depth below water surface where fish can spawn. Fish are spawned between (surface - 0.25) and (surface - maxSpawnDepthFromSurface).")]
@@ -78,13 +78,13 @@ public class FishRaceManager : MonoBehaviour
         // 2. Get safe position and spawn
         Vector3 spawnPos = GetRandomUnderwaterPosition();
         Quaternion spawnRotation = chosenData.fishPrefab.transform.rotation;
-        GameObject newFish = Instantiate(chosenData.fishPrefab, spawnPos, spawnRotation);
+        GameObject newFish = Instantiate(chosenData.fishPrefab, spawnPos, spawnRotation, transform);
         
         // 3. Initialize
         FishCompetitor fishScript = newFish.GetComponent<FishCompetitor>();
         if (fishScript == null)
         {
-            Debug.LogWarning($"Spawned fish prefab '{chosenData.fishPrefab.name}' is missing FishCompetitor. Destroying invalid spawn.", this);
+            // Debug.LogWarning($"Spawned fish prefab '{chosenData.fishPrefab.name}' is missing FishCompetitor. Destroying invalid spawn.", this);
             Destroy(newFish);
             return;
         }

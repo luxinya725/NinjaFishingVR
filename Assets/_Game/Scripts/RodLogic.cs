@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
@@ -8,168 +9,96 @@ using XRInputDevices = UnityEngine.XR.InputDevices;
 
 public class RodLogic : MonoBehaviour
 {
-    public Transform rodTip;
-    public Rigidbody bobber;
+    [Header("References")]
+    [SerializeField] private Transform rodTip;
+    [SerializeField] private Rigidbody bobber;
+    [SerializeField] private Transform spool;
+    [SerializeField] private Transform steeringReference;
 
-    public Transform spool;
+    private ReelAudio reelAudio;
+    private Bait bobberBait;
+    private FishRaceManager fishRaceManager;
+    private XRInputDevice cachedRightController;
 
     [Header("Line")]
-    public float lineLength = 5f;
+    [SerializeField] private float lineLength = 5f;
+    [SerializeField] private float minLength = 0.25f;
+    [SerializeField] private float maxLength = 20f;
+    [SerializeField] private float releaseLengthBuffer = 0.15f;
 
     [Header("Reel")]
-    public float reelSpeed = 10f;
-    public float reelRotateAnimSpeed = 10f;
-    public float minLength = 0.01f;
-    public float maxLength = 20f;
+    [SerializeField] private float reelSpeed = 10f;
+    [SerializeField] private float reelRotateAnimSpeed = 10f;
 
     [Header("Input (Right Handle)")]
-    public bool reelReleased = false; // VR button will control this
-    public InputActionProperty reelReleaseAction;
-    [Tooltip("Hold to extend the line.")]
-    public InputActionProperty extendLineAction;
-    [Tooltip("Hold to retract the line.")]
-    public InputActionProperty retractLineAction;
-    [Tooltip("Right joystick used to move the bobber across the water surface.")]
-    public InputActionProperty reelStickAction;
+    [SerializeField] private InputActionProperty reelReleaseAction;
+    [SerializeField] private InputActionProperty extendLineAction;
+    [SerializeField] private InputActionProperty retractLineAction;
+    [SerializeField] private InputActionProperty reelStickAction;
 
     [Header("Bobber Surface Steering")]
     [SerializeField] private float bobberSurfaceMoveSpeed = 2.5f;
-    [SerializeField] private float bobberSurfaceVelocityBlend = 8f;
     [SerializeField] private float stickDeadzone = 0.2f;
-    [SerializeField] private float surfaceHeightOffset = 0.03f;
-    [SerializeField] private bool useFishManagerWaterSurface = true;
-    [SerializeField] private float waterSurfaceY = 45f;
-    [SerializeField] private Transform steeringReference;
     [SerializeField] private bool useReferenceSpaceSteering = true;
     [SerializeField] private bool invertSteerX = false;
     [SerializeField] private bool invertSteerY = false;
     [SerializeField] private bool swapSteerAxes = false;
+    [SerializeField] private bool lockBobberToWaterSurface = false;
+    [SerializeField] private float surfaceHeightOffset = 0.03f;
+
+    [Header("Water")]
+    [SerializeField] private bool useFishManagerWaterSurface = true;
+    [SerializeField] private float waterSurfaceY = 45f;
 
     [Header("Right Controller Fallback")]
     [SerializeField] private bool useDirectRightControllerFallback = true;
     [SerializeField] private float triggerPressThreshold = 0.15f;
 
-    [SerializeField] AnimationCurve castPowerCurve;
+    [Header("Casting")]
+    [SerializeField] private float rodVelocityBoost = 0.8f;
 
-    public float bounceCorrection = 0.2f;
+    private bool reelReleased;
+    private float previousLineLength;
+    private Vector2 cachedSteerInput;
+    private Vector3 lastRodTipPos;
+    private Vector3 rodTipVelocity;
 
-    Vector3 lastRodTipPos;
+    public Vector3 RodTipPosition => rodTip != null ? rodTip.position : transform.position;
+    public Vector3 RodTipVelocity => rodTipVelocity;
+    public bool ReelReleased => reelReleased;
+    public float LineLength => lineLength;
 
-    float prevLength;
-    Vector2 steerInput;
-    Bait bobberBait;
-    FishRaceManager fishRaceManager;
-    XRInputDevice cachedRightController;
-
-    void Start()
+    private void Awake()
     {
-        bobber.useGravity = true;
-        bobber.linearDamping = 1.2f;
-        bobber.angularDamping = 10f;
-
-        if (steeringReference == null)
-        {
-            Camera mainCam = Camera.main;
-            if (mainCam != null)
-            {
-                steeringReference = mainCam.transform;
-            }
-        }
-
+        reelAudio = GetComponent<ReelAudio>();
         bobberBait = bobber != null ? bobber.GetComponent<Bait>() : null;
         fishRaceManager = FindAnyObjectByType<FishRaceManager>();
-        if (useFishManagerWaterSurface && fishRaceManager != null)
+
+        if (steeringReference == null && Camera.main != null)
         {
-            waterSurfaceY = fishRaceManager.waterSurfaceY;
-        }
-
-        lastRodTipPos = rodTip.position;
-    }
-
-    void FixedUpdate()
-    {
-        // Vector3 rodToBobber = (bobber.position - rodTip.position).normalized;
-        // float alignment = Vector3.Dot(rodVelocity, rodToBobber);
-
-        // float speed = rodVelocity.magnitude;
-        // float power = castPowerCurve.Evaluate(speed);
-
-        // if (alignment <= 0)
-        // {
-        //     bobber.linearVelocity += rodVelocity.normalized * power;
-        // }
-
-        HandleSlack();
-        ApplySurfaceSteering();
-
-        // Vector3 rodVelocity = (rodTip.position - lastRodTipPos) / Time.fixedDeltaTime;
-        // lastRodTipPos = rodTip.position;
-        ApplyLineTension();
-    }
-
-    void HandleSlack()
-    {
-        float dist = Vector3.Distance(bobber.position, rodTip.position);
-
-        if (reelReleased)
-        {
-            if (dist > lineLength)
-                lineLength = Mathf.Min(dist, maxLength);
+            steeringReference = Camera.main.transform;
         }
     }
 
-    void ApplyLineTension()
+    private void Start()
     {
-        Vector3 delta = bobber.position - rodTip.position;
-        float dist = delta.magnitude;
+        if (bobber != null)
+        {
+            bobber.useGravity = true;
+            bobber.linearDamping = 1.2f;
+            bobber.angularDamping = 10f;
+        }
 
-        if (dist <= lineLength) return;
-
-        Vector3 dir = delta / dist;
-        float excess = dist - lineLength;
-        bobber.position -= dir * excess;
-
-        float outwardVel = Vector3.Dot(bobber.linearVelocity, dir);
-
-        if (outwardVel > 0)
-            bobber.linearVelocity -= dir * outwardVel;
-            
-            Vector3 rodVelocity = (rodTip.position - lastRodTipPos) / Time.fixedDeltaTime;
-            float rodPull = Vector3.Dot(rodVelocity, -dir);
-            if (rodPull > 0)
-            {
-                bobber.linearVelocity -= bounceCorrection * rodPull * dir;
-            }
+        if (rodTip != null)
+        {
             lastRodTipPos = rodTip.position;
-    }
-
-    void Update()
-    {
-        reelReleased = IsActionPressed(reelReleaseAction);
-
-        float buttonInput = 0f;
-        if (ReadExtendPressed())
-        {
-            buttonInput += 1f;
         }
 
-        if (ReadRetractPressed())
-        {
-            buttonInput -= 1f;
-        }
-
-        lineLength += buttonInput * reelSpeed * Time.deltaTime;
-        lineLength = Mathf.Clamp(lineLength, minLength, maxLength);
-
-        steerInput = ReadSteerInput();
-
-
-        float delta = lineLength - prevLength;
-        prevLength = lineLength;
-        spool.Rotate(0f, 0f, delta * reelRotateAnimSpeed);
+        RefreshWaterSurface();
+        previousLineLength = lineLength;
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
         EnableAction(reelReleaseAction);
         EnableAction(extendLineAction);
@@ -177,7 +106,7 @@ public class RodLogic : MonoBehaviour
         EnableAction(reelStickAction);
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
         DisableAction(reelReleaseAction);
         DisableAction(extendLineAction);
@@ -185,7 +114,109 @@ public class RodLogic : MonoBehaviour
         DisableAction(reelStickAction);
     }
 
-    void ApplySurfaceSteering()
+    private void Update()
+    {
+        reelReleased = IsPressed(reelReleaseAction);
+
+        float reelInput = 0f;
+        if (ReadExtendPressed()) reelInput += 1f;
+        if (ReadRetractPressed()) reelInput -= 1f;
+
+        float effectiveReelSpeed = reelSpeed;
+        if (reelInput < 0f && maxLength > 0f)
+        {
+            effectiveReelSpeed *= 1f + (lineLength * 3f / maxLength);
+        }
+
+        lineLength += reelInput * effectiveReelSpeed * Time.deltaTime;
+        lineLength = Mathf.Clamp(lineLength, minLength, maxLength);
+
+        cachedSteerInput = ReadSteerInput();
+
+        float deltaLength = lineLength - previousLineLength;
+        previousLineLength = lineLength;
+
+        if (spool != null)
+        {
+            spool.Rotate(0f, 0f, deltaLength * reelRotateAnimSpeed, Space.Self);
+        }
+
+        if (reelAudio != null)
+        {
+            reelAudio.currentAngularVelocity = Mathf.Abs(deltaLength) / Mathf.Max(Time.deltaTime, 0.0001f);
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        RefreshRodTipVelocity();
+        RefreshWaterSurface();
+        ApplyBobberSurfaceSteering();
+        ApplyWaterSurfaceLock();
+    }
+
+    public void SyncReleasedLineLengthToDistance()
+    {
+        if (!reelReleased || bobber == null || rodTip == null)
+        {
+            return;
+        }
+
+        float currentDistance = Vector3.Distance(bobber.position, rodTip.position);
+        float desiredLength = currentDistance + releaseLengthBuffer;
+        lineLength = Mathf.Clamp(Mathf.Max(lineLength, desiredLength), minLength, maxLength);
+    }
+
+    public float GetRodVelocityBoostAlong(Vector3 ropeDirectionFromTip)
+    {
+        if (ropeDirectionFromTip.sqrMagnitude < 0.0001f)
+        {
+            return 0f;
+        }
+
+        Vector3 direction = ropeDirectionFromTip.normalized;
+        float along = Vector3.Dot(rodTipVelocity, direction);
+        return Mathf.Max(0f, along) * rodVelocityBoost;
+    }
+
+    public bool TryGetWaterSurfaceY(out float y)
+    {
+        y = waterSurfaceY + surfaceHeightOffset;
+
+        if (!lockBobberToWaterSurface)
+        {
+            return false;
+        }
+
+        if (bobberBait != null && !bobberBait.IsInWater)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private void RefreshRodTipVelocity()
+    {
+        if (rodTip == null)
+        {
+            rodTipVelocity = Vector3.zero;
+            return;
+        }
+
+        rodTipVelocity = (rodTip.position - lastRodTipPos) / Mathf.Max(Time.fixedDeltaTime, 0.0001f);
+        lastRodTipPos = rodTip.position;
+    }
+
+    private void RefreshWaterSurface()
+    {
+        if (useFishManagerWaterSurface && fishRaceManager != null)
+        {
+            waterSurfaceY = fishRaceManager.waterSurfaceY;
+        }
+    }
+
+    private void ApplyBobberSurfaceSteering()
     {
         if (bobber == null)
         {
@@ -197,39 +228,8 @@ public class RodLogic : MonoBehaviour
             return;
         }
 
-        if (useFishManagerWaterSurface && fishRaceManager != null)
-        {
-            waterSurfaceY = fishRaceManager.waterSurfaceY;
-        }
+        Vector2 stick = cachedSteerInput;
 
-        Vector2 stick = steerInput;
-        if (stick.sqrMagnitude < stickDeadzone * stickDeadzone)
-        {
-            return;
-        }
-
-        stick = NormalizeStickMapping(stick);
-        Vector3 moveDirection = CalculateMoveDirection(stick);
-        if (moveDirection.sqrMagnitude < 0.0001f)
-        {
-            return;
-        }
-
-        Vector3 targetVelocity = moveDirection * bobberSurfaceMoveSpeed;
-
-        Vector3 currentVelocity = bobber.linearVelocity;
-        Vector3 horizontalVelocity = new Vector3(currentVelocity.x, 0f, currentVelocity.z);
-        Vector3 blendedHorizontal = Vector3.Lerp(horizontalVelocity, targetVelocity, bobberSurfaceVelocityBlend * Time.fixedDeltaTime);
-
-        bobber.linearVelocity = new Vector3(blendedHorizontal.x, 0f, blendedHorizontal.z);
-
-        Vector3 pos = bobber.position;
-        pos.y = waterSurfaceY + surfaceHeightOffset;
-        bobber.position = pos;
-    }
-
-    Vector2 NormalizeStickMapping(Vector2 stick)
-    {
         if (swapSteerAxes)
         {
             stick = new Vector2(stick.y, stick.x);
@@ -245,35 +245,75 @@ public class RodLogic : MonoBehaviour
             stick.y = -stick.y;
         }
 
-        return stick;
+        if (stick.sqrMagnitude < stickDeadzone * stickDeadzone)
+        {
+            return;
+        }
+
+        Vector3 moveDirection;
+
+        if (useReferenceSpaceSteering && steeringReference != null)
+        {
+            Vector3 forward = Vector3.ProjectOnPlane(steeringReference.forward, Vector3.up);
+            Vector3 right = Vector3.ProjectOnPlane(steeringReference.right, Vector3.up);
+
+            if (forward.sqrMagnitude < 0.0001f || right.sqrMagnitude < 0.0001f)
+            {
+                moveDirection = new Vector3(stick.x, 0f, stick.y).normalized;
+            }
+            else
+            {
+                forward.Normalize();
+                right.Normalize();
+                moveDirection = (right * stick.x + forward * stick.y).normalized;
+            }
+        }
+        else
+        {
+            moveDirection = new Vector3(stick.x, 0f, stick.y).normalized;
+        }
+
+        Vector3 currentVelocity = bobber.linearVelocity;
+        Vector3 steeringVelocity = moveDirection * bobberSurfaceMoveSpeed;
+
+        currentVelocity.x = steeringVelocity.x;
+        currentVelocity.z = steeringVelocity.z;
+
+        bobber.linearVelocity = currentVelocity;
     }
 
-    Vector3 CalculateMoveDirection(Vector2 stick)
+    private void ApplyWaterSurfaceLock()
     {
-        if (!useReferenceSpaceSteering || steeringReference == null)
+        if (bobber == null)
         {
-            return new Vector3(stick.x, 0f, stick.y).normalized;
+            return;
         }
 
-        Vector3 planarForward = Vector3.ProjectOnPlane(steeringReference.forward, Vector3.up).normalized;
-        Vector3 planarRight = Vector3.ProjectOnPlane(steeringReference.right, Vector3.up).normalized;
-
-        if (planarForward.sqrMagnitude < 0.0001f || planarRight.sqrMagnitude < 0.0001f)
+        if (!TryGetWaterSurfaceY(out float surfaceY))
         {
-            return new Vector3(stick.x, 0f, stick.y).normalized;
+            return;
         }
 
-        return (planarRight * stick.x + planarForward * stick.y).normalized;
+        Vector3 position = bobber.position;
+        position.y = surfaceY;
+        bobber.MovePosition(position);
+
+        Vector3 velocity = bobber.linearVelocity;
+        if (velocity.y < 0f)
+        {
+            velocity.y = 0f;
+            bobber.linearVelocity = velocity;
+        }
     }
 
-    bool IsActionPressed(InputActionProperty actionProperty)
+    private bool IsPressed(InputActionProperty actionProperty)
     {
         return actionProperty.action != null && actionProperty.action.IsPressed();
     }
 
-    bool ReadExtendPressed()
+    private bool ReadExtendPressed()
     {
-        if (IsActionPressed(extendLineAction))
+        if (IsPressed(extendLineAction))
         {
             return true;
         }
@@ -283,18 +323,14 @@ public class RodLogic : MonoBehaviour
             return false;
         }
 
-        if (TryGetRightController(out XRInputDevice rightController)
-            && rightController.TryGetFeatureValue(XRCommonUsages.trigger, out float triggerValue))
-        {
-            return triggerValue >= triggerPressThreshold;
-        }
-
-        return false;
+        return TryGetRightController(out XRInputDevice rightController) &&
+               rightController.TryGetFeatureValue(XRCommonUsages.trigger, out float triggerValue) &&
+               triggerValue >= triggerPressThreshold;
     }
 
-    bool ReadRetractPressed()
+    private bool ReadRetractPressed()
     {
-        if (IsActionPressed(retractLineAction))
+        if (IsPressed(retractLineAction))
         {
             return true;
         }
@@ -304,21 +340,20 @@ public class RodLogic : MonoBehaviour
             return false;
         }
 
-        if (TryGetRightController(out XRInputDevice rightController)
-            && rightController.TryGetFeatureValue(XRCommonUsages.secondaryButton, out bool bPressed))
-        {
-            return bPressed;
-        }
-
-        return false;
+        return TryGetRightController(out XRInputDevice rightController) &&
+               rightController.TryGetFeatureValue(XRCommonUsages.secondaryButton, out bool pressed) &&
+               pressed;
     }
 
-    Vector2 ReadSteerInput()
+    private Vector2 ReadSteerInput()
     {
-        Vector2 actionStick = ReadStickValue(reelStickAction);
-        if (actionStick.sqrMagnitude > 0.0001f)
+        Vector2 actionValue = reelStickAction.action != null
+            ? reelStickAction.action.ReadValue<Vector2>()
+            : Vector2.zero;
+
+        if (actionValue.sqrMagnitude > 0.0001f)
         {
-            return actionStick;
+            return actionValue;
         }
 
         if (!useDirectRightControllerFallback)
@@ -326,42 +361,16 @@ public class RodLogic : MonoBehaviour
             return Vector2.zero;
         }
 
-        if (TryGetRightController(out XRInputDevice rightController)
-            && rightController.TryGetFeatureValue(XRCommonUsages.primary2DAxis, out Vector2 rightStick))
+        if (TryGetRightController(out XRInputDevice rightController) &&
+            rightController.TryGetFeatureValue(XRCommonUsages.primary2DAxis, out Vector2 stick))
         {
-            return rightStick;
+            return stick;
         }
 
         return Vector2.zero;
     }
 
-    Vector2 ReadStickValue(InputActionProperty actionProperty)
-    {
-        if (actionProperty.action == null)
-        {
-            return Vector2.zero;
-        }
-
-        return actionProperty.action.ReadValue<Vector2>();
-    }
-
-    void EnableAction(InputActionProperty actionProperty)
-    {
-        if (actionProperty.action != null)
-        {
-            actionProperty.action.Enable();
-        }
-    }
-
-    void DisableAction(InputActionProperty actionProperty)
-    {
-        if (actionProperty.action != null)
-        {
-            actionProperty.action.Disable();
-        }
-    }
-
-    bool TryGetRightController(out XRInputDevice rightController)
+    private bool TryGetRightController(out XRInputDevice rightController)
     {
         if (cachedRightController.isValid)
         {
@@ -369,12 +378,14 @@ public class RodLogic : MonoBehaviour
             return true;
         }
 
-        XRInputDeviceCharacteristics desired = XRInputDeviceCharacteristics.HeldInHand
-            | XRInputDeviceCharacteristics.Controller
-            | XRInputDeviceCharacteristics.Right;
+        XRInputDeviceCharacteristics desired =
+            XRInputDeviceCharacteristics.HeldInHand |
+            XRInputDeviceCharacteristics.Controller |
+            XRInputDeviceCharacteristics.Right;
 
-        var devices = new System.Collections.Generic.List<XRInputDevice>();
+        List<XRInputDevice> devices = new();
         XRInputDevices.GetDevicesWithCharacteristics(desired, devices);
+
         if (devices.Count > 0)
         {
             cachedRightController = devices[0];
@@ -384,5 +395,15 @@ public class RodLogic : MonoBehaviour
 
         rightController = default;
         return false;
+    }
+
+    private static void EnableAction(InputActionProperty actionProperty)
+    {
+        actionProperty.action?.Enable();
+    }
+
+    private static void DisableAction(InputActionProperty actionProperty)
+    {
+        actionProperty.action?.Disable();
     }
 }
