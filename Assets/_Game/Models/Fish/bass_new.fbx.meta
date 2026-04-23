@@ -1,9 +1,19 @@
 fileFormatVersion: 2
-guid: bb9d6caa172114441a2d6856e7e6338d
+guid: f9dbd52abeffe4c0db23db5a5183caf9
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: base_color
+    second: {fileID: 2800000, guid: c248a06ba62034e4daaf8108344d50bc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: normal_map
+    second: {fileID: 2800000, guid: 7510c1bb2c4e7487aa42ebe536a7fbec, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
