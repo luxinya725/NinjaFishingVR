@@ -1098,6 +1098,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FishingRod
       objectReference: {fileID: 0}
+    - target: {fileID: 4497325014573758251, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: bobber
       value: 
@@ -2119,6 +2123,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 330803529072768689, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6972562740646836979}
+    - targetCorrespondingSourceObject: {fileID: 330803529072768689, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6972562740646836987}
   m_SourcePrefab: {fileID: 100100000, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
 --- !u!1 &6972562740646836978 stripped
 GameObject:
@@ -2172,7 +2179,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6972562740646836978}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75e2526087cc54087b7f26441bf29a10, type: 3}
   m_Name: 
@@ -2184,6 +2191,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
   m_PrefabInstance: {fileID: 6972562740646836977}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6972562740646836987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6972562740646836978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1bdc48ee3721482ab6906a062344518, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EzySliceFishSlicer
+  swordTip: {fileID: 0}
+  swordBase: {fileID: 0}
+  crossSectionMaterial: {fileID: 2100000, guid: 93be6a9d5f83445f5a2a447c3d7c7f4f, type: 2}
+  minSliceSpeed: 0.2
+  explosionForce: 3
+  upwardForce: 1
+  destroyAfterSeconds: 4
 --- !u!1001 &9042557210976496889
 PrefabInstance:
   m_ObjectHideFlags: 0
