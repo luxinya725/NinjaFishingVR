@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}
+      propertyPath: m_TagString
+      value: Fish
+      objectReference: {fileID: 0}
     - target: {fileID: 1873736070603433814, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}
       propertyPath: m_LocalScale.x
       value: 12
@@ -181,6 +185,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}
       insertIndex: -1
       addedObject: {fileID: -8178519671369062663}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -7173652639091786735}
     - targetCorrespondingSourceObject: {fileID: -1104751823927148627, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8842208147557614023}
@@ -372,6 +379,27 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!65 &-7173652639091786735
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3375090805001630401}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5961904940197179453 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1104751823927148627, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}

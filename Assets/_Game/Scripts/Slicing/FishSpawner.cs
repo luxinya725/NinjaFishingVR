@@ -1,7 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class FishSpawner : MonoBehaviour
 {
+  [Header("Fish Pool")]
+  public FishRaceManager fishRaceManager;
+  public List<FishData> fishPool = new List<FishData>();
+  [SerializeField] private bool useFishRaceManagerPool = true;
   public GameObject fishPrefab;
 
   public float minInterval = 1.0f;
@@ -18,6 +23,15 @@ public class FishSpawner : MonoBehaviour
 
   private float timer;
   private float nextSpawnTime;
+  private readonly List<Collider> spawnedFishColliders = new List<Collider>();
+
+  void Awake()
+  {
+    if (fishRaceManager == null)
+    {
+      fishRaceManager = FindAnyObjectByType<FishRaceManager>();
+    }
+  }
 
   void Start()
   {
@@ -61,21 +75,76 @@ public class FishSpawner : MonoBehaviour
 
   void SpawnBatch()
   {
-    if (fishPrefab == null) return;
-
     int count = Random.Range(minSpawnCount, maxSpawnCount + 1);
 
     for (int i = 0; i < count; i++)
     {
-      SpawnSingleFish();
+      GameObject prefab = ChooseSpawnPrefab();
+      if (prefab == null)
+      {
+        Debug.LogWarning("FishSpawner: no fish prefab available to spawn.", this);
+        return;
+      }
+
+      SpawnSingleFish(prefab);
     }
   }
 
-  void SpawnSingleFish()
+  GameObject ChooseSpawnPrefab()
   {
-    GameObject newFish = Instantiate(fishPrefab, transform.position, Random.rotation, transform);
-    newFish.GetComponent<FishCompetitor>().currentState = FishCompetitor.FishState.Caught;
-    // newFish.transform.localScale = slicingTargetScale;
+    if (useFishRaceManagerPool && fishRaceManager != null && fishRaceManager.allAvailableFish != null)
+    {
+      GameObject prefab = ChooseRandomPrefabFromFishData(fishRaceManager.allAvailableFish);
+      if (prefab != null)
+      {
+        return prefab;
+      }
+    }
+
+    if (fishPool != null && fishPool.Count > 0)
+    {
+      GameObject prefab = ChooseRandomPrefabFromFishData(fishPool);
+      if (prefab != null)
+      {
+        return prefab;
+      }
+    }
+
+    return fishPrefab;
+  }
+
+  GameObject ChooseRandomPrefabFromFishData(List<FishData> fishDataList)
+  {
+    List<GameObject> validPrefabs = new List<GameObject>();
+    for (int i = 0; i < fishDataList.Count; i++)
+    {
+      FishData fishData = fishDataList[i];
+      if (fishData != null && fishData.fishPrefab != null)
+      {
+        validPrefabs.Add(fishData.fishPrefab);
+      }
+    }
+
+    if (validPrefabs.Count == 0)
+    {
+      return null;
+    }
+
+    return validPrefabs[Random.Range(0, validPrefabs.Count)];
+  }
+
+  void SpawnSingleFish(GameObject prefab)
+  {
+    CleanupSpawnedColliderCache();
+
+    GameObject newFish = Instantiate(prefab, transform.position, Random.rotation, transform);
+    FishCompetitor fish = newFish.GetComponent<FishCompetitor>();
+    if (fish != null)
+    {
+      fish.currentState = FishCompetitor.FishState.Caught;
+    }
+
+    newFish.transform.localScale = slicingTargetScale;
 
     Rigidbody rb = newFish.GetComponent<Rigidbody>();
     if (rb != null)
@@ -92,9 +161,58 @@ public class FishSpawner : MonoBehaviour
       rb.AddForce(force, ForceMode.Impulse);
     }
 
+    RegisterNoCollisionWithOtherSpawnedFish(newFish);
     newFish.AddComponent<FishLife>();
 
     Destroy(newFish, 5f);
+  }
+
+  void RegisterNoCollisionWithOtherSpawnedFish(GameObject newFish)
+  {
+    Collider[] newFishColliders = newFish.GetComponentsInChildren<Collider>(includeInactive: false);
+    if (newFishColliders == null || newFishColliders.Length == 0)
+    {
+      return;
+    }
+
+    for (int i = 0; i < newFishColliders.Length; i++)
+    {
+      Collider newCollider = newFishColliders[i];
+      if (newCollider == null)
+      {
+        continue;
+      }
+
+      for (int j = 0; j < spawnedFishColliders.Count; j++)
+      {
+        Collider otherCollider = spawnedFishColliders[j];
+        if (otherCollider == null)
+        {
+          continue;
+        }
+
+        Physics.IgnoreCollision(newCollider, otherCollider, true);
+      }
+    }
+
+    for (int i = 0; i < newFishColliders.Length; i++)
+    {
+      if (newFishColliders[i] != null)
+      {
+        spawnedFishColliders.Add(newFishColliders[i]);
+      }
+    }
+  }
+
+  void CleanupSpawnedColliderCache()
+  {
+    for (int i = spawnedFishColliders.Count - 1; i >= 0; i--)
+    {
+      if (spawnedFishColliders[i] == null)
+      {
+        spawnedFishColliders.RemoveAt(i);
+      }
+    }
   }
 }
 
