@@ -9,7 +9,7 @@ public class FishCatch : MonoBehaviour
     private Rigidbody body;
     private XRGrabInteractable grabInteractable;
 
-    private void Reset()
+    private void Awake()
     {
         body = GetComponent<Rigidbody>();
         grabInteractable = GetComponent<XRGrabInteractable>();

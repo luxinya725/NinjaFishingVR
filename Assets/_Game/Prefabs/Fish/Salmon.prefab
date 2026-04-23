@@ -115,7 +115,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2136bf1f20609548b2504d8737c1b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishCompetitor
-  myData: {fileID: 0}
+  fishName: Salmon
+  spawnWeight: 5
+  swimSpeed: 5.5
+  despawnProbability: 12
+  biteProbability: 0.55
+  minigameDifficulty: 0.3
   currentState: 0
   idleSurfaceClearance: 0.25
   biteSurfaceClearance: 0.15
@@ -292,13 +297,11 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 345640926234199856}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d6917146bf6c4c45becb135352c64db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  body: {fileID: 0}
-  grabInteractable: {fileID: 0}
 --- !u!4 &1116934745900883338 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bb9d6caa172114441a2d6856e7e6338d, type: 3}

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3720453901572528917}
   - component: {fileID: 4666958177575130923}
   - component: {fileID: 6723600593478305106}
-  - component: {fileID: 4548322560166309241}
+  - component: {fileID: 6558527313850741883}
   m_Layer: 0
   m_Name: NeonTetra
   m_TagString: Fish
@@ -48,7 +48,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2136bf1f20609548b2504d8737c1b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishCompetitor
-  myData: {fileID: 0}
+  fishName: Neon Tetra
+  spawnWeight: 10
+  swimSpeed: 7
+  despawnProbability: 12
+  biteProbability: 0.55
+  minigameDifficulty: 0.2
   currentState: 0
   idleSurfaceClearance: 0.25
   biteSurfaceClearance: 0.15
@@ -217,27 +222,18 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
---- !u!65 &4548322560166309241
-BoxCollider:
+--- !u!114 &6558527313850741883
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2238985628589332083}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d6917146bf6c4c45becb135352c64db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &9206210208671748156
 PrefabInstance:
   m_ObjectHideFlags: 0

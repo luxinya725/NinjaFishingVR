@@ -138,7 +138,7 @@ public class BaitHookMinigameController : MonoBehaviour
         circleDirection = RandomDirectionOnHorizontalPlane();
         directionTimer = 0f;
 
-        float fishDifficulty = GetFishDifficulty(hookedWinner.myData);
+        float fishDifficulty = GetFishDifficulty(hookedWinner);
         lastFishDifficulty = fishDifficulty;
         activeFillPerSecond = Mathf.Lerp(progressFillPerSecondEasy, progressFillPerSecondHard, fishDifficulty);
         activeDrainPerSecond = Mathf.Lerp(progressDrainPerSecondEasy, progressDrainPerSecondHard, fishDifficulty);
@@ -373,20 +373,11 @@ public class BaitHookMinigameController : MonoBehaviour
         }
     }
 
-    private float GetFishDifficulty(FishData fish)
+    private float GetFishDifficulty(FishCompetitor fish)
     {
-        if (fish == null)
-        {
-            return 0.5f;
-        }
-
-        if (fish.minigameDifficulty > 0f)
-        {
-            return Mathf.Clamp01(fish.minigameDifficulty);
-        }
-
-        float speedT = Mathf.InverseLerp(0f, Mathf.Max(0.01f, maxFishSwimSpeedForDifficulty), fish.swimSpeed);
-        float biteT = 1f - Mathf.Clamp01(fish.biteProbability);
+        // return fish.minigameDifficulty;
+        float speedT = Mathf.InverseLerp(0f, Mathf.Max(0.01f, maxFishSwimSpeedForDifficulty), fish.SwimSpeed);
+        float biteT = 1f - Mathf.Clamp01(fish.BiteProbability);
         return Mathf.Clamp01((speedT + biteT) * 0.5f);
     }
 
