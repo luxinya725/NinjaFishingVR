@@ -150,6 +150,6 @@ public class EzySliceFishSlicer : MonoBehaviour
     rb.angularVelocity = Vector3.zero;
     rb.AddForce(forceDirection * explosionForce + Vector3.up * upwardForce, ForceMode.Impulse);
 
-    // Destroy(hullObject, destroyAfterSeconds);
+    Destroy(hullObject, destroyAfterSeconds);
   }
 }
