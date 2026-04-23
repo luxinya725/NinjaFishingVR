@@ -66,11 +66,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       propertyPath: m_Name
-      value: Shark
+      value: shark
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
+      propertyPath: m_TagString
+      value: Fish
       objectReference: {fileID: 0}
     - target: {fileID: 1151388028547126963, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       propertyPath: m_LocalScale.x
@@ -113,6 +117,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3711972701172385474}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1846214991883308705}
     - targetCorrespondingSourceObject: {fileID: 8164078558771037576, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2731932243354614290}
@@ -331,3 +338,24 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!65 &-1846214991883308705
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6412728420103399775}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}

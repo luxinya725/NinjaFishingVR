@@ -910,6 +910,7 @@ MonoBehaviour:
   ambienceClips:
   - {fileID: 8300000, guid: f30c8052428f647a3aab79c9adb6257c, type: 3}
   - {fileID: 8300000, guid: d418febd5f59541169ca27e2cadd5832, type: 3}
+  general_volume: 1
 --- !u!4 &1034338480
 Transform:
   m_ObjectHideFlags: 0
@@ -1677,7 +1678,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcf25bd21cbf64bc2af7f96954bf3b21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
-  fishPrefab: {fileID: 7850428070620968522, guid: c44cf54d252110c4ba162c6a5f22c3e8, type: 3}
+  fishPrefab: {fileID: 3375090805001630401, guid: e66c21816c1802242b57d64d30f408c3, type: 3}
   minInterval: 1
   maxInterval: 3
   minSpawnCount: 1
@@ -1695,7 +1696,7 @@ Transform:
   m_GameObject: {fileID: 1439474675}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 494.154, y: 31.394, z: 659.23}
+  m_LocalPosition: {x: 492.822, y: 29.693, z: 659.701}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1729,14 +1730,12 @@ MonoBehaviour:
   boatCollisionMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  autoReleaseOnWaterExit: 1
   boatReleaseRayStartHeight: 2.5
   boatReleaseRayDistance: 6
   boatReleaseSurfaceOffset: 0.04
   boatReleaseFallbackHeight: 0.35
   boatReleaseDownwardSpeed: 0.25
   hookResultIndicatorDuration: 1.75
-  keepCaughtFishAttachedToBobber: 1
   releaseCaughtFishAction:
     m_UseReference: 0
     m_Action:
@@ -1750,6 +1749,7 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: 0}
   useRightControllerAButtonFallback: 1
+  interactionManager: {fileID: 0}
 --- !u!114 &1484808947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1781,6 +1781,7 @@ MonoBehaviour:
   inWaterLinearDamping: 5
   outOfWaterLinearDamping: 0
   splashSoundClip: {fileID: 8300000, guid: e1892684ce9ec44838889e8c2994045f, type: 3}
+  plopVariation: {fileID: 0}
 --- !u!114 &1484808949
 MonoBehaviour:
   m_ObjectHideFlags: 0
