@@ -181,6 +181,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}
       insertIndex: -1
       addedObject: {fileID: -8178519671369062663}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3528085987070040372}
     - targetCorrespondingSourceObject: {fileID: -1104751823927148627, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8842208147557614023}
@@ -202,7 +205,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2136bf1f20609548b2504d8737c1b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishCompetitor
-  myData: {fileID: 0}
+  fishName: Pufferfish
+  spawnWeight: 4
+  swimSpeed: 3.2
+  despawnProbability: 9
+  biteProbability: 0.35
+  minigameDifficulty: 0.5
   currentState: 0
   idleSurfaceClearance: 0.25
   biteSurfaceClearance: 0.15
@@ -372,6 +380,18 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &3528085987070040372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3375090805001630401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d6917146bf6c4c45becb135352c64db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &5961904940197179453 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1104751823927148627, guid: c585134c4a3c94a4986def5883bf8baa, type: 3}

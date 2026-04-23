@@ -105,7 +105,7 @@ public class BaitRaceController : MonoBehaviour
         }
 
         raceOver = true;
-        string winnerName = winner.myData != null ? winner.myData.fishName : winner.name;
+        string winnerName = winner.FishName;
         // Debug.Log($"Hooked! {winnerName} won!");
 
         // Tell the losers to go back to wandering.

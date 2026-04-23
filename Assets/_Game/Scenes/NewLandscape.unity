@@ -329,6 +329,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8039683831957806591, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
+      propertyPath: interactionManager
+      value: 
+      objectReference: {fileID: 1812224601}
     - target: {fileID: 9051933351314691024, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -433,6 +437,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbafe98e34552514ba888640f20c709c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!1 &405330628 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8748015981010857370, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+  m_PrefabInstance: {fileID: 723783776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &405330633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9145610355808660507, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+  m_PrefabInstance: {fileID: 723783776}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 405330628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0cb9aa70a22847b5925ee5f067c10a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &405330635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 405330628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b5fa0bd8c6679747aef831d41dccbbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  xrOrigin: {fileID: 405330633}
+  spawnPoint: {fileID: 0}
+  matchHeight: 0
 --- !u!1001 &723783776
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -706,8 +741,16 @@ PrefabInstance:
       value: -23
       objectReference: {fileID: 0}
     - target: {fileID: 7975968113075464420, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7975968113075464420, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.5
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7975968113075464420, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7975968113704794303, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_Enabled
@@ -723,31 +766,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 438.7
+      value: 437.9
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 29.112
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 508.38
+      value: 508.01
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.64395
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.76506764
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -755,7 +798,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -99.826
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -778,7 +821,10 @@ PrefabInstance:
     - {fileID: 4584063086838822119, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
     - {fileID: 9174932905566411818, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8748015981010857370, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 405330635}
   m_SourcePrefab: {fileID: 100100000, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
 --- !u!1 &782763917
 GameObject:
@@ -1254,11 +1300,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87db2844ac1db194089b27ae48bc146d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishRaceManager
-  allAvailableFish:
-  - {fileID: 11400000, guid: b767bb08bed50d34792eaee08f6266fc, type: 2}
-  - {fileID: 11400000, guid: 444302486ba087b479196919a5572308, type: 2}
-  - {fileID: 11400000, guid: b70436d1194084b4b8076db2e3691e8b, type: 2}
-  - {fileID: 11400000, guid: b767bb08bed50d34792eaee08f6266fc, type: 2}
+  fishPrefabs:
+  - {fileID: 3720453901572528917, guid: e7b95b94d9ab4e24ea7e7f612bb57b73, type: 3}
+  - {fileID: -7065767927442574427, guid: e66c21816c1802242b57d64d30f408c3, type: 3}
+  - {fileID: -225125408334594732, guid: f3fd5b75974b0664f88a86506620fe52, type: 3}
+  - {fileID: -117411416887081455, guid: c130cca12f509436b928959e84cce3c0, type: 3}
+  - {fileID: -4994385312240608617, guid: 6140a9b2b8a34e9439a39f465c726c6d, type: 3}
   totalFishInLake: 40
   lakeRadius: 30
   spawnCenter: {fileID: 1336852824}
@@ -1581,7 +1628,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3467949570654971801, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4688226679039560966, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
       propertyPath: m_Name
@@ -1589,7 +1636,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7940068225172851027, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8707259750993806945, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
       propertyPath: m_LocalPosition.x

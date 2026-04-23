@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class FishRaceManager : MonoBehaviour
 {
     [Header("Lake Settings")]
-    public List<FishData> allAvailableFish;
+    [SerializeField] private List<FishCompetitor> fishPrefabs;
     public int totalFishInLake = 30;
     public float lakeRadius = 25f;
     [Tooltip("Optional center point for fish spawning (assign your boat transform). If left empty, this object's transform is used.")]
@@ -59,109 +60,43 @@ public class FishRaceManager : MonoBehaviour
 
     public void SpawnSingleFish()
     {
-        if (environmentSuspended)
-        {
-            return;
-        }
-
+        if (environmentSuspended) { return; }
         CleanupActiveFishList();
-        if (allActiveFish.Count >= totalFishInLake)
-        {
-            return;
-        }
+        if (allActiveFish.Count >= totalFishInLake) { return; }
 
-        // 1. Use the weighted sampling instead of pure random
-        FishData chosenData = ChooseRandomFishByWeight();
-        if (chosenData == null || chosenData.fishPrefab == null)
-        {
-            return;
-        }
-
-        // 2. Get safe position and spawn
-        Vector3 spawnPos = GetRandomUnderwaterPosition();
-        Quaternion spawnRotation = chosenData.fishPrefab.transform.rotation;
-        GameObject newFish = Instantiate(chosenData.fishPrefab, spawnPos, spawnRotation, transform);
-        
-        // 3. Initialize
-        FishCompetitor fishScript = newFish.GetComponent<FishCompetitor>();
-        if (fishScript == null)
-        {
-            // Debug.LogWarning($"Spawned fish prefab '{chosenData.fishPrefab.name}' is missing FishCompetitor. Destroying invalid spawn.", this);
-            Destroy(newFish);
-            return;
-        }
-
-        fishScript.InitializeIdle(chosenData, this);
-        allActiveFish.Add(fishScript);
+        FishCompetitor chosenFish = ChooseRandomFishByWeight();
+        FishCompetitor newFish = Instantiate
+        (
+            chosenFish,
+            GetRandomUnderwaterPosition(),
+            chosenFish.transform.rotation,
+            transform
+        );
+        newFish.InitializeIdle(this);
+        allActiveFish.Add(newFish);
     }
 
     // --- PROBABILITY SAMPLING ---
-    private FishData ChooseRandomFishByWeight()
+    private FishCompetitor ChooseRandomFishByWeight()
     {
-        if (allAvailableFish == null || allAvailableFish.Count == 0)
-        {
-            return null;
-        }
+        if (fishPrefabs.Count == 0) { return null; }
 
-        float totalWeight = 0;
-        foreach (FishData fish in allAvailableFish)
-        {
-            if (fish == null || fish.fishPrefab == null)
-            {
-                continue;
-            }
-
-            totalWeight += Mathf.Max(0f, fish.spawnWeight);
-        }
-
-        if (totalWeight <= 0f)
-        {
-            foreach (FishData fish in allAvailableFish)
-            {
-                if (fish != null && fish.fishPrefab != null)
-                {
-                    return fish;
-                }
-            }
-
-            return null;
-        }
+        float totalWeight = fishPrefabs.Sum(fish => fish.SpawnWeight);
 
         float randomRoll = Random.Range(0, totalWeight);
 
-        foreach (FishData fish in allAvailableFish)
+        foreach (FishCompetitor fish in fishPrefabs)
         {
-            if (fish == null || fish.fishPrefab == null)
-            {
-                continue;
-            }
-
-            randomRoll -= Mathf.Max(0f, fish.spawnWeight);
-            if (randomRoll <= 0)
-            {
-                return fish;
-            }
+            randomRoll -= fish.SpawnWeight;
+            if (randomRoll <= 0) { return fish; }
         }
-        
-        // Fallback
-        foreach (FishData fish in allAvailableFish)
-        {
-            if (fish != null && fish.fishPrefab != null)
-            {
-                return fish;
-            }
-        }
-
         return null;
     }
 
     // --- DESPAWN & REPLENISH ---
     private void EnvironmentTick()
     {
-        if (environmentSuspended)
-        {
-            return;
-        }
+        if (environmentSuspended) { return; }
 
         CleanupActiveFishList();
 
@@ -174,7 +109,7 @@ public class FishRaceManager : MonoBehaviour
             if (fish != null && fish.currentState == FishCompetitor.FishState.Idle)
             {
                 float roll = Random.Range(0f, 100f);
-                float despawnChance = fish.myData != null ? fish.myData.despawnProbability : 0f;
+                float despawnChance = fish.DespawnProbability;
 
                 if (roll <= despawnChance)
                 {
@@ -191,10 +126,7 @@ public class FishRaceManager : MonoBehaviour
         // Pick whichever number is smaller: the missing fish, or our speed limit
         int fishToSpawnThisTick = Mathf.Min(missingFishCount, maxSpawnsPerTick); 
 
-        for (int i = 0; i < fishToSpawnThisTick; i++)
-        {
-            SpawnSingleFish();
-        }
+        for (int i = 0; i < fishToSpawnThisTick; i++) { SpawnSingleFish(); }
     }
 
     // --- DEPTH RAYCASTING ---
@@ -241,10 +173,7 @@ public class FishRaceManager : MonoBehaviour
     {
         for (int i = allActiveFish.Count - 1; i >= 0; i--)
         {
-            if (allActiveFish[i] == null)
-            {
-                allActiveFish.RemoveAt(i);
-            }
+            if (allActiveFish[i] == null) { allActiveFish.RemoveAt(i); }
         }
     }
 

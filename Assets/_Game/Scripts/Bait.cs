@@ -24,8 +24,6 @@ public class Bait : MonoBehaviour
     [Header("Caught Fish Carry & Release")]
     [Tooltip("Optional explicit action for releasing a caught fish from the bobber.")]
     [SerializeField] private InputActionProperty releaseCaughtFishAction;
-    [Tooltip("Use right controller A button (primaryButton) as fallback detach input.")]
-    [SerializeField] private bool useRightControllerAButtonFallback = true;
 
     private BaitRaceController raceController;
     private BaitHookMinigameController hookMinigameController;
@@ -144,7 +142,9 @@ public class Bait : MonoBehaviour
         if (fishCaught)
         {
             FishCatch fishCatch = caughtFish.GetComponent<FishCatch>();
-            fishCatch.AttachTo(transform, interactionManager);
+            Debug.Log(interactionManager);
+            Debug.Log(fishCatch);
+            fishCatch.AttachTo(null, interactionManager);
             
             if (raceController != null) { raceController.ResetCurrentRace(); }
             

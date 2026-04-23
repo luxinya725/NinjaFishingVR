@@ -3,13 +3,25 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class FishCompetitor : MonoBehaviour
 {
-    [HideInInspector] public FishData myData;
+    [Header("Fish Data")]
+    [SerializeField] private string fishName = "Standard Fish";
+    [Tooltip("Higher number = more likely to spawn")]
+    [SerializeField] private float spawnWeight = 50f; 
+    [SerializeField] private float swimSpeed = 3f;
+    [SerializeField] private float despawnProbability = 10f;
+    [Tooltip("Chance of biting (0-1)")]
+    [SerializeField] private float biteProbability = 0.2f;
+    [Tooltip("Hook minigame difficulty: 0 = easy, 1 = hard. If <= 0, Bait can infer difficulty from fish stats.")]
+    [Range(0f, 1f)]
+    [SerializeField] private float minigameDifficulty = 0f;
+
     private Bait targetBait;
     
     public enum FishState { Idle, Attracted, Biting, BiteFail, Caught }
+    [Header("Fish Competitor")]
     public FishState currentState = FishState.Idle;
 
-    private FishRaceManager manager;
+    private FishRaceManager fishRaceManager;
     private Vector3 wanderTarget;
     private Rigidbody fishRigidbody;
     
@@ -34,10 +46,16 @@ public class FishCompetitor : MonoBehaviour
     private float biteStateElapsed;
     private float biteAttemptTimer;
 
-    public void InitializeIdle(FishData data, FishRaceManager lakeManager)
+    public string FishName => fishName;
+    public float BiteProbability => biteProbability;
+    public float MinigameDifficulty => minigameDifficulty;
+    public float DespawnProbability => despawnProbability;
+    public float SwimSpeed => swimSpeed;
+    public float SpawnWeight => spawnWeight;
+
+    public void InitializeIdle(FishRaceManager fishRaceManager)
     {
-        myData = data;
-        manager = lakeManager;
+        this.fishRaceManager = fishRaceManager;
         currentState = FishState.Idle;
 
         // Setup Rigidbody for swimming (no gravity, kinematic movement)
@@ -110,7 +128,7 @@ public class FishCompetitor : MonoBehaviour
 
     private void WanderAroundLake()
     {
-        Vector3 nextPos = Vector3.MoveTowards(transform.position, wanderTarget, (myData.swimSpeed * 0.5f) * Time.deltaTime);
+        Vector3 nextPos = Vector3.MoveTowards(transform.position, wanderTarget, (swimSpeed * 0.5f) * Time.deltaTime);
         nextPos = ClampBelowWaterSurface(nextPos, idleSurfaceClearance);
         MoveToPosition(nextPos);
         transform.LookAt(wanderTarget);
@@ -124,9 +142,9 @@ public class FishCompetitor : MonoBehaviour
     private void PickNewWanderTarget()
     {
         // Ask the manager for a safe, raycasted spot
-        if (manager != null)
+        if (fishRaceManager != null)
         {
-            wanderTarget = manager.GetRandomUnderwaterPosition();
+            wanderTarget = fishRaceManager.GetRandomUnderwaterPosition();
             return;
         }
 
@@ -154,7 +172,7 @@ public class FishCompetitor : MonoBehaviour
             biteAttemptTimer = 0f;
             attractedStateElapsed = 0f;
         }
-        Vector3 nextPos = Vector3.MoveTowards(transform.position, targetBait.transform.position, myData.swimSpeed * Time.deltaTime);
+        Vector3 nextPos = Vector3.MoveTowards(transform.position, targetBait.transform.position, swimSpeed * Time.deltaTime);
         nextPos = ClampBelowWaterSurface(nextPos, biteSurfaceClearance);
         MoveToPosition(nextPos);
     }
@@ -182,7 +200,7 @@ public class FishCompetitor : MonoBehaviour
             bool forceHook = (maxFailedBiteAttemptsBeforeAutoHook > 0 && failedBiteAttempts >= maxFailedBiteAttemptsBeforeAutoHook)
                 || (maxBiteTimeBeforeAutoHook > 0f && biteStateElapsed >= maxBiteTimeBeforeAutoHook);
 
-            float biteChance = Mathf.Clamp01(myData != null ? myData.biteProbability : 0.2f);
+            float biteChance = biteProbability;
             if (forceHook || Random.value < biteChance)
             {
                 currentState = FishState.Caught;
@@ -213,7 +231,7 @@ public class FishCompetitor : MonoBehaviour
 
     private Vector3 ClampBelowWaterSurface(Vector3 position, float clearance)
     {
-        if (manager == null)
+        if (fishRaceManager == null)
         {
             return position;
         }
@@ -223,7 +241,7 @@ public class FishCompetitor : MonoBehaviour
             RefreshSurfaceTopOffset();
         }
 
-        float maxY = manager.WaterSurfaceY - Mathf.Abs(clearance) - surfaceTopOffset;
+        float maxY = fishRaceManager.WaterSurfaceY - Mathf.Abs(clearance) - surfaceTopOffset;
         if (position.y > maxY)
         {
             position.y = maxY;
