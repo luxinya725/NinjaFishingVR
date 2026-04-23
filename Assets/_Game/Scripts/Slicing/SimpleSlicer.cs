@@ -8,15 +8,19 @@ public class SimpleSlicer : MonoBehaviour
   void OnTriggerEnter(Collider other)
   {
     Debug.Log(other);
-    if (other.CompareTag("Fish"))
+    GameObject rootObject = other.attachedRigidbody != null
+      ? other.attachedRigidbody.gameObject
+      : other.transform.root.gameObject;
+
+    if (rootObject.CompareTag("Fish"))
     {
-      Vector3 spawnPos = other.transform.position;
-      Quaternion spawnRot = other.transform.rotation;
+      Vector3 spawnPos = other.bounds.center;
+      Quaternion spawnRot = rootObject.transform.rotation;
 
       SpawnHalf(spawnPos, spawnRot, Vector3.left);
       SpawnHalf(spawnPos, spawnRot, Vector3.right);
 
-      Destroy(other.gameObject);
+      Destroy(rootObject);
 
       Debug.Log("Sliced!");
     }
