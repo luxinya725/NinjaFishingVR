@@ -142,7 +142,9 @@ public class Bait : MonoBehaviour
         if (fishCaught)
         {
             FishCatch fishCatch = caughtFish.GetComponent<FishCatch>();
-            fishCatch.AttachTo(transform, interactionManager);
+            Debug.Log(interactionManager);
+            Debug.Log(fishCatch);
+            fishCatch.AttachTo(null, interactionManager);
             
             if (raceController != null) { raceController.ResetCurrentRace(); }
             

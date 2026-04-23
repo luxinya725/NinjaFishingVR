@@ -14,10 +14,10 @@ public class SpawnPoint : MonoBehaviour
         Vector3 targetPos = spawnPoint.position;
 
         // If height should NOT change, keep current XR Origin Y
-        if (!matchHeight)
-        {
-            targetPos.y = xrOrigin.transform.position.y;
-        }
+        // if (!matchHeight)
+        // {
+        //     targetPos.y = xrOrigin.transform.position.y;
+        // }
 
         xrOrigin.MoveCameraToWorldLocation(targetPos);
         xrOrigin.MatchOriginUpCameraForward(

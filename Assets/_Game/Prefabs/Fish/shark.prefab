@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       propertyPath: m_Name
-      value: Shark
+      value: shark
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       propertyPath: m_Layer
@@ -113,6 +113,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3711972701172385474}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2637439604550353213}
     - targetCorrespondingSourceObject: {fileID: 8164078558771037576, guid: 96ce7147d2cab5942a0732d901d9fac8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2731932243354614290}
@@ -161,7 +164,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2136bf1f20609548b2504d8737c1b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishCompetitor
-  myData: {fileID: 0}
+  fishName: Shark
+  spawnWeight: 1
+  swimSpeed: 2.2
+  despawnProbability: 7
+  biteProbability: 0.4
+  minigameDifficulty: 0.7
   currentState: 0
   idleSurfaceClearance: 0.25
   biteSurfaceClearance: 0.15
@@ -331,3 +339,15 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &2637439604550353213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6412728420103399775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d6917146bf6c4c45becb135352c64db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
