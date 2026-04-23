@@ -4,7 +4,7 @@ using UnityEngine;
 public class FishCompetitor : MonoBehaviour
 {
     [HideInInspector] public FishData myData;
-    private IBaitRaceTarget targetBait;
+    private Bait targetBait;
     
     public enum FishState { Idle, Attracted, Biting, BiteFail, Caught }
     public FishState currentState = FishState.Idle;
@@ -65,7 +65,7 @@ public class FishCompetitor : MonoBehaviour
         PickNewWanderTarget();
     }
 
-    public void StartRace(IBaitRaceTarget bait)
+    public void StartRace(Bait bait)
     {
         if (bait == null || currentState == FishState.Caught)
         {
@@ -136,7 +136,7 @@ public class FishCompetitor : MonoBehaviour
     private void SwimToBait()
     {
         attractedStateElapsed += Time.deltaTime;
-        transform.LookAt(targetBait.BaitTransform.position);
+        transform.LookAt(targetBait.transform.position);
 
         // Check if fish is close enough to start biting
         bool shouldStartBiting = IsWithinBiteRange();
@@ -154,14 +154,14 @@ public class FishCompetitor : MonoBehaviour
             biteAttemptTimer = 0f;
             attractedStateElapsed = 0f;
         }
-        Vector3 nextPos = Vector3.MoveTowards(transform.position, targetBait.BaitTransform.position, myData.swimSpeed * Time.deltaTime);
+        Vector3 nextPos = Vector3.MoveTowards(transform.position, targetBait.transform.position, myData.swimSpeed * Time.deltaTime);
         nextPos = ClampBelowWaterSurface(nextPos, biteSurfaceClearance);
         MoveToPosition(nextPos);
     }
     
     private void BiteBait()
     {
-        transform.LookAt(targetBait.BaitTransform.position);
+        transform.LookAt(targetBait.transform.position);
         biteStateElapsed += Time.deltaTime;
         biteAttemptTimer += Time.deltaTime;
 
@@ -171,7 +171,7 @@ public class FishCompetitor : MonoBehaviour
         if (!inRange)
         {
             // Keep pursuing while in bite state so fast or moving bobbers are still catchable.
-            Vector3 chasePos = Vector3.MoveTowards(transform.position, targetBait.BaitTransform.position, biteSpeed * Time.deltaTime);
+            Vector3 chasePos = Vector3.MoveTowards(transform.position, targetBait.transform.position, biteSpeed * Time.deltaTime);
             chasePos = ClampBelowWaterSurface(chasePos, biteSurfaceClearance);
             MoveToPosition(chasePos);
         }
@@ -206,7 +206,7 @@ public class FishCompetitor : MonoBehaviour
             return;
         }
 
-        Vector3 nextPos = Vector3.MoveTowards(transform.position, targetBait.BaitTransform.position, biteSpeed * Time.deltaTime);
+        Vector3 nextPos = Vector3.MoveTowards(transform.position, targetBait.transform.position, biteSpeed * Time.deltaTime);
         nextPos = ClampBelowWaterSurface(nextPos, biteSurfaceClearance);
         MoveToPosition(nextPos);
     }
@@ -287,7 +287,7 @@ public class FishCompetitor : MonoBehaviour
 
     private bool HasTargetBait()
     {
-        return targetBait != null && targetBait.BaitTransform != null;
+        return targetBait != null && targetBait.transform != null;
     }
 
     private bool IsWithinBiteRange()
@@ -297,12 +297,12 @@ public class FishCompetitor : MonoBehaviour
             return false;
         }
 
-        Vector3 toBait = targetBait.BaitTransform.position - transform.position;
+        Vector3 toBait = targetBait.transform.position - transform.position;
         float horizontalDistance = new Vector2(toBait.x, toBait.z).magnitude;
         float verticalDistance = Mathf.Abs(toBait.y);
-        float dynamicHorizontalRange = Mathf.Max(biteHorizontalRange, (targetBait.BiteRadius > 0f ? targetBait.BiteRadius * 0.85f : 0.45f));
+        float dynamicHorizontalRange = Mathf.Max(biteHorizontalRange, (targetBait.biteRadius > 0f ? targetBait.biteRadius * 0.85f : 0.45f));
         float verticalCompensation = Mathf.Max(0f, surfaceTopOffset + Mathf.Abs(biteSurfaceClearance));
-        float dynamicVerticalTolerance = Mathf.Max(biteVerticalTolerance, targetBait.BiteRadius + verticalCompensation);
+        float dynamicVerticalTolerance = Mathf.Max(biteVerticalTolerance, targetBait.biteRadius + verticalCompensation);
         return horizontalDistance <= dynamicHorizontalRange && verticalDistance <= dynamicVerticalTolerance;
     }
 
@@ -313,9 +313,9 @@ public class FishCompetitor : MonoBehaviour
             return false;
         }
 
-        Vector3 toBait = targetBait.BaitTransform.position - transform.position;
+        Vector3 toBait = targetBait.transform.position - transform.position;
         float horizontalDistance = new Vector2(toBait.x, toBait.z).magnitude;
-        float forcedRange = Mathf.Max(targetBait.BiteRadius * 1.5f, biteHorizontalRange * 2f);
+        float forcedRange = Mathf.Max(targetBait.biteRadius * 1.5f, biteHorizontalRange * 2f);
         return horizontalDistance <= forcedRange;
     }
 
