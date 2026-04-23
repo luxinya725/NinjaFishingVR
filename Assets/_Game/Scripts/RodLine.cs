@@ -3,7 +3,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(LineRenderer))]
 [RequireComponent(typeof(Renderer))]
-public class FishingLine : MonoBehaviour
+public class RodLine : MonoBehaviour
 {
     [Header("References")]
     public RodLogic fishingRod;
@@ -151,23 +151,12 @@ public class FishingLine : MonoBehaviour
             particles[i].Pinned = false;
             particles[i].Acceleration = Vector3.down * gravity;
 
-            if (i == last)
-            {
-                particles[i].Acceleration += Vector3.down * gravity * (bobberGravityMultiplier - 1f);
-                Vector3 ropeDirFromTip = (particles[i].Pos - particles[0].Pos).normalized;
-                float rodBoost = fishingRod.GetRodVelocityBoostAlong(ropeDirFromTip);
-                particles[i].Acceleration += ropeDirFromTip * rodBoost / Mathf.Max(dt, 0.0001f);
-            }
-
-            if (!lineIsTaut && i == last)
-            {
-                continue;
-            }
+            if (!lineIsTaut && i == last) { continue; }
 
             Verlet(particles[i], dt);
 
             Vector3 velocity = particles[i].Pos - particles[i].OldPos;
-            velocity *= (1f - damping);
+            velocity *= 1f - damping;
             particles[i].OldPos = particles[i].Pos - velocity;
 
             if (i != last && particles[i].Pos.y < minY)
@@ -193,11 +182,11 @@ public class FishingLine : MonoBehaviour
                 particles[last].OldPos = bobberAnchorPos - bobber.linearVelocity * dt;
             }
 
-            if (fishingRod.TryGetWaterSurfaceY(out float surfaceY) && !lineIsTaut)
+            if (fishingRod.IsBobberInWater && !lineIsTaut)
             {
                 Vector3 endPos = particles[last].Pos;
                 float offsetY = GetBobberAnchorYOffsetFromBody();
-                endPos.y = surfaceY + offsetY;
+                endPos.y = fishingRod.WaterSurfaceY + offsetY;
                 particles[last].Pos = endPos;
             }
 
@@ -234,10 +223,10 @@ public class FishingLine : MonoBehaviour
             bobber.linearVelocity -= ropeDir * outward * tautVelocityDamping;
         }
 
-        if (fishingRod.TryGetWaterSurfaceY(out float surfaceY))
+        if (fishingRod.IsBobberInWater)
         {
             Vector3 pos = bobber.position;
-            pos.y = surfaceY - GetBobberAnchorYOffsetFromBody();
+            pos.y = fishingRod.WaterSurfaceY - GetBobberAnchorYOffsetFromBody();
             bobber.MovePosition(pos);
         }
 

@@ -3,7 +3,7 @@ using UnityEngine;
 public class BobberRotation : MonoBehaviour
 {
     public Transform rodTip;
-    public FishingLine fishingLine;
+    public RodLine rodLine;
 
     Quaternion targetRotation;
 
@@ -20,7 +20,7 @@ public class BobberRotation : MonoBehaviour
         if (IsGrounded()) {
             targetRotation = Quaternion.Euler(0f, 0f, 0f);
         } else {
-            Vector3 dir = fishingLine.secondLastPos - transform.position;
+            Vector3 dir = rodLine.secondLastPos - transform.position;
             targetRotation = Quaternion.FromToRotation(Vector3.up, dir.normalized);
         }
         transform.rotation = targetRotation; //Quaternion.Slerp(transform.rotation, targetRotation, 60f * Time.deltaTime);
