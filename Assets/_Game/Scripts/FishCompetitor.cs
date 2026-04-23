@@ -223,7 +223,7 @@ public class FishCompetitor : MonoBehaviour
             RefreshSurfaceTopOffset();
         }
 
-        float maxY = manager.waterSurfaceY - Mathf.Abs(clearance) - surfaceTopOffset;
+        float maxY = manager.WaterSurfaceY - Mathf.Abs(clearance) - surfaceTopOffset;
         if (position.y > maxY)
         {
             position.y = maxY;

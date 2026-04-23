@@ -20,8 +20,10 @@ public class FishRaceManager : MonoBehaviour
     public int maxSpawnsPerTick = 2;
 
     [Header("Depth Constraints")]
-    [Tooltip("The Y-coordinate of your water surface")]
-    public float waterSurfaceY = 0f;
+
+    [SerializeField] private Transform WaterPlane;
+    public float WaterSurfaceY => WaterPlane.position.y;
+
     [Tooltip("Set this to your Terrain layer")]
     public LayerMask terrainLayer;
     [Tooltip("How far above the mud the fish should stay")]
@@ -208,8 +210,8 @@ public class FishRaceManager : MonoBehaviour
 
             if (TryGetTerrainHeightAt(targetX, targetZ, out float terrainY))
             {
-                float topPoint = waterSurfaceY - 0.25f;
-                float deepestAllowed = waterSurfaceY - Mathf.Max(0.25f, maxSpawnDepthFromSurface);
+                float topPoint = WaterPlane.position.y - 0.25f;
+                float deepestAllowed = WaterPlane.position.y - Mathf.Max(0.25f, maxSpawnDepthFromSurface);
                 float lowestPoint = Mathf.Max(terrainY + bottomClearance, deepestAllowed);
 
                 if (topPoint > lowestPoint)
@@ -225,10 +227,10 @@ public class FishRaceManager : MonoBehaviour
 
         float fallbackX = centerPosition.x;
         float fallbackZ = centerPosition.z;
-        float fallbackY = waterSurfaceY - 0.5f;
+        float fallbackY = WaterPlane.position.y - 0.5f;
         if (TryGetTerrainHeightAt(fallbackX, fallbackZ, out float fallbackTerrainY))
         {
-            float lowestFallback = Mathf.Max(fallbackTerrainY + bottomClearance, waterSurfaceY - Mathf.Max(0.25f, maxSpawnDepthFromSurface));
+            float lowestFallback = Mathf.Max(fallbackTerrainY + bottomClearance, WaterPlane.position.y - Mathf.Max(0.25f, maxSpawnDepthFromSurface));
             fallbackY = Mathf.Max(fallbackY, lowestFallback);
         }
 
@@ -249,7 +251,7 @@ public class FishRaceManager : MonoBehaviour
     private bool TryGetTerrainHeightAt(float x, float z, out float terrainY)
     {
         int raycastMask = terrainLayer.value == 0 ? Physics.DefaultRaycastLayers : terrainLayer.value;
-        Vector3 rayStart = new Vector3(x, waterSurfaceY + 200f, z);
+        Vector3 rayStart = new Vector3(x, WaterPlane.position.y + 200f, z);
 
         if (Physics.Raycast(rayStart, Vector3.down, out RaycastHit hit, 500f, raycastMask, QueryTriggerInteraction.Ignore))
         {
@@ -264,7 +266,7 @@ public class FishRaceManager : MonoBehaviour
             return true;
         }
 
-        terrainY = waterSurfaceY - 2f;
+        terrainY = WaterPlane.position.y - 2f;
         return false;
     }
 
