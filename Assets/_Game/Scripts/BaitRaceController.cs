@@ -128,9 +128,9 @@ public class BaitRaceController : MonoBehaviour
 
         // Officially catch the fish and snap it to the hook.
         winner.OnCaught();
-        winner.transform.SetParent(owner.transform, worldPositionStays: false);
-        winner.transform.localPosition = Vector3.zero;
-        winner.transform.localRotation = Quaternion.identity;
+        // winner.transform.SetParent(owner.transform, worldPositionStays: false);
+        // winner.transform.localPosition = Vector3.zero;
+        // winner.transform.localRotation = Quaternion.identity;
 
         owner.OnFishWonRace(winner);
     }

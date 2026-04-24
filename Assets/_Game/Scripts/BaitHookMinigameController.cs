@@ -123,10 +123,7 @@ public class BaitHookMinigameController : MonoBehaviour
 
     public void Begin(FishCompetitor hookedWinner)
     {
-        if (hookedWinner == null)
-        {
-            return;
-        }
+        if (hookedWinner == null) { return; }
 
         EnsureHookTargetCircleReference();
 
@@ -170,12 +167,12 @@ public class BaitHookMinigameController : MonoBehaviour
 
             if (!hasVisibleRenderer)
             {
-                // Debug.LogWarning("Hook target circle is assigned but has no visible Renderer at runtime. Showing fallback line ring.");
+                Debug.LogWarning("Hook target circle is assigned but has no visible Renderer at runtime. Showing fallback line ring.");
             }
         }
         else
         {
-            // Debug.LogWarning("Hook minigame started without a visible ring model. Assign hookTargetCircle or place a ring renderer as a child of Bait.");
+            Debug.LogWarning("Hook minigame started without a visible ring model. Assign hookTargetCircle or place a ring renderer as a child of Bait.");
             ActivateFallbackLineRing(enable: useFallbackLineRingIfMissing);
         }
 
@@ -235,7 +232,7 @@ public class BaitHookMinigameController : MonoBehaviour
             circleDirection = Vector3.Reflect(circleDirection, edgeNormal);
         }
 
-        hookCirclePosition.y = transform.position.y;
+        hookCirclePosition.y = hookCenterPosition.y; // stable plane, not transform.position.y
 
         if (activeHookTargetCircle != null)
         {
@@ -270,14 +267,14 @@ public class BaitHookMinigameController : MonoBehaviour
         if (hookProgress >= 1f)
         {
             fishWasCaught = true;
-            // Debug.Log("Fish caught! Hook minigame complete.");
+            Debug.Log("Fish caught! Hook minigame complete.");
             EndHookMinigame();
             owner.HandleHookMinigameFinished(fishCaught: true);
         }
         else if (hookProgress <= -1f)
         {
             fishWasCaught = false;
-            // Debug.Log("Fish escaped! Hook minigame failed.");
+            Debug.Log("Fish escaped! Hook minigame failed.");
             EndHookMinigame();
             owner.HandleHookMinigameFinished(fishCaught: false);
         }
@@ -300,7 +297,7 @@ public class BaitHookMinigameController : MonoBehaviour
         if (!instantiateHookCircleIfAssetReference)
         {
             activeHookCircleIsRuntimeInstance = false;
-            // Debug.LogWarning("hookTargetCircle is an asset reference, but instantiateHookCircleIfAssetReference is disabled.");
+            Debug.LogWarning("hookTargetCircle is an asset reference, but instantiateHookCircleIfAssetReference is disabled.");
             return null;
         }
 
@@ -324,7 +321,7 @@ public class BaitHookMinigameController : MonoBehaviour
         }
 
         hookTargetCircle = discoveredRing;
-        // Debug.Log($"Auto-assigned hookTargetCircle to scene ring '{discoveredRing.name}'.");
+        Debug.Log($"Auto-assigned hookTargetCircle to scene ring '{discoveredRing.name}'.");
     }
 
     private Transform FindBestChildRingTransform()
@@ -433,10 +430,7 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private void EnsureFallbackLineRingExists()
     {
-        if (fallbackLineRenderer != null)
-        {
-            return;
-        }
+        if (fallbackLineRenderer != null) { return; }
 
         GameObject ringObject = new GameObject("HookTargetRing (Fallback)");
         ringObject.layer = gameObject.layer;
@@ -657,7 +651,7 @@ public class BaitHookMinigameController : MonoBehaviour
         {
             if (!hasLoggedMissingHookCircleRenderer)
             {
-                // Debug.LogWarning("Hook target circle has no Renderer components to tint. Assign a renderable ring model.");
+                Debug.LogWarning("Hook target circle has no Renderer components to tint. Assign a renderable ring model.");
                 hasLoggedMissingHookCircleRenderer = true;
             }
 

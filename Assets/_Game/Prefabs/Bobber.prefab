@@ -166,9 +166,6 @@ GameObject:
   - component: {fileID: 8039683831957806591}
   - component: {fileID: 3027799241880380512}
   - component: {fileID: 3250555697057288022}
-  - component: {fileID: 2309189545302985453}
-  - component: {fileID: 7592778885401892905}
-  - component: {fileID: 9051933351314691024}
   m_Layer: 6
   m_Name: Bobber
   m_TagString: Untagged
@@ -256,7 +253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rodTip: {fileID: 0}
-  fishingLine: {fileID: 0}
+  rodLine: {fileID: 0}
   groundDistance: 0.05
   groundLayer:
     serializedVersion: 2
@@ -275,15 +272,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bait
   hooked: 0
   attractionRefreshInterval: 0.75
-  caughtFishBoatLandingPoint: {fileID: 0}
-  boatCollisionMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  boatReleaseRayStartHeight: 2.5
-  boatReleaseRayDistance: 6
-  boatReleaseSurfaceOffset: 0.04
-  boatReleaseFallbackHeight: 0.35
-  boatReleaseDownwardSpeed: 0
   hookResultIndicatorDuration: 1.75
   releaseCaughtFishAction:
     m_UseReference: 0
@@ -297,8 +285,8 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 0}
-  useRightControllerAButtonFallback: 1
   interactionManager: {fileID: 0}
+  isInWater: 0
 --- !u!114 &3027799241880380512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -353,62 +341,6 @@ MonoBehaviour:
   fallbackLineWidth: 0.03
   autoScaleRuntimeHookCircle: 1
   maxFishSwimSpeedForDifficulty: 8
---- !u!114 &2309189545302985453
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5319283316176068919}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 447964e8c910dc8458eff1fe475b8c39, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaitWaterStateController
-  waterTag: Water
-  inWaterLinearDamping: 5
-  outOfWaterLinearDamping: 0
-  splashSoundClip: {fileID: 8300000, guid: e1892684ce9ec44838889e8c2994045f, type: 3}
-  plopVariation: {fileID: 2162855806003110308}
---- !u!114 &7592778885401892905
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5319283316176068919}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48cd602ab78f48c4fb70068d9c2b4636, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaitDebugView
-  showHookDebugOverlay: 0
-  debugOverlayPosition: {x: 20, y: 20}
-  showHookResultIndicator: 0
---- !u!114 &9051933351314691024
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5319283316176068919}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c60de613db5c22544bdaeaf0fefb0112, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaitResultIndicatorUI
-  showResultIndicator: 1
-  centerScreenIndicator: 1
-  indicatorPosition: {x: 20, y: 20}
-  indicatorSize: {x: 300, y: 52}
-  showWorldSpacePulse: 1
-  worldPulseBaseRadius: 0.45
-  worldPulseRadiusExpand: 0.25
-  worldPulseHeight: 0.15
-  worldPulseRise: 0.2
-  worldPulseSegments: 48
-  worldPulseWidth: 0.04
-  worldPulseSpeed: 3
 --- !u!1 &6998210816571869618
 GameObject:
   m_ObjectHideFlags: 0
