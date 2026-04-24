@@ -1,24 +1,9 @@
 fileFormatVersion: 2
-guid: 81faee2f35938b742b658bf897984dfd
+guid: 3b64de8074166a544afa9667bd858b88
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.001
-    second: {fileID: 2100000, guid: e36cb67d91775074499dce0392e92801, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.002
-    second: {fileID: 2100000, guid: 358b0ad3cc1534744930c8e682796d30, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.003
-    second: {fileID: 2100000, guid: f14da4e5e5743cd419af908202c6a383, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -50,7 +35,7 @@ ModelImporter:
       takeName: Armature|Armature|Armature|ArmatureAction
       internalID: 6065333994261340666
       firstFrame: 0
-      lastFrame: 113
+      lastFrame: 122
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

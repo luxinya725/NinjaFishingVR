@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1008b440e22177b41b83ca989784a27a
+guid: e127cc61b142654409efcbd22ed965c7
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -7,18 +7,38 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material.001
-    second: {fileID: 2100000, guid: b192873ad5b7fdb4eac0e2cb1bed75e6, type: 2}
+      name: EyeballDark
+    second: {fileID: 2100000, guid: 520ec90326257234687adb1d55646a8c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material.002
-    second: {fileID: 2100000, guid: 2f398dad0d3107543b5fa71906d5f23d, type: 2}
+      name: EyeballLight
+    second: {fileID: 2100000, guid: 0e2c6e5b931bb304cb85bb61a52af05e, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material.003
-    second: {fileID: 2100000, guid: cb1dae69265128845a0eee0b5a564b62, type: 2}
+      name: Fish
+    second: {fileID: 2100000, guid: aee47d1a9490c7948bb62442f4d740ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FishMouth
+    second: {fileID: 2100000, guid: b174e520a415985469800205f5925616, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Spike
+    second: {fileID: 2100000, guid: d977726dff658f2468a0ba87b48d872f, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: FishBody_BaseColor
+    second: {fileID: 2800000, guid: b7a309a539ab47842aa9acff89031962, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: FishEye_BaseColor
+    second: {fileID: 2800000, guid: 2ffbe21c99887524db339b4f588afc8b, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -46,11 +66,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Armature|Armature|Armature|ArmatureAction
-      takeName: Armature|Armature|Armature|ArmatureAction
-      internalID: 6065333994261340666
+      name: Armature|ArmatureAction
+      takeName: Armature|ArmatureAction
+      internalID: 4781951162920444690
       firstFrame: 0
-      lastFrame: 26
+      lastFrame: 13
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
