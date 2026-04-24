@@ -3,7 +3,17 @@ guid: c825fe5a080ff2446bd99daba723fbc0
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: material_0
+    second: {fileID: 2100000, guid: da5f3e16c43b0c4458621aebc62217f2, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: NeonTetra
+    second: {fileID: 2800000, guid: 7d9314a7ffcf06e4e9953a9eaef96151, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
