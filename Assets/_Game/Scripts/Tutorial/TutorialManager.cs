@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-
 using TMPro;
 
 public class TutorialManager : MonoBehaviour
@@ -13,7 +12,7 @@ public class TutorialManager : MonoBehaviour
     [Header("Game References")]
     [SerializeField] private Bait bait;
     [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable rod;
-    [SerializeField] private Transform tutorialCanvasRoot; // follows camera rig
+    [SerializeField] private Transform tutorialCanvasRoot;
 
     [Header("Settings")]
     [SerializeField] private float fadeDuration = 0.4f;
@@ -29,15 +28,29 @@ public class TutorialManager : MonoBehaviour
         canvasGroup = tutorialPanel.GetComponent<CanvasGroup>()
                       ?? tutorialPanel.AddComponent<CanvasGroup>();
         canvasGroup.alpha = 0f;
+        Debug.Log("[Tutorial] Awake — CanvasGroup found, alpha set to 0");
+
+        // Warn if any required references are missing
+        if (tutorialPanel == null) Debug.LogError("[Tutorial] tutorialPanel is not assigned!");
+        if (titleText == null)     Debug.LogError("[Tutorial] titleText is not assigned!");
+        if (bodyText == null)      Debug.LogError("[Tutorial] bodyText is not assigned!");
+        if (bait == null)          Debug.LogWarning("[Tutorial] bait is not assigned — steps 2/3/4 will never complete.");
+        if (rod == null)           Debug.LogWarning("[Tutorial] rod is not assigned — step 1 will never complete.");
     }
 
     private IEnumerator Start()
     {
-        // Wire XR grab event — no changes needed to rod scripts
         if (rod != null)
+        {
             rod.selectEntered.AddListener(_ => OnRodGrabbed());
+            Debug.Log("[Tutorial] Rod grab event wired.");
+        }
 
-        // Show welcome message, then auto-advance to step 1
+        // Wait one frame for XR simulator to initialize camera position
+        Debug.Log("[Tutorial] Waiting one frame for XR init...");
+        yield return null;
+        Debug.Log("[Tutorial] XR init done. Starting tutorial.");
+
         AdvanceTo(0);
         yield return new WaitForSeconds(welcomeDuration);
         AdvanceTo(1);
@@ -49,17 +62,17 @@ public class TutorialManager : MonoBehaviour
 
         switch (currentStep)
         {
-            case 2: // Wait for bobber in water, not yet hooked
+            case 2:
                 if (bait != null && bait.IsInWater && !bait.Hooked)
                     CompleteCurrentStep();
                 break;
 
-            case 3: // Wait for minigame to start
+            case 3:
                 if (bait != null && bait.HookMinigameActive)
                     CompleteCurrentStep();
                 break;
 
-            case 4: // Wait for successful catch
+            case 4:
                 if (bait != null && bait.FishWasCaughtInMinigame && !bait.HookMinigameActive)
                     CompleteCurrentStep();
                 break;
@@ -68,28 +81,29 @@ public class TutorialManager : MonoBehaviour
 
     private void OnRodGrabbed()
     {
+        Debug.Log($"[Tutorial] Rod grabbed. Current step: {currentStep}");
         if (currentStep == 1)
             CompleteCurrentStep();
     }
 
-    // Called from CoolerZone.cs when fish enters cooler trigger
     public void OnFishDroppedInCooler()
     {
+        Debug.Log($"[Tutorial] Fish dropped in cooler. Current step: {currentStep}");
         if (currentStep == 5)
             CompleteCurrentStep();
     }
 
     private void CompleteCurrentStep()
     {
+        Debug.Log($"[Tutorial] Step {currentStep} completed.");
         stepComplete = true;
         StartCoroutine(ShowSuccessAndAdvance());
     }
 
     private IEnumerator ShowSuccessAndAdvance()
     {
-        // Show feedback message before moving on
         string[] successMessages = {
-            "",                                                      // step 0 - no success msg
+            "",
             "Good job! 🎣",
             "Nice! Now let's start fishing — wait for a bite...",
             "Fish on! Keep it up!",
@@ -99,6 +113,7 @@ public class TutorialManager : MonoBehaviour
 
         if (currentStep < successMessages.Length && successMessages[currentStep] != "")
         {
+            Debug.Log($"[Tutorial] Showing success message for step {currentStep}: \"{successMessages[currentStep]}\"");
             yield return StartCoroutine(SetText("", successMessages[currentStep]));
             yield return new WaitForSeconds(successLingerDuration);
         }
@@ -108,6 +123,7 @@ public class TutorialManager : MonoBehaviour
 
     private void AdvanceTo(int step)
     {
+        Debug.Log($"[Tutorial] AdvanceTo({step})");
         currentStep = step;
         stepComplete = false;
 
@@ -141,15 +157,30 @@ public class TutorialManager : MonoBehaviour
                 body = "Drop the fish into the cooler to finish.";
                 break;
             default:
+                Debug.Log("[Tutorial] All steps complete. Fading out.");
                 StartCoroutine(FadeOut());
                 return;
         }
 
-        StartCoroutine(SetText(title, body));
+        // Step 0: skip fade-out so it appears instantly
+        if (step == 0)
+            StartCoroutine(SetTextNoFadeOut(title, body));
+        else
+            StartCoroutine(SetText(title, body));
+    }
+
+    private IEnumerator SetTextNoFadeOut(string title, string body)
+    {
+        Debug.Log($"[Tutorial] SetTextNoFadeOut — title: \"{title}\"");
+        canvasGroup.alpha = 0f;
+        titleText.text = title;
+        bodyText.text = body;
+        yield return StartCoroutine(FadeIn());
     }
 
     private IEnumerator SetText(string title, string body)
     {
+        Debug.Log($"[Tutorial] SetText — title: \"{title}\"");
         yield return StartCoroutine(FadeOut());
         titleText.text = title;
         bodyText.text = body;
@@ -158,6 +189,7 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator FadeIn()
     {
+        Debug.Log("[Tutorial] FadeIn start");
         float t = 0f;
         while (t < 1f)
         {
@@ -165,10 +197,12 @@ public class TutorialManager : MonoBehaviour
             canvasGroup.alpha = Mathf.Clamp01(t);
             yield return null;
         }
+        Debug.Log("[Tutorial] FadeIn complete");
     }
 
     private IEnumerator FadeOut()
     {
+        Debug.Log("[Tutorial] FadeOut start");
         float t = 1f;
         while (t > 0f)
         {
@@ -176,5 +210,6 @@ public class TutorialManager : MonoBehaviour
             canvasGroup.alpha = Mathf.Clamp01(t);
             yield return null;
         }
+        Debug.Log("[Tutorial] FadeOut complete");
     }
 }
