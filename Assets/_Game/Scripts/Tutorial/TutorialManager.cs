@@ -18,6 +18,7 @@ public class TutorialManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float fadeDuration = 0.4f;
     [SerializeField] private float successLingerDuration = 1.8f;
+    [SerializeField] private float welcomeDuration = 2.5f;
 
     private int currentStep = -1;
     private bool stepComplete = false;
@@ -30,13 +31,16 @@ public class TutorialManager : MonoBehaviour
         canvasGroup.alpha = 0f;
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
         // Wire XR grab event — no changes needed to rod scripts
         if (rod != null)
             rod.selectEntered.AddListener(_ => OnRodGrabbed());
 
+        // Show welcome message, then auto-advance to step 1
         AdvanceTo(0);
+        yield return new WaitForSeconds(welcomeDuration);
+        AdvanceTo(1);
     }
 
     private void Update()
