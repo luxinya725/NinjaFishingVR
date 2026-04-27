@@ -142,15 +142,15 @@ public class TutorialManager : MonoBehaviour
                 break;
             case 2:
                 title = "Cast the Bait";
-                body = "Swing the rod forward to launch the bobber into the water.";
+                body = "Press the trigger button and \n swing the rod forward to launch the bobber into the water.";
                 break;
             case 3:
                 title = "Fish are biting!";
-                body = "Keep the bobber inside the moving circle.\n🕹️ Use the right thumbstick to steer.";
+                body = "Keep the bobber inside the moving circle.\n Use the right thumbstick to steer.";
                 break;
             case 4:
                 title = "Reel it in!";
-                body = "Hold 🎮 Trigger to reel, use the thumbstick to guide the line.";
+                body = "Hold the B button on the right controller to reel in the fish.";
                 break;
             case 5:
                 title = "Almost done!";
