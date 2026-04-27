@@ -81,7 +81,7 @@ public class TutorialManager : MonoBehaviour
                 break;
 
             case 3:
-                if (bait != null && bait.HookMinigameActive)
+                if (bait != null && bait.FishWasCaughtInMinigame)
                     CompleteCurrentStep();
                 break;
 
@@ -177,7 +177,7 @@ public class TutorialManager : MonoBehaviour
 
             case 5:
                 title = "Almost done!";
-                body = "Drop the fish into the cooler to finish.";
+                body = "Drop the fish into the cooler to finish, by grabbing it with your hand or pressing A.";
                 break;
 
             default:
