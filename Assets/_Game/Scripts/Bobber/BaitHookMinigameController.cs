@@ -146,7 +146,7 @@ public class BaitHookMinigameController : MonoBehaviour
         if (raceController != null)
         {
             raceController.SetEnvironmentSuspended(true);
-            raceController.DespawnAllNonHookedFish(owner.CurrentCaughtFish);
+            // raceController.DespawnAllNonHookedFish(owner.CurrentCaughtFish);
         }
 
         if (activeHookTargetCircle == null)
@@ -267,14 +267,14 @@ public class BaitHookMinigameController : MonoBehaviour
         if (hookProgress >= 1f)
         {
             fishWasCaught = true;
-            Debug.Log("Fish caught! Hook minigame complete.");
+            // Debug.Log("Fish caught! Hook minigame complete.");
             EndHookMinigame();
             owner.HandleHookMinigameFinished(fishCaught: true);
         }
         else if (hookProgress <= -1f)
         {
             fishWasCaught = false;
-            Debug.Log("Fish escaped! Hook minigame failed.");
+            // Debug.Log("Fish escaped! Hook minigame failed.");
             EndHookMinigame();
             owner.HandleHookMinigameFinished(fishCaught: false);
         }
@@ -297,7 +297,7 @@ public class BaitHookMinigameController : MonoBehaviour
         if (!instantiateHookCircleIfAssetReference)
         {
             activeHookCircleIsRuntimeInstance = false;
-            Debug.LogWarning("hookTargetCircle is an asset reference, but instantiateHookCircleIfAssetReference is disabled.");
+            // Debug.LogWarning("hookTargetCircle is an asset reference, but instantiateHookCircleIfAssetReference is disabled.");
             return null;
         }
 
@@ -321,7 +321,7 @@ public class BaitHookMinigameController : MonoBehaviour
         }
 
         hookTargetCircle = discoveredRing;
-        Debug.Log($"Auto-assigned hookTargetCircle to scene ring '{discoveredRing.name}'.");
+        // Debug.Log($"Auto-assigned hookTargetCircle to scene ring '{discoveredRing.name}'.");
     }
 
     private Transform FindBestChildRingTransform()

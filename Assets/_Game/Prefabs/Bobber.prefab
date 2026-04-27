@@ -285,6 +285,7 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 0}
+  fishReleaseParent: {fileID: 0}
   interactionManager: {fileID: 0}
   isInWater: 0
 --- !u!114 &3027799241880380512
@@ -366,7 +367,7 @@ Transform:
   m_GameObject: {fileID: 6998210816571869618}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.12985, z: 0}
+  m_LocalPosition: {x: 0, y: -0.1406, z: 0.017}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

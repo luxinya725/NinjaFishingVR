@@ -211,4 +211,11 @@ public class BaitRaceController : MonoBehaviour
             Destroy(fish.gameObject);
         }
     }
+
+    public void ReturnFishToActivePopulation(FishCompetitor fish)
+    {
+        EnsureRaceManager();
+        if (fish == null || raceManager == null) { return; }
+        if (!raceManager.allActiveFish.Contains(fish)) { raceManager.allActiveFish.Add(fish); }
+    }
 }
