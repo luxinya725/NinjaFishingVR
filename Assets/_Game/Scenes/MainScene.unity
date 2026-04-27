@@ -175,6 +175,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Neon (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8061713670766228609, guid: 9ac983411799bed459d8629066da1fb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -246,6 +250,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Neon (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 8061713670766228609, guid: 9ac983411799bed459d8629066da1fb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -311,6 +319,10 @@ PrefabInstance:
     - target: {fileID: 8061713670766228609, guid: 9ac983411799bed459d8629066da1fb4, type: 3}
       propertyPath: m_Name
       value: Neon
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061713670766228609, guid: 9ac983411799bed459d8629066da1fb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -681,6 +693,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bass
       objectReference: {fileID: 0}
+    - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: currentState
       value: 4
@@ -786,6 +802,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bass (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: currentState
       value: 4
@@ -857,6 +877,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bass (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: currentState
       value: 4
@@ -922,6 +946,10 @@ PrefabInstance:
     - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: m_Name
       value: Bass (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: currentState
@@ -1388,6 +1416,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Neon (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 8061713670766228609, guid: 9ac983411799bed459d8629066da1fb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1409,6 +1441,10 @@ PrefabInstance:
     - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: m_Name
       value: Bass (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: currentState
@@ -1565,6 +1601,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Neon (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8061713670766228609, guid: 9ac983411799bed459d8629066da1fb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1586,6 +1626,10 @@ PrefabInstance:
     - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: m_Name
       value: Bass (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: currentState
@@ -1702,6 +1746,10 @@ PrefabInstance:
     - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: m_Name
       value: Bass (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: currentState
@@ -2084,6 +2132,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Neon (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8061713670766228609, guid: 9ac983411799bed459d8629066da1fb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2396,6 +2448,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Neon (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8061713670766228609, guid: 9ac983411799bed459d8629066da1fb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2417,6 +2473,10 @@ PrefabInstance:
     - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: m_Name
       value: Bass (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: currentState
@@ -2534,6 +2594,10 @@ PrefabInstance:
     - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: m_Name
       value: Bass (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121845756088840010, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
       propertyPath: currentState
