@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/_Game/Materials/Holder.meta
 guid: f1832faaac993bd408415722afba7d03
+========
+guid: 8e6dc63c1c6e0ab46b308cea1af0d1e8
+>>>>>>>> 8a58be7067e3f4455892a9a829f4dafe7a14e675:Assets/_Game/Scripts/Audio.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

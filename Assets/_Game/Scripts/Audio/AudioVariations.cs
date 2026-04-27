@@ -10,20 +10,36 @@ public class AudioVariations : MonoBehaviour
     [SerializeField] AudioClip[] audioClips;
     AudioSource source;
 
-    public Vector2 pitchRange = new(1f, 1f);
-    public Vector2 volumeRange = new(1f, 1f);
+    [SerializeField] private Vector2 pitchRange = new(1f, 1f);
+    [SerializeField] private Vector2 volumeRange = new(1f, 1f);
+    [SerializeField] private float maxRelevantSpeed = 10f;
+
+    [SerializeField] private AnimationCurve speedToVolume =
+        AnimationCurve.EaseInOut(0f, 0.4f, 1f, 1f);
 
     public void Awake()
     {
         source = GetComponent<AudioSource>();
     }
 
-    public void Play(float velocity_factor = 1f)
+    public void Play(float speed = 0f)
     {
-        int rand_idx = Random.Range(0, audioClips.Count());
-        source.clip = audioClips[rand_idx];
+        if (audioClips == null || audioClips.Length == 0)
+            return;
+
+        int index = Random.Range(0, audioClips.Length);
+
+        float volume = Random.Range(volumeRange.x, volumeRange.y);
+
+        if (speed > 0)
+        {
+            float normalizedSpeed = Mathf.Clamp01(speed / maxRelevantSpeed);
+            volume *= speedToVolume.Evaluate(normalizedSpeed);
+        }
+
+        source.clip = audioClips[index];
         source.pitch = Random.Range(pitchRange.x, pitchRange.y);
-        source.volume = Random.Range(volumeRange.x, volumeRange.y) * velocity_factor;
+        source.volume = volume;
         source.Play();
     }
 }

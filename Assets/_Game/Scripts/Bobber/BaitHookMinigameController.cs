@@ -210,7 +210,7 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private void UpdateHookTargetCircle()
     {
-        if (owner == null || !owner.isInWater)
+        if (owner == null || !owner.IsInWater)
         {
             return;
         }

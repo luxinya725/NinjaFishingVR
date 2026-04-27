@@ -5,9 +5,9 @@ public class FishSpawner : MonoBehaviour
 {
   [Header("Fish Pool")]
   public FishRaceManager fishRaceManager;
-  public List<FishData> fishPool = new List<FishData>();
+  public List<FishCompetitor> fishPool = new List<FishCompetitor>();
   [SerializeField] private bool useFishRaceManagerPool = true;
-  public GameObject fishPrefab;
+  public FishCompetitor fishPrefab;
 
   public float minInterval = 1.0f;
   public float maxInterval = 3.0f;
@@ -79,7 +79,7 @@ public class FishSpawner : MonoBehaviour
 
     for (int i = 0; i < count; i++)
     {
-      GameObject prefab = ChooseSpawnPrefab();
+      FishCompetitor prefab = ChooseSpawnPrefab();
       if (prefab == null)
       {
         Debug.LogWarning("FishSpawner: no fish prefab available to spawn.", this);
@@ -90,20 +90,20 @@ public class FishSpawner : MonoBehaviour
     }
   }
 
-  GameObject ChooseSpawnPrefab()
+  FishCompetitor ChooseSpawnPrefab()
   {
-    if (useFishRaceManagerPool && fishRaceManager != null && fishRaceManager.allAvailableFish != null)
+    if (useFishRaceManagerPool && fishRaceManager != null && fishRaceManager.allActiveFish != null)
     {
-      GameObject prefab = ChooseRandomPrefabFromFishData(fishRaceManager.allAvailableFish);
+      FishCompetitor prefab = ChooseRandomPrefabFromFishData(fishRaceManager.allActiveFish);
       if (prefab != null)
       {
         return prefab;
       }
     }
 
-    if (fishPool != null && fishPool.Count > 0)
+    if (fishPool.Count > 0)
     {
-      GameObject prefab = ChooseRandomPrefabFromFishData(fishPool);
+      FishCompetitor prefab = ChooseRandomPrefabFromFishData(fishPool);
       if (prefab != null)
       {
         return prefab;
@@ -113,15 +113,15 @@ public class FishSpawner : MonoBehaviour
     return fishPrefab;
   }
 
-  GameObject ChooseRandomPrefabFromFishData(List<FishData> fishDataList)
+  FishCompetitor ChooseRandomPrefabFromFishData(List<FishCompetitor> fishDataList)
   {
-    List<GameObject> validPrefabs = new List<GameObject>();
+    List<FishCompetitor> validPrefabs = new List<FishCompetitor>();
     for (int i = 0; i < fishDataList.Count; i++)
     {
-      FishData fishData = fishDataList[i];
-      if (fishData != null && fishData.fishPrefab != null)
+      FishCompetitor fishPrefab = fishDataList[i];
+      if (fishPrefab != null)
       {
-        validPrefabs.Add(fishData.fishPrefab);
+        validPrefabs.Add(fishPrefab);
       }
     }
 
@@ -133,11 +133,11 @@ public class FishSpawner : MonoBehaviour
     return validPrefabs[Random.Range(0, validPrefabs.Count)];
   }
 
-  void SpawnSingleFish(GameObject prefab)
+  void SpawnSingleFish(FishCompetitor prefab)
   {
     CleanupSpawnedColliderCache();
 
-    GameObject newFish = Instantiate(prefab, transform.position, Random.rotation, transform);
+    FishCompetitor newFish = Instantiate(prefab, transform.position, Random.rotation, transform);
     FishCompetitor fish = newFish.GetComponent<FishCompetitor>();
     if (fish != null)
     {
@@ -162,12 +162,12 @@ public class FishSpawner : MonoBehaviour
     }
 
     RegisterNoCollisionWithOtherSpawnedFish(newFish);
-    newFish.AddComponent<FishLife>();
+    newFish.gameObject.AddComponent<FishLife>();
 
     Destroy(newFish, 5f);
   }
 
-  void RegisterNoCollisionWithOtherSpawnedFish(GameObject newFish)
+  void RegisterNoCollisionWithOtherSpawnedFish(FishCompetitor newFish)
   {
     Collider[] newFishColliders = newFish.GetComponentsInChildren<Collider>(includeInactive: false);
     if (newFishColliders == null || newFishColliders.Length == 0)

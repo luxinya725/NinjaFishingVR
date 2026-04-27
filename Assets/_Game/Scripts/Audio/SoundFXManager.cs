@@ -33,5 +33,4 @@ public class SoundFXManager : MonoBehaviour {
         // Destroy the clip
         Destroy(audioSource.gameObject, clipLength);
     }
-
 }

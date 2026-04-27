@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
-
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(BaitRaceController))]
 [RequireComponent(typeof(BaitHookMinigameController))]
 [DisallowMultipleComponent]
+
+[RequireComponent(typeof(AudioVariations))]
 public class Bait : MonoBehaviour
 {
     [Header("Runtime State")]
@@ -26,6 +27,8 @@ public class Bait : MonoBehaviour
     [SerializeField] private Transform fishReleaseParent;
     [SerializeField] private XRInteractionManager interactionManager;
     [SerializeField] private Transform hookPoint;
+    private AudioVariations plopVariations;
+    private Rigidbody body;
 
     private BaitRaceController raceController;
     private BaitHookMinigameController hookMinigameController;
@@ -52,7 +55,7 @@ public class Bait : MonoBehaviour
     internal FishCompetitor CurrentCaughtFish => caughtFish;
 
     // Kept public because BaitHookMinigameController currently reads owner.isInWater directly.
-    public bool isInWater;
+    private bool isInWater;
 
     private InputAction ReleaseCaughtFishAction => releaseCaughtFishAction.action;
 
@@ -60,6 +63,8 @@ public class Bait : MonoBehaviour
     {
         raceController = GetComponent<BaitRaceController>();
         hookMinigameController = GetComponent<BaitHookMinigameController>();
+        plopVariations = GetComponent<AudioVariations>();
+        body = GetComponent<Rigidbody>();
 
         raceController.Initialize(this);
         hookMinigameController.Initialize(this, raceController);
@@ -111,18 +116,14 @@ public class Bait : MonoBehaviour
         hookMinigameController?.Begin(winner);
     }
 
-    internal void HandleWaterEntered(AudioClip splashSoundClip)
+    internal void HandleWaterEntered()
     {
         if (!hooked && !caughtFishAttachedToBobber && caughtFish == null)
         {
             AttractNearbyFish();
             ScheduleNextAttractionRefresh();
         }
-
-        if (splashSoundClip != null && SoundFXManager.instance != null)
-        {
-            SoundFXManager.instance.PlaySoundFXClip(splashSoundClip, transform, 1f);
-        }
+        plopVariations.Play(body.linearVelocity.magnitude);
     }
 
     internal void HandleWaterExited()
@@ -193,7 +194,7 @@ public class Bait : MonoBehaviour
 
     private void RefreshAttractionIfReady()
     {
-        if (!isInWater || hooked || attractionRefreshInterval <= 0f) { return; }
+        if (!IsInWater || hooked || attractionRefreshInterval <= 0f) { return; }
         if (raceController == null || raceController.HasActiveRace || Time.time < nextAttractionRefreshTime) { return; }
         AttractNearbyFish();
         ScheduleNextAttractionRefresh();
@@ -238,7 +239,7 @@ public class Bait : MonoBehaviour
     {
         if (!other.collider.CompareTag("Water")) { return; }
         isInWater = true;
-        HandleWaterEntered(null);
+        HandleWaterEntered();
     }
 
     private void OnCollisionExit(Collision other)

@@ -47,7 +47,7 @@ public class RodLogic : MonoBehaviour
     public bool ReelReleased => reelReleased;
     public float LineLength => lineLength;
     public float WaterSurfaceY => WaterPlane.position.y;
-    public bool IsBobberInWater => bobberBait.isInWater;
+    public bool IsBobberInWater => bobberBait.IsInWater;
 
     private void Awake()
     {

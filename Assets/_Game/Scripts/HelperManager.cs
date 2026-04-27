@@ -5,6 +5,7 @@ public class HelperManager : MonoBehaviour
 {
     [SerializeField] private Transform boat;
     [SerializeField] private Rigidbody fishingRod;
+    [SerializeField] private Rigidbody bobber;
     [SerializeField] private Rigidbody katana;
 
     private Vector3 rodStartPos;
@@ -39,6 +40,7 @@ public class HelperManager : MonoBehaviour
                 fishingRod.rotation = rodStartRot;
                 fishingRod.linearVelocity = Vector3.zero;
                 fishingRod.angularVelocity = Vector3.zero;
+                bobber.position = fishingRod.transform.Find("RodTip").position;
             }
             if (Vector3.Distance(boat.position, katana.position) > resetDistance)
             {

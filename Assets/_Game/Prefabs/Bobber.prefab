@@ -45,15 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89bcc1eb5fe33bc4e9eb36e22c0301d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  audio_clips:
-  - {fileID: 8300000, guid: 4e965b8a7a49ecf47a7309e34777aac9, type: 3}
-  - {fileID: 8300000, guid: 22bdff11778ba9c4a89021cdbd68f7b2, type: 3}
-  - {fileID: 8300000, guid: 1b4149c4304cb564b9c8cbe3dc202977, type: 3}
-  - {fileID: 8300000, guid: 9ccc3e2dcee3cf24c8f8d4ba68a33d48, type: 3}
-  - {fileID: 8300000, guid: f4a073f8fc6cd86428d6f7ac8047d1e4, type: 3}
-  - {fileID: 8300000, guid: b2ada2b5625dbf84199913da34d45f35, type: 3}
-  pitch_range: {x: 0.6, y: 1.53}
-  volume_range: {x: 0.15, y: 0.15}
+  audioClips: []
+  pitchRange: {x: 1, y: 1}
+  volumeRange: {x: 1, y: 1}
 --- !u!82 &1473622667972555075
 AudioSource:
   m_ObjectHideFlags: 0
@@ -212,7 +206,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 0.036021728
-  m_Center: {x: 0, y: 0, z: -0.003978271}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &8448189500737546700
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -287,6 +281,7 @@ MonoBehaviour:
     m_Reference: {fileID: 0}
   fishReleaseParent: {fileID: 0}
   interactionManager: {fileID: 0}
+  hookPoint: {fileID: 0}
   isInWater: 0
 --- !u!114 &3027799241880380512
 MonoBehaviour:
