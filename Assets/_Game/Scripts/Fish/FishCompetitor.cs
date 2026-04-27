@@ -1,3 +1,4 @@
+using UnityEditor.ShortcutManagement;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -30,8 +31,6 @@ public class FishCompetitor : MonoBehaviour
     [SerializeField] private float idleSurfaceClearance = 0.25f;
     [SerializeField] private float biteSurfaceClearance = 0.15f;
     [SerializeField] private float bodyTopExtraClearance = 0.05f;
-    [SerializeField] private bool ignoreWaterColliders = true;
-    [SerializeField] private string waterTag = "Water";
     [Header("Bite Tuning")]
     [SerializeField] private float biteHorizontalRange = 0.45f;
     [SerializeField] private float biteVerticalTolerance = 1.0f;
@@ -53,6 +52,8 @@ public class FishCompetitor : MonoBehaviour
     public float SwimSpeed => swimSpeed;
     public float SpawnWeight => spawnWeight;
 
+    private bool canReactivateInWater;
+
     public void InitializeIdle(FishRaceManager fishRaceManager)
     {
         this.fishRaceManager = fishRaceManager;
@@ -67,16 +68,6 @@ public class FishCompetitor : MonoBehaviour
 
         fishRigidbody.useGravity = false;
         fishRigidbody.isKinematic = true;
-        if (!fishRigidbody.isKinematic)
-        {
-            fishRigidbody.linearVelocity = Vector3.zero;
-            fishRigidbody.angularVelocity = Vector3.zero;
-        }
-
-        if (ignoreWaterColliders)
-        {
-            IgnoreTaggedColliders(waterTag);
-        }
 
         RefreshSurfaceTopOffset();
 
@@ -337,46 +328,6 @@ public class FishCompetitor : MonoBehaviour
         return horizontalDistance <= forcedRange;
     }
 
-    private void IgnoreTaggedColliders(string targetTag)
-    {
-        if (string.IsNullOrWhiteSpace(targetTag))
-        {
-            return;
-        }
-
-        Collider[] myColliders = GetComponentsInChildren<Collider>(includeInactive: false);
-        if (myColliders == null || myColliders.Length == 0)
-        {
-            return;
-        }
-
-        Collider[] allSceneColliders = FindObjectsByType<Collider>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-        for (int i = 0; i < allSceneColliders.Length; i++)
-        {
-            Collider sceneCollider = allSceneColliders[i];
-            if (sceneCollider == null || !sceneCollider.enabled)
-            {
-                continue;
-            }
-
-            if (!sceneCollider.CompareTag(targetTag))
-            {
-                continue;
-            }
-
-            for (int j = 0; j < myColliders.Length; j++)
-            {
-                Collider myCollider = myColliders[j];
-                if (myCollider == null || !myCollider.enabled)
-                {
-                    continue;
-                }
-
-                Physics.IgnoreCollision(myCollider, sceneCollider, true);
-            }
-        }
-    }
-
     private void BiteBackOff()
     {
         // Move slowly back and prepare for another bite
@@ -406,6 +357,58 @@ public class FishCompetitor : MonoBehaviour
 
     public void OnCaught()
     {
+        targetBait = null;
         currentState = FishState.Caught;
+
+        if (fishRigidbody == null)
+        {
+            fishRigidbody = GetComponent<Rigidbody>();
+        }
+
+        if (fishRigidbody != null)
+        {
+            fishRigidbody.useGravity = false;
+            fishRigidbody.isKinematic = true;
+        }
+    }
+
+    public void OnReleased()
+    {
+        targetBait = null;
+        currentState = FishState.Caught;
+    }
+
+    public void OnEnterWater()
+    {
+        targetBait = null;
+        currentState = FishState.Idle;
+
+        if (fishRigidbody == null) { fishRigidbody = GetComponent<Rigidbody>(); }
+
+        if (fishRigidbody != null)
+        {
+            fishRigidbody.useGravity = false;
+            fishRigidbody.isKinematic = true;
+        }
+        PickNewWanderTarget();
+    }
+
+    public void MarkReleased() { canReactivateInWater = true; }
+
+    public void ReactivateInWater()
+    {
+        if (!canReactivateInWater) { return; }
+        canReactivateInWater = false;
+        
+        BaitRaceController baitRaceController = FindAnyObjectByType<BaitRaceController>();
+        baitRaceController?.ReturnFishToActivePopulation(this);
+        
+        OnEnterWater();
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("Water")) { return; }
+        ReactivateInWater();
     }
 }

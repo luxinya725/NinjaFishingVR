@@ -8,6 +8,7 @@ TagManager:
   - Ground
   - Fish
   - Water
+  - TriggerWater
   layers:
   - Default
   - TransparentFX
@@ -17,7 +18,7 @@ TagManager:
   - UI
   - Bobber
   - Block
-  - Fish
+  - TriggerWater
   - 
   - 
   - 

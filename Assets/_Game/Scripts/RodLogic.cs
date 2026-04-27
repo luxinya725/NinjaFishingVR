@@ -85,16 +85,22 @@ public class RodLogic : MonoBehaviour
 
     private void Update()
     {
-        reelReleased = reelReleaseAction.action.IsPressed();
+        reelReleased = (reelReleaseAction.action.IsPressed() || (reelStickAction.action.IsPressed() && IsBobberInWater)) && !bobberBait.HasCaughtFishAttached;
 
         float reelInput = 0f;
 
-        if (retractLineAction.action.IsPressed()) reelInput -= 1f;
+        if (retractLineAction.action.IsPressed() || bobberBait.HasCaughtFishAttached) { reelInput -= 1f; }
 
         float effectiveReelSpeed = reelSpeed;
         if (reelInput < 0f && maxLength > 0f)
         {
-            effectiveReelSpeed *= 1f + (lineLength * 3f / maxLength);
+            if (!retractLineAction.action.IsPressed())
+            {
+                effectiveReelSpeed *= 1f;
+            } else
+            {
+                effectiveReelSpeed *= 1f + (lineLength * 3f / maxLength);
+            }
         }
 
         lineLength += reelInput * effectiveReelSpeed * Time.deltaTime;

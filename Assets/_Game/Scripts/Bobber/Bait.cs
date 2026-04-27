@@ -25,6 +25,7 @@ public class Bait : MonoBehaviour
     [SerializeField] private InputActionProperty releaseCaughtFishAction;
     [SerializeField] private Transform fishReleaseParent;
     [SerializeField] private XRInteractionManager interactionManager;
+    [SerializeField] private Transform hookPoint;
 
     private BaitRaceController raceController;
     private BaitHookMinigameController hookMinigameController;
@@ -46,6 +47,7 @@ public class Bait : MonoBehaviour
     public bool HasRecentHookResult => lastHookResultState != 0 && Time.time <= hookResultIndicatorUntilTime;
     public bool LastHookResultWasCatch => lastHookResultState > 0;
     public bool IsInWater => isInWater;
+    public bool HasCaughtFishAttached => caughtFishAttachedToBobber;
 
     internal FishCompetitor CurrentCaughtFish => caughtFish;
 
@@ -101,6 +103,8 @@ public class Bait : MonoBehaviour
     internal void OnFishWonRace(FishCompetitor winner)
     {
         if (winner == null) { return; }
+        if (hooked || caughtFishAttachedToBobber || caughtFish != null || HookMinigameActive)
+        { return; }
         hooked = true;
         caughtFish = winner;
         caughtFishAttachedToBobber = false;
@@ -109,8 +113,11 @@ public class Bait : MonoBehaviour
 
     internal void HandleWaterEntered(AudioClip splashSoundClip)
     {
-        AttractNearbyFish();
-        ScheduleNextAttractionRefresh();
+        if (!hooked && !caughtFishAttachedToBobber && caughtFish == null)
+        {
+            AttractNearbyFish();
+            ScheduleNextAttractionRefresh();
+        }
 
         if (splashSoundClip != null && SoundFXManager.instance != null)
         {
@@ -136,7 +143,13 @@ public class Bait : MonoBehaviour
 
         if (!fishCaught)
         {
-            ResetFishingState(destroyCaughtFish: true);
+            if (caughtFish != null)
+            {
+                caughtFish.OnEnterWater();
+                raceController?.ReturnFishToActivePopulation(caughtFish);
+            }
+
+            ResetFishingState(destroyCaughtFish: false);
             return;
         }
 
@@ -145,13 +158,12 @@ public class Bait : MonoBehaviour
 
     public void ReleaseCaughtFish()
     {
-        if (!caughtFishAttachedToBobber || caughtFish == null)
-        {
-            return;
-        }
+        if (!caughtFishAttachedToBobber || caughtFish == null) { return; }
 
+        FishCompetitor fishToRelease = caughtFish;
         DetachCaughtFishFromBobber();
         ResetFishingState(destroyCaughtFish: false);
+        fishToRelease.OnReleased();
     }
 
     public void ResetFishingState(bool destroyCaughtFish = true)
@@ -203,7 +215,7 @@ public class Bait : MonoBehaviour
             return;
         }
 
-        fishCatch.AttachTo(transform, interactionManager);
+        fishCatch.AttachToBobberPhysics(hookPoint.transform, interactionManager, this);
         caughtFishAttachedToBobber = true;
         hooked = true;
         raceController?.ResetCurrentRace();

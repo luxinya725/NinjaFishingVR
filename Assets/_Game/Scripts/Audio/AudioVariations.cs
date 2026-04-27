@@ -7,11 +7,11 @@ public class AudioVariations : MonoBehaviour
 {
     // [SerializeField] private AnimationCurve attenuation = AnimationCurve.EaseInOut(0, 1, 20, 0);
     // [SerializeField] private float maxDistance = 20f;
-    [SerializeField] AudioClip[] audio_clips;
+    [SerializeField] AudioClip[] audioClips;
     AudioSource source;
 
-    public Vector2 pitch_range = new(1f, 1f);
-    public Vector2 volume_range = new(1f, 1f);
+    public Vector2 pitchRange = new(1f, 1f);
+    public Vector2 volumeRange = new(1f, 1f);
 
     public void Awake()
     {
@@ -20,10 +20,10 @@ public class AudioVariations : MonoBehaviour
 
     public void Play(float velocity_factor = 1f)
     {
-        int rand_idx = Random.Range(0, audio_clips.Count());
-        source.clip = audio_clips[rand_idx];
-        source.pitch = Random.Range(pitch_range.x, pitch_range.y);
-        source.volume = Random.Range(volume_range.x, volume_range.y) * velocity_factor;
+        int rand_idx = Random.Range(0, audioClips.Count());
+        source.clip = audioClips[rand_idx];
+        source.pitch = Random.Range(pitchRange.x, pitchRange.y);
+        source.volume = Random.Range(volumeRange.x, volumeRange.y) * velocity_factor;
         source.Play();
     }
 }
