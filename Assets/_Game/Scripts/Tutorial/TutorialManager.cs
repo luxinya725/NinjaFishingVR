@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class TutorialManager : MonoBehaviour
@@ -8,11 +9,18 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text bodyText;
+    [SerializeField] private Image stepImage;
 
     [Header("Game References")]
     [SerializeField] private Bait bait;
     [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable rod;
     [SerializeField] private Transform tutorialCanvasRoot;
+
+    [Header("Step Sprites")]
+    [SerializeField] private Sprite grabRodSprite;
+    [SerializeField] private Sprite castSprite;
+    [SerializeField] private Sprite minigameSprite;
+    [SerializeField] private Sprite reelSprite;
 
     [Header("Settings")]
     [SerializeField] private float fadeDuration = 0.4f;
@@ -25,17 +33,23 @@ public class TutorialManager : MonoBehaviour
 
     private void Awake()
     {
+        if (tutorialPanel == null)
+        {
+            Debug.LogError("[Tutorial] tutorialPanel is not assigned!");
+            return;
+        }
+
         canvasGroup = tutorialPanel.GetComponent<CanvasGroup>()
                       ?? tutorialPanel.AddComponent<CanvasGroup>();
         canvasGroup.alpha = 0f;
+
         Debug.Log("[Tutorial] Awake — CanvasGroup found, alpha set to 0");
 
-        // Warn if any required references are missing
-        if (tutorialPanel == null) Debug.LogError("[Tutorial] tutorialPanel is not assigned!");
-        if (titleText == null)     Debug.LogError("[Tutorial] titleText is not assigned!");
-        if (bodyText == null)      Debug.LogError("[Tutorial] bodyText is not assigned!");
-        if (bait == null)          Debug.LogWarning("[Tutorial] bait is not assigned — steps 2/3/4 will never complete.");
-        if (rod == null)           Debug.LogWarning("[Tutorial] rod is not assigned — step 1 will never complete.");
+        if (titleText == null) Debug.LogError("[Tutorial] titleText is not assigned!");
+        if (bodyText == null) Debug.LogError("[Tutorial] bodyText is not assigned!");
+        if (stepImage == null) Debug.LogWarning("[Tutorial] stepImage is not assigned — images will not show.");
+        if (bait == null) Debug.LogWarning("[Tutorial] bait is not assigned — steps 2/3/4 will never complete.");
+        if (rod == null) Debug.LogWarning("[Tutorial] rod is not assigned — step 1 will never complete.");
     }
 
     private IEnumerator Start()
@@ -46,7 +60,6 @@ public class TutorialManager : MonoBehaviour
             Debug.Log("[Tutorial] Rod grab event wired.");
         }
 
-        // Wait one frame for XR simulator to initialize camera position
         Debug.Log("[Tutorial] Waiting one frame for XR init...");
         yield return null;
         Debug.Log("[Tutorial] XR init done. Starting tutorial.");
@@ -104,10 +117,10 @@ public class TutorialManager : MonoBehaviour
     {
         string[] successMessages = {
             "",
-            "Good job! 🎣",
+            "Good job!",
             "Nice! Now let's start fishing — wait for a bite...",
             "Fish on! Keep it up!",
-            "Great catch! Now reel it in.\n🎮 Hold Trigger to reel.",
+            "Great catch! Now reel it in.\n Hold Trigger to reel.",
             "Perfect! Drop the fish in the cooler."
         };
 
@@ -129,6 +142,7 @@ public class TutorialManager : MonoBehaviour
 
         string title = "";
         string body = "";
+        Sprite imageForStep = null;
 
         switch (step)
         {
@@ -136,33 +150,49 @@ public class TutorialManager : MonoBehaviour
                 title = "Welcome to RealDeal!";
                 body = "Let's get started — grab the rod.";
                 break;
+
             case 1:
                 title = "Grab the Rod";
                 body = "Reach out and grip the fishing rod with your hand.";
+                imageForStep = grabRodSprite;
                 break;
+
             case 2:
                 title = "Cast the Bait";
-                body = "Press the trigger button and \n swing the rod forward to launch the bobber into the water.";
+                body = "Press the trigger button and\nswing the rod forward to launch the bobber into the water.";
+                imageForStep = castSprite;
                 break;
+
             case 3:
                 title = "Fish are biting!";
-                body = "Keep the bobber inside the moving circle.\n Use the right thumbstick to steer.";
+                body = "Keep the bobber inside the moving circle.\nUse the right thumbstick to steer.";
+                imageForStep = minigameSprite;
                 break;
+
             case 4:
                 title = "Reel it in!";
                 body = "Hold the B button on the right controller to reel in the fish.";
+                imageForStep = reelSprite;
                 break;
+
             case 5:
                 title = "Almost done!";
                 body = "Drop the fish into the cooler to finish.";
                 break;
+
             default:
                 Debug.Log("[Tutorial] All steps complete. Fading out.");
                 StartCoroutine(FadeOut());
                 return;
         }
 
-        // Step 0: skip fade-out so it appears instantly
+        if (stepImage != null)
+        {
+            stepImage.sprite = imageForStep;
+            stepImage.enabled = imageForStep != null;
+            Debug.Log($"[Tutorial] Step image set to: {(imageForStep != null ? imageForStep.name : "None")}");
+        }
+
         if (step == 0)
             StartCoroutine(SetTextNoFadeOut(title, body));
         else
