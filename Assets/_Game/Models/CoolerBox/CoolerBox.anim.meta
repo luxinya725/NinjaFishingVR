@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/_Game/Models/Freezer/CoolerBox.anim.meta
+guid: 0e902f1f1565b8c44a392388d64bfd75
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+========
+guid: 81a49f6134921b241a0257b9dc4033b2
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+>>>>>>>> 8a58be7067e3f4455892a9a829f4dafe7a14e675:Assets/_Game/Models/Freezer/FreezerWithAnimationF9.controller.meta
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

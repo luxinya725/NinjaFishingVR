@@ -13,7 +13,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Floor.001
-    second: {fileID: 2100000, guid: ff0144022264d1d4db8fa3fb7167c6c4, type: 2}
+    second: {fileID: 2100000, guid: aa5d637d5b788a94facf2aa9296faf26, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

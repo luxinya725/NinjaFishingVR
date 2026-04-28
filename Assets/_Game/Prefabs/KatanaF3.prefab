@@ -204,47 +204,75 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 494.7883
+      value: 0.399
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 30.697199
+      value: 0.5715599
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 658.7304
+      value: 0.091
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.88592243
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.1330878
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.40178052
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.18974063
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -4.781
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 49.912
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -26.403
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7357187449675028985, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2873493660794256625, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132083945168169662, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_Name
       value: KatanaF3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989312755190641377, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6106103564124038675, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8701164536422908954, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

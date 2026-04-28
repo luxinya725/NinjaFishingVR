@@ -7,8 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+<<<<<<< HEAD:Assets/_Game/Models/Holder/Holder.fbx.meta
       name: Holder
     second: {fileID: 2100000, guid: 02cc7a4c36a30214f81b72a8b199773e, type: 2}
+=======
+      name: Material
+    second: {fileID: 2100000, guid: 9c296ed72d6170d4eb511855b789f12d, type: 2}
+>>>>>>> 8a58be7067e3f4455892a9a829f4dafe7a14e675:Assets/_Game/Models/Fish/bass.fbx.meta
   materials:
     materialImportMode: 2
     materialName: 0
