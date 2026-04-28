@@ -125,6 +125,8 @@ public class BaitHookMinigameController : MonoBehaviour
     {
         if (hookedWinner == null) { return; }
 
+        // Play audio to signal that minigame has started
+
         EnsureHookTargetCircleReference();
 
         hookMinigameActive = true;
