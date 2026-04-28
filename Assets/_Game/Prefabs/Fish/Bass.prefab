@@ -213,7 +213,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Fish
+      objectReference: {fileID: 0}
+    - target: {fileID: 2935564725788846587, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5977045763667953846, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_LocalPosition.y

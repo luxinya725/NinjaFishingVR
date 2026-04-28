@@ -5,7 +5,6 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(FishCompetitor))]
 
-[RequireComponent(typeof(FishCatch))]
 public class FishCatch : MonoBehaviour
 {
     private Rigidbody body;
