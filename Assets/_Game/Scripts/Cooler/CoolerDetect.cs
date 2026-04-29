@@ -27,11 +27,11 @@ public class CoolerDetect : MonoBehaviour
             if (hitBuffer[i].CompareTag("Fish"))
             {
                 FishCatch fish = hitBuffer[i].GetComponentInParent<FishCatch>();
-                if (!fish.HasOwnerBait)
-                {
-                    fishNearby = true;
-                    break;
-                }
+                // if (!fish.HasOwnerBait)
+                // {
+                fishNearby = true;
+                break;
+                // }
             }
         }
 
