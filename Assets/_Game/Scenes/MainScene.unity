@@ -1562,7 +1562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5312f38d2486c49b89ca0b11e56efdb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundFXManager
-  soundFXObject: {fileID: 5660392877711612829, guid: 42b21b78b588f4104b92bf44cdeeb4fc, type: 3}
+  soundFXPrefab: {fileID: 0}
 --- !u!1001 &837809252
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3307,7 +3307,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.379
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1045539563755681026, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
+    - {fileID: 2347570684652439926, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8707259750993806945, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
