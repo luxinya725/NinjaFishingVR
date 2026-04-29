@@ -13,20 +13,20 @@ public class OneShotAudioManager : MonoBehaviour {
         }
     }
 
-    public void PlayClip(AudioClip clip, Vector3 position, float volume = 1f)
+    public void PlayClip(SoundDefinition sound, Vector3 position)
     {
         // Spawn GameObject
         AudioSource source = Instantiate(soundFXPrefab, position, Quaternion.identity);
         
         // Assign the AudioClip and volume
-        source.clip = clip;
-        source.volume = volume;
+        source.clip = sound.clip;
+        source.volume = sound.volume;
 
         // Play sound
         source.Play();
 
         // Destroy the clip
-        Destroy(source.gameObject, clip.length);
+        Destroy(source.gameObject, sound.clip.length);
     }
 
     public void PlayVariation(AudioVariation variation, Vector3 position, float speed = 0f)

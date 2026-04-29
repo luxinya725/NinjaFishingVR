@@ -5,7 +5,7 @@ using UnityEngine;
 public class SoundAMBManager : MonoBehaviour
 {
     [Header("---------- Audio Clips ----------")]
-    [SerializeField] private AmbienceSound[] ambienceSounds;
+    [SerializeField] private SoundDefinition[] ambienceSounds;
     private readonly List<AudioSource> ambienceSources = new ();
 
     public float general_volume = 1f;
