@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [DisallowMultipleComponent]
 public class BaitHookMinigameController : MonoBehaviour
@@ -68,6 +69,7 @@ public class BaitHookMinigameController : MonoBehaviour
     private float activeCircleSpeed = 0f;
     private float activeDirectionChangeInterval = 0f;
     private float directionTimer = 0f;
+    private Coroutine hapticRoutine;
     private Vector3 hookCenterPosition;
     private Vector3 hookCirclePosition;
     private Vector3 circleDirection = Vector3.forward;
@@ -93,6 +95,19 @@ public class BaitHookMinigameController : MonoBehaviour
     public float LastFishDifficulty => lastFishDifficulty;
     public float HookTargetRadius => hookTargetRadius;
     public Vector3 HookCirclePosition => hookCirclePosition;
+
+    private IEnumerator HapticLoop()
+    {
+            while (true)
+        {
+            HapticManager.Instance.Play(
+                HapticManager.HapticType.FishingRod_Catching,
+                "right"
+            ); // TODO: fix hand
+
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
 
     public void Initialize(Bait baitOwner, BaitRaceController baitRaceController)
     {
@@ -124,6 +139,8 @@ public class BaitHookMinigameController : MonoBehaviour
     public void Begin(FishCompetitor hookedWinner)
     {
         if (hookedWinner == null) { return; }
+
+        hapticRoutine = StartCoroutine(HapticLoop());
 
         EnsureHookTargetCircleReference();
 
@@ -192,7 +209,8 @@ public class BaitHookMinigameController : MonoBehaviour
     private void EndHookMinigame()
     {
         hookMinigameActive = false;
-
+        StopCoroutine(hapticRoutine);
+        hapticRoutine = null;
         if (activeHookTargetCircle != null)
         {
             activeHookTargetCircle.gameObject.SetActive(false);

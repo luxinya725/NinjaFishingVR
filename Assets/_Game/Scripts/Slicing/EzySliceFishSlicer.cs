@@ -81,7 +81,7 @@ public class EzySliceFishSlicer : MonoBehaviour
       Debug.LogWarning($"[EzySliceFishSlicer] Slice failed: no MeshFilter found on '{rootObject.name}'.");
       return;
     }
-
+    HapticManager.Instance.Play(HapticManager.HapticType.Slice, "right");
     GameObject meshObject = meshFilter.gameObject;
     Vector3 bladeMidpoint = currentMidpoint;
     Vector3 hitPoint = other.ClosestPoint(bladeMidpoint);
@@ -117,6 +117,7 @@ public class EzySliceFishSlicer : MonoBehaviour
     SetupHull(lowerHull, meshObject.transform, -splitForceDirection);
 
     Destroy(rootObject);
+
 
     Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
   }
