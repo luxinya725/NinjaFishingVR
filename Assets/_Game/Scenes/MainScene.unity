@@ -3070,7 +3070,6 @@ MonoBehaviour:
   maxSpawnsPerTick: 2
   minFishInLake: 15
   maxDespawnsPerTick: 1
-  protectMinimumPopulation: 1
   WaterPlane: {fileID: 1507636621123229431}
   terrainLayer:
     serializedVersion: 2
@@ -3190,6 +3189,10 @@ PrefabInstance:
       propertyPath: fishPrefab
       value: 
       objectReference: {fileID: 5941459253774520257, guid: 0398a108e67c9d64eba962d78f42ea38, type: 3}
+    - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
+      propertyPath: fishRaceManager
+      value: 
+      objectReference: {fileID: 1396613578}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3723,6 +3726,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3106549200051009120, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
   m_PrefabInstance: {fileID: 238506189}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &2024791578 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6623382838981099883, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+  m_PrefabInstance: {fileID: 5741704942127682055}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2068504419 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8707259750993806945, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
@@ -4149,27 +4157,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 330803529072768689, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.0314385
+      value: 0.020990383
       objectReference: {fileID: 0}
     - target: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.046393793
+      value: 0.033345543
       objectReference: {fileID: 0}
     - target: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.0314385
+      value: 0.019492919
       objectReference: {fileID: 0}
     - target: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 437.754
+      value: 437.69
       objectReference: {fileID: 0}
     - target: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 29.684
+      value: 29.685
       objectReference: {fileID: 0}
     - target: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4203,6 +4211,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 89.185
       objectReference: {fileID: 0}
+    - target: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4754804661063587426, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4754804661063587426, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: fishSpawner
       value: 
@@ -4210,11 +4226,19 @@ PrefabInstance:
     - target: {fileID: 4907013321194005563, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_AttachTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2024791578}
     - target: {fileID: 4907013321194005563, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 1812224601}
+    - target: {fileID: 8945914266998905175, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: keepAliveTime
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8945914266998905175, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: speedThreshold
+      value: 15
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

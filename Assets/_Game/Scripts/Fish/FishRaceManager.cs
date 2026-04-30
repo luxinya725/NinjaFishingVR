@@ -23,7 +23,7 @@ public class FishRaceManager : MonoBehaviour
     [Tooltip("Maximum idle fish that can despawn during one environment tick.")]
     [SerializeField] private int maxDespawnsPerTick = 1;
     [Tooltip("If true, the lake only despawns idle fish when there are more than the minimum idle fish available.")]
-    [SerializeField] private bool protectMinimumPopulation = true;
+    // [SerializeField] private bool protectMinimumPopulation = true;
 
     [Header("Depth Constraints")]
 

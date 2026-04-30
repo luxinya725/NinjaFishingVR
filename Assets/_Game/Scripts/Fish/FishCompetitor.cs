@@ -314,7 +314,7 @@ public class FishCompetitor : MonoBehaviour
             float biteChance = biteProbability;
             if (forceHook || Random.value < biteChance)
             {
-                currentState = FishState.Hooked;
+                OnHooked();
                 targetBait.DeclareWinner(this);
                 // Debug.Log("Fish hooked. Starting hook minigame.");
                 return;
@@ -330,7 +330,7 @@ public class FishCompetitor : MonoBehaviour
         // Safety fallback: if fish stays engaged too long, force a hook to avoid deadlock.
         if (maxBiteTimeBeforeAutoHook > 0f && biteStateElapsed >= maxBiteTimeBeforeAutoHook * 1.25f)
         {
-            currentState = FishState.Hooked;
+            OnHooked();
             targetBait.DeclareWinner(this);
             return;
         }
@@ -512,21 +512,18 @@ public class FishCompetitor : MonoBehaviour
         PickNewWanderTarget();
     }
 
+    public void OnHooked()
+    {
+        currentState = FishState.Hooked;
+    }
+
     public void OnCaught()
     {
         targetBait = null;
         currentState = FishState.Caught;
 
-        if (fishRigidbody == null)
-        {
-            fishRigidbody = GetComponent<Rigidbody>();
-        }
-
-        if (fishRigidbody != null)
-        {
-            fishRigidbody.useGravity = false;
-            fishRigidbody.isKinematic = true;
-        }
+        fishRigidbody.useGravity = true;
+        fishRigidbody.isKinematic = false;
     }
 
     public void OnReleased()

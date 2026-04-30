@@ -7,6 +7,7 @@ public class FishSpawner : MonoBehaviour
   public FishRaceManager fishRaceManager;
   public List<FishCompetitor> fishPool = new List<FishCompetitor>();
   [SerializeField] private bool useFishRaceManagerPool = true;
+
   public FishCompetitor fishPrefab;
 
   public float minInterval = 1.0f;
@@ -38,6 +39,11 @@ public class FishSpawner : MonoBehaviour
     SetNextSpawnTime();
   }
 
+  void OnEnable()
+  {
+
+  }
+
   void Update()
   {
     if (!isRunning)
@@ -57,7 +63,6 @@ public class FishSpawner : MonoBehaviour
 
   public void StartSpawning()
   {
-    Debug.Log("Oi?");
     timer = 0f;
     SetNextSpawnTime();
     isRunning = true;
@@ -149,8 +154,8 @@ public class FishSpawner : MonoBehaviour
     Rigidbody rb = newFish.GetComponent<Rigidbody>();
     if (rb != null)
     {
-      // rb.isKinematic = false; // This happens in OnCaught()
-      // rb.useGravity = true;
+      rb.isKinematic = false;
+      rb.useGravity = true;
 
       Vector3 force = new Vector3(
           Random.Range(-sideForce, sideForce),
