@@ -306,6 +306,7 @@ public class FishCompetitor : MonoBehaviour
 
         if (canAttemptBite)
         {
+            HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Bite, "right"); // TODO: Get the fishing rod hand and play that
             biteAttemptTimer = 0f;
             bool forceHook = (maxFailedBiteAttemptsBeforeAutoHook > 0 && failedBiteAttempts >= maxFailedBiteAttemptsBeforeAutoHook)
                 || (maxBiteTimeBeforeAutoHook > 0f && biteStateElapsed >= maxBiteTimeBeforeAutoHook);

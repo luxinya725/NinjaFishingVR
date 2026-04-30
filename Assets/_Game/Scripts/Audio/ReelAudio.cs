@@ -38,6 +38,7 @@ public class ReelAudio : MonoBehaviour
 
         if (speed > minSpeedToPlay)
         {
+            HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_ReelTick, "right"); // TODO: Make sure correct hand
             if (!audioSource.isPlaying)
                 audioSource.Play();
 
