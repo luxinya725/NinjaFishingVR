@@ -19,8 +19,8 @@ public class BaitHookMinigameController : MonoBehaviour
     [SerializeField] private float circleStartRadiusHard = 0.6f;
     [SerializeField] private float circleEndRadiusHard = 0.15f;
 
-    [Tooltip("How far the moving circle can drift from the hook start point.")]
-    [SerializeField] private float hookTargetMaxOffset = 1.2f;
+    // [Tooltip("How far the moving circle can drift from the hook start point.")]
+    // [SerializeField] private float hookTargetMaxOffset = 1.2f;
     [Tooltip("How quickly the progress fills while the bobber is inside the circle.")]
     [SerializeField] private float progressFillPerSecondEasy = 0.5f;
     [SerializeField] private float progressFillPerSecondHard = 0.25f;
@@ -62,8 +62,8 @@ public class BaitHookMinigameController : MonoBehaviour
     [SerializeField] private float fallbackLineWidth = 0.03f;
     [Tooltip("Auto-scale runtime-instantiated ring mesh to approximately match hookTargetRadius.")]
     [SerializeField] private bool autoScaleRuntimeHookCircle = true;
-    [Tooltip("Used to normalize swim speed into difficulty. Set close to your fastest fish speed.")]
-    [SerializeField] private float maxFishSwimSpeedForDifficulty = 8f;
+    // [Tooltip("Used to normalize swim speed into difficulty. Set close to your fastest fish speed.")]
+    // [SerializeField] private float maxFishSwimSpeedForDifficulty = 8f;
 
     private Vector3 targetCircleDirection = Vector3.forward;
     [Tooltip("How quickly the circle turns toward a new direction, in degrees per second.")]

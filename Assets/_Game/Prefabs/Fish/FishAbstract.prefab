@@ -80,6 +80,7 @@ MonoBehaviour:
   fishName: AbstractFish
   spawnWeight: 50
   swimSpeed: 3
+  biteSpeed: 6
   despawnProbability: 10
   biteProbability: 0.2
   minigameDifficulty: 0

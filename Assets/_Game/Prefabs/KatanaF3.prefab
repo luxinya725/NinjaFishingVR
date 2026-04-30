@@ -31,6 +31,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1142947430944451595}
   m_LocalEulerAnglesHint: {x: -34.59, y: 0, z: 0}
+--- !u!1 &5409032793441789578
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7625329880695346670}
+  m_Layer: 0
+  m_Name: SwordTip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7625329880695346670
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5409032793441789578}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.01, y: 19.34, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1142947430944451595}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8109192505773230053
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,55 +223,55 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.05
+      value: 0.020990383
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.05
+      value: 0.033345543
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.05
+      value: 0.019492919
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.399
+      value: 437.758
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5715599
+      value: 29.419
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.091
+      value: 508.855
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.5858087
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.17903844
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.7904066
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 0.0055486523
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 11.595
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 108.671
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 17.191
       objectReference: {fileID: 0}
     - target: {fileID: -7357187449675028985, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_Layer
@@ -283,6 +314,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1504888085547549045}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7625329880695346670}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       insertIndex: -1
@@ -296,9 +330,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4754804661063587426}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 862568147265800804}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8945914266998905175}
@@ -504,20 +535,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   fishSpawner: {fileID: 0}
---- !u!114 &862568147265800804
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330803529072768689}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 75e2526087cc54087b7f26441bf29a10, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimpleSlicer
-  halfFishPrefab: {fileID: 5681111530473045537, guid: d969f744049d1476095cb5b36ca32a3d, type: 3}
-  explosionForce: 5
 --- !u!114 &8945914266998905175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -532,8 +549,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SwordTrailController
   trail: {fileID: 2949669741407641431}
   swordTip: {fileID: 1504888085547549045}
-  speedThreshold: 50
-  keepAliveTime: 0.15
+  speedThreshold: 15
+  keepAliveTime: 0.02
   currentSpeed: 0
   smoothSpeed: 0
   maxSpeedRecorded: 0
@@ -570,15 +587,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1bdc48ee3721482ab6906a062344518, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EzySliceFishSlicer
-  swordTip: {fileID: 0}
-  swordBase: {fileID: 0}
+  swordTip: {fileID: 7625329880695346670}
+  swordBase: {fileID: 1199250507177894211}
   crossSectionMaterial: {fileID: 2100000, guid: 93be6a9d5f83445f5a2a447c3d7c7f4f, type: 2}
   minSliceSpeed: 0.2
-  explosionForce: 3
+  explosionForce: 2
   upwardForce: 1
-  destroyAfterSeconds: 4
+  destroyAfterSeconds: 1
 --- !u!4 &1142947430944451595 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+  m_PrefabInstance: {fileID: 600713640149961696}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1199250507177894211 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7425663773721662813, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
   m_PrefabInstance: {fileID: 600713640149961696}
   m_PrefabAsset: {fileID: 0}

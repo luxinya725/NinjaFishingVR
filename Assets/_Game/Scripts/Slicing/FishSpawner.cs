@@ -154,8 +154,8 @@ public class FishSpawner : MonoBehaviour
     Rigidbody rb = newFish.GetComponent<Rigidbody>();
     if (rb != null)
     {
-      rb.isKinematic = false;
-      rb.useGravity = true;
+      // rb.isKinematic = false;
+      // rb.useGravity = true;
 
       Vector3 force = new Vector3(
           Random.Range(-sideForce, sideForce),
@@ -167,9 +167,8 @@ public class FishSpawner : MonoBehaviour
     }
 
     RegisterNoCollisionWithOtherSpawnedFish(newFish);
-    newFish.gameObject.AddComponent<FishLife>();
-
-    Destroy(newFish, 5f);
+    // newFish.gameObject.AddComponent<FishLife>();
+    // Destroy(newFish, 5f);
   }
 
   void RegisterNoCollisionWithOtherSpawnedFish(FishCompetitor newFish)

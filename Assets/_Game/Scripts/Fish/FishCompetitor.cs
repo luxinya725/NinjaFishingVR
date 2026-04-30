@@ -522,6 +522,10 @@ public class FishCompetitor : MonoBehaviour
         targetBait = null;
         currentState = FishState.Caught;
 
+        if (fishRigidbody == null)
+        {
+            fishRigidbody = GetComponent<Rigidbody>();
+        }
         fishRigidbody.useGravity = true;
         fishRigidbody.isKinematic = false;
     }

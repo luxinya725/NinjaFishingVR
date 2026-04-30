@@ -72,10 +72,14 @@ public class EzySliceFishSlicer : MonoBehaviour
 
     if (swingSpeed < minSliceSpeed)
     {
-      Debug.Log($"[EzySliceFishSlicer] Fish hit: {other.name}, speed below threshold ({swingSpeed:F3} < {minSliceSpeed:F3}), continuing for debug.");
+      // Debug.Log($"[EzySliceFishSlicer] Fish hit: {other.name}, speed below threshold ({swingSpeed:F3} < {minSliceSpeed:F3}), continuing for debug.");
     }
 
     MeshFilter meshFilter = rootObject.GetComponentInChildren<MeshFilter>();
+    if (meshFilter == null)
+    {
+      MeshUtils.TryGetMeshFilter(rootObject, out meshFilter);
+    }
     if (meshFilter == null)
     {
       Debug.LogWarning($"[EzySliceFishSlicer] Slice failed: no MeshFilter found on '{rootObject.name}'.");
@@ -93,7 +97,7 @@ public class EzySliceFishSlicer : MonoBehaviour
     if (planeNormal.sqrMagnitude < 0.0001f)
     {
       planeNormal = transform.right;
-      Debug.Log("[EzySliceFishSlicer] Plane normal was too small, falling back to transform.right.");
+      // Debug.LogWarning("[EzySliceFishSlicer] Plane normal was too small, falling back to transform.right.");
     }
 
     SlicedHull hull = meshObject.Slice(slicePoint, planeNormal, crossSectionMaterial);
@@ -118,8 +122,7 @@ public class EzySliceFishSlicer : MonoBehaviour
 
     Destroy(rootObject);
 
-
-    Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
+    // Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
   }
 
   private void SetupHull(GameObject hullObject, Transform sourceTransform, Vector3 forceDirection)
