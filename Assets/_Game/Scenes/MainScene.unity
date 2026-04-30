@@ -1704,8 +1704,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       insertIndex: 0
       addedObject: {fileID: 912205866}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8748015981010857370, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1498431124}
   m_SourcePrefab: {fileID: 100100000, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+--- !u!1 &723783777 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8748015981010857370, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+  m_PrefabInstance: {fileID: 723783776}
+  m_PrefabAsset: {fileID: 0}
 --- !u!20 &723783778 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 7975968113127322816, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
@@ -2376,14 +2384,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundAMBManager
   ambienceSounds:
-  - clip: {fileID: 8300000, guid: d418febd5f59541169ca27e2cadd5832, type: 3}
-    volume: 0.3
-    loop: 1
-    initialized: 1
-  - clip: {fileID: 8300000, guid: f30c8052428f647a3aab79c9adb6257c, type: 3}
-    volume: 0.3
-    loop: 1
-    initialized: 1
+  - {fileID: 0}
+  - {fileID: 0}
   general_volume: 1
 --- !u!4 &1034338480
 Transform:
@@ -2397,7 +2399,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 224307342}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1046980073
@@ -3139,19 +3142,19 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9145610355808660507, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
   m_PrefabInstance: {fileID: 723783776}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498431121}
+  m_GameObject: {fileID: 723783777}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e0cb9aa70a22847b5925ee5f067c10a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1498431128
+--- !u!114 &1498431124
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498431121}
+  m_GameObject: {fileID: 723783777}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b5fa0bd8c6679747aef831d41dccbbb, type: 3}
@@ -3455,11 +3458,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8625258787966930795, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
   m_PrefabInstance: {fileID: 1566000095}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1696145405 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7975968113127322821, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
-  m_PrefabInstance: {fileID: 723783776}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1701469229 stripped
 GameObject:
@@ -3901,22 +3899,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 579314415214417569, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
-      propertyPath: collectVariations.audioClips.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 579314415214417569, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
-      propertyPath: 'collectVariations.audioClips.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 92226495a90a1ef46b7ce20a25ed4a9b, type: 3}
-    - target: {fileID: 579314415214417569, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
-      propertyPath: 'collectVariations.audioClips.Array.data[1]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 68a92df017a09a146a2dcbf3ca279574, type: 3}
-    - target: {fileID: 579314415214417569, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
-      propertyPath: 'collectVariations.audioClips.Array.data[2]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 6091132634a08a14f84ea43a33a368ef, type: 3}
     - target: {fileID: 540524688992187512, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.196471
@@ -3961,6 +3943,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: -1.559
       objectReference: {fileID: 0}
+    - target: {fileID: 579314415214417569, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
+      propertyPath: collectVariations.audioClips.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 579314415214417569, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
+      propertyPath: 'collectVariations.audioClips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 92226495a90a1ef46b7ce20a25ed4a9b, type: 3}
+    - target: {fileID: 579314415214417569, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
+      propertyPath: 'collectVariations.audioClips.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 68a92df017a09a146a2dcbf3ca279574, type: 3}
+    - target: {fileID: 579314415214417569, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
+      propertyPath: 'collectVariations.audioClips.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 6091132634a08a14f84ea43a33a368ef, type: 3}
     - target: {fileID: 997320381152863092, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
       propertyPath: m_LocalScale.x
       value: 62.203796
@@ -4303,6 +4301,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 48223207}
     - target: {fileID: 8352149910881347612, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: explosionForce
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8352149910881347612, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: destroyAfterSeconds
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8352149910881347612, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: swooshAudio.audioClips.Array.size
       value: 4
       objectReference: {fileID: 0}
@@ -4326,14 +4332,6 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8352149910881347612, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
-      propertyPath: explosionForce
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8352149910881347612, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
-      propertyPath: destroyAfterSeconds
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 862568147265800804, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
     m_RemovedGameObjects: []
@@ -4343,11 +4341,6 @@ PrefabInstance:
       addedObject: {fileID: 317677961}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
---- !u!4 &5741704942127682056 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7625329880695346670, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
-  m_PrefabInstance: {fileID: 5741704942127682055}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7091202961899734382
 GameObject:
   m_ObjectHideFlags: 0

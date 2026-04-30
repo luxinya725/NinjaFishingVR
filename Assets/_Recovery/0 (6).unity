@@ -3097,42 +3097,11 @@ Rigidbody:
   m_CorrespondingSourceObject: {fileID: 8448189500737546700, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
   m_PrefabInstance: {fileID: 238506189}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1498431121 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8748015981010857370, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
-  m_PrefabInstance: {fileID: 723783776}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1498431122 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8748015981010857369, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
   m_PrefabInstance: {fileID: 723783776}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1498431123 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9145610355808660507, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
-  m_PrefabInstance: {fileID: 723783776}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498431121}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0cb9aa70a22847b5925ee5f067c10a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1498431128
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498431121}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b5fa0bd8c6679747aef831d41dccbbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  xrOrigin: {fileID: 1498431123}
-  spawnPoint: {fileID: 1498431122}
-  matchHeight: 1
 --- !u!1001 &1515053423
 PrefabInstance:
   m_ObjectHideFlags: 0

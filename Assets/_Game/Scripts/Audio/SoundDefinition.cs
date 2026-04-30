@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [System.Serializable]
-public class SoundDefinition
+public class SoundDefinition : MonoBehaviour
 {
     public AudioClip clip;
 
