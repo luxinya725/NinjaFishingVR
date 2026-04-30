@@ -6,7 +6,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 [RequireComponent(typeof(BaitHookMinigameController))]
 [DisallowMultipleComponent]
 
-[RequireComponent(typeof(AudioVariations))]
+// [RequireComponent(typeof(AudioVariation))]
 public class Bait : MonoBehaviour
 {
     [Header("Caught Fish Carry & Release")]
@@ -59,7 +59,6 @@ public class Bait : MonoBehaviour
     {
         raceController = GetComponent<BaitRaceController>();
         hookMinigameController = GetComponent<BaitHookMinigameController>();
-        plopVariations = GetComponent<AudioVariations>();
         body = GetComponent<Rigidbody>();
 
         raceController.Initialize(this);
@@ -111,7 +110,7 @@ public class Bait : MonoBehaviour
             AttractNearbyFish();
             ScheduleNextAttractionRefresh();
         }
-        plopVariations.Play(body.linearVelocity.magnitude);
+        OneShotAudioManager.instance.PlayVariation(plopVariations, transform.position, body.linearVelocity.magnitude);
     }
 
     internal void HandleWaterExited()

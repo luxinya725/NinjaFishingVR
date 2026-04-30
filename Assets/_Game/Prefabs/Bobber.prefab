@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3884945189611667065}
-  - component: {fileID: 2162855806003110308}
   - component: {fileID: 1473622667972555075}
   m_Layer: 6
   m_Name: AudioVariations
@@ -299,7 +298,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bait
   releaseCaughtFishAction: {fileID: 6719198314489265617, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
   fishReleaseParent: {fileID: 0}
+  interactionManager: {fileID: 0}
   hookPoint: {fileID: 6048169859495060175}
+  plopVariations:
+    audioClips: []
+    pitchRange: {x: 1, y: 1}
+    volumeRange: {x: 1, y: 1}
+    maxRelevantSpeed: 10
+    speedToVolume:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.4
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
 --- !u!114 &3027799241880380512
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections;
 
@@ -68,6 +69,8 @@ public class BaitHookMinigameController : MonoBehaviour
     private Vector3 targetCircleDirection = Vector3.forward;
     [Tooltip("How quickly the circle turns toward a new direction, in degrees per second.")]
     [SerializeField] private float circleTurnSpeedDegrees = 180f;
+
+    [SerializeField] private SoundDefinition audioBeginMinigame;
 
     private bool hookMinigameActive = false;
     private bool fishWasCaught = false;
@@ -153,6 +156,9 @@ public class BaitHookMinigameController : MonoBehaviour
     public void Begin(FishCompetitor hookedWinner)
     {
         if (hookedWinner == null) { return; }
+
+        // Play audio to signal that minigame has started
+        OneShotAudioManager.instance.PlayClip(audioBeginMinigame, transform.position);
 
         hapticRoutine = StartCoroutine(HapticLoop());
 
@@ -425,7 +431,7 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private Vector3 RandomDirectionOnHorizontalPlane()
     {
-        Vector2 random = Random.insideUnitCircle;
+        Vector2 random = UnityEngine.Random.insideUnitCircle;
         if (random.sqrMagnitude < 0.0001f)
         {
             random = Vector2.right;
