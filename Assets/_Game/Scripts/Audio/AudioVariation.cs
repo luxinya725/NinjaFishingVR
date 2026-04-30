@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Class to easily make a set of clips to randomly choose and vary their pitch / volume
 [System.Serializable]
-public class AudioVariation : MonoBehaviour
+public class AudioVariation
 {
     public AudioClip[] audioClips;
 
