@@ -21,7 +21,7 @@ public class SimpleSlicer : MonoBehaviour
       SpawnHalf(spawnPos, spawnRot, Vector3.right);
 
       Destroy(rootObject);
-
+      HapticManager.Instance.Play(HapticManager.HapticType.Slice, "right");
       Debug.Log("Sliced!");
     }
   }
