@@ -141,7 +141,7 @@ public class FishSpawner : MonoBehaviour
     FishCompetitor fish = newFish.GetComponent<FishCompetitor>();
     if (fish != null)
     {
-      fish.currentState = FishCompetitor.FishState.Caught;
+      fish.OnCaught();
     }
 
     newFish.transform.localScale = slicingTargetScale;
@@ -149,8 +149,8 @@ public class FishSpawner : MonoBehaviour
     Rigidbody rb = newFish.GetComponent<Rigidbody>();
     if (rb != null)
     {
-      rb.isKinematic = false;
-      rb.useGravity = true;
+      // rb.isKinematic = false; // This happens in OnCaught()
+      // rb.useGravity = true;
 
       Vector3 force = new Vector3(
           Random.Range(-sideForce, sideForce),

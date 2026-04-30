@@ -84,15 +84,15 @@ MonoBehaviour:
   biteProbability: 0.2
   minigameDifficulty: 0
   currentState: 0
-  idleSurfaceClearance: 0.25
-  biteSurfaceClearance: 0.15
-  bodyTopExtraClearance: 0.05
-  biteHorizontalRange: 0.45
-  biteVerticalTolerance: 1
+  biteDetectionRadius: 0.45
   maxFailedBiteAttemptsBeforeAutoHook: 4
   maxBiteTimeBeforeAutoHook: 6
   biteAttemptInterval: 0.35
   maxAttractedTimeBeforeBite: 3.5
+  wanderTurnSpeedDegrees: 60
+  chaseTurnSpeedDegrees: 280
+  disengageTurnSpeedDegrees: 360
+  biteTurnSpeedDegrees: 280
 --- !u!114 &6702486904264278084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,21 +175,21 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
   m_AngularVelocityDamping: 1
   m_AngularVelocityScale: 1
   m_TrackPosition: 1
-  m_SmoothPosition: 0
+  m_SmoothPosition: 1
   m_SmoothPositionAmount: 8
   m_TightenPosition: 0.1
   m_TrackRotation: 1
-  m_SmoothRotation: 0
+  m_SmoothRotation: 1
   m_SmoothRotationAmount: 8
   m_TightenRotation: 0.1
-  m_TrackScale: 1
+  m_TrackScale: 0
   m_SmoothScale: 0
   m_SmoothScaleAmount: 8
   m_TightenScale: 0.1

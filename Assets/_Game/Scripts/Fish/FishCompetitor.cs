@@ -1,61 +1,73 @@
 using UnityEditor.ShortcutManagement;
 using UnityEngine;
-
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 [RequireComponent(typeof(Rigidbody))]
+
+[RequireComponent(typeof(XRGrabInteractable))]
 public class FishCompetitor : MonoBehaviour
 {
     [Header("Fish Data")]
     [SerializeField] private string fishName = "Standard Fish";
-    [Tooltip("Higher number = more likely to spawn")]
-    [SerializeField] private float spawnWeight = 50f; 
+    // [Tooltip("Higher number = more likely to spawn")]
+    [SerializeField] private float spawnWeight = 50f;
     [SerializeField] private float swimSpeed = 3f;
+    [SerializeField] private float biteSpeed = 6f;
     [SerializeField] private float despawnProbability = 10f;
-    [Tooltip("Chance of biting (0-1)")]
+    // [Tooltip("Chance of biting (0-1)")]
     [SerializeField] private float biteProbability = 0.2f;
-    [Tooltip("Hook minigame difficulty: 0 = easy, 1 = hard. If <= 0, Bait can infer difficulty from fish stats.")]
+    // [Tooltip("Hook minigame difficulty: 0 = easy, 1 = hard. If <= 0, Bait can infer difficulty from fish stats.")]
     [Range(0f, 1f)]
     [SerializeField] private float minigameDifficulty = 0f;
 
-    private Bait targetBait;
+    public enum FishState { Idle, Attracted, Biting, BiteFail, Hooked, Caught }
     
-    public enum FishState { Idle, Attracted, Biting, BiteFail, Caught }
-    [Header("Fish Competitor")]
-    public FishState currentState = FishState.Idle;
+    [Header("Bite Tuning")]
+    [SerializeField] private FishState currentState = FishState.Idle;
+    [SerializeField] private float biteDetectionRadius = 0.45f;
+    [SerializeField] private int maxFailedBiteAttemptsBeforeAutoHook = 4; // Look into 
+    [SerializeField] private float maxBiteTimeBeforeAutoHook = 6f; // look into as well
+    [SerializeField] private float biteAttemptInterval = 0.35f;
+    [SerializeField] private float maxAttractedTimeBeforeBite = 3.5f; // look into
+    [SerializeField] private float wanderTurnSpeedDegrees = 180f;
+    [SerializeField] private float chaseTurnSpeedDegrees = 360f;
+    [SerializeField] private float disengageTurnSpeedDegrees = 240f;
+    [SerializeField] private float biteTurnSpeedDegrees = 540f;
 
+    private Bait targetBait;
     private FishRaceManager fishRaceManager;
     private Vector3 wanderTarget;
+    private Vector3 swimDirection;
     private Rigidbody fishRigidbody;
-    
-    // How fast fish will rush to the bait
-    private float biteSpeed = 6f;
-    [SerializeField] private float idleSurfaceClearance = 0.25f;
-    [SerializeField] private float biteSurfaceClearance = 0.15f;
-    [SerializeField] private float bodyTopExtraClearance = 0.05f;
-    [Header("Bite Tuning")]
-    [SerializeField] private float biteHorizontalRange = 0.45f;
-    [SerializeField] private float biteVerticalTolerance = 1.0f;
-    [SerializeField] private int maxFailedBiteAttemptsBeforeAutoHook = 4;
-    [SerializeField] private float maxBiteTimeBeforeAutoHook = 6f;
-    [SerializeField] private float biteAttemptInterval = 0.35f;
+    private XRGrabInteractable grabInteractable;
     private Vector3 initialBitePosition;
+
     private float surfaceTopOffset;
-    [SerializeField] private float maxAttractedTimeBeforeBite = 3.5f;
     private float attractedStateElapsed;
     private int failedBiteAttempts;
     private float biteStateElapsed;
     private float biteAttemptTimer;
+    private bool canReactivateInWater;
+
+    private readonly float idleSurfaceClearance = 0.25f;
+    private readonly float biteSurfaceClearance = 0.15f;
+    private readonly float bodyTopExtraClearance = 0.05f;
+
+    // How fast fish will rush to the bait
+    private readonly float biteVerticalTolerance = 0.2f;
 
     public string FishName => fishName;
     public float BiteProbability => biteProbability;
     public float MinigameDifficulty => minigameDifficulty;
     public float DespawnProbability => despawnProbability;
-    public float SwimSpeed => swimSpeed;
+    public float SwimSpeed => swimSpeed * 0.2f;
     public float SpawnWeight => spawnWeight;
-
-    private bool canReactivateInWater;
+    public FishState CurrentState => currentState;
 
     public void InitializeIdle(FishRaceManager fishRaceManager)
     {
+        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable.enabled = false;
+
         this.fishRaceManager = fishRaceManager;
         currentState = FishState.Idle;
 
@@ -91,7 +103,7 @@ public class FishCompetitor : MonoBehaviour
 
     void Update()
     {
-        if (currentState != FishState.Idle && currentState != FishState.Caught && !HasTargetBait())
+        if (currentState != FishState.Idle && currentState != FishState.Caught && currentState != FishState.Hooked && !HasTargetBait())
         {
             OnLoseRace();
             return;
@@ -114,38 +126,134 @@ public class FishCompetitor : MonoBehaviour
         {
             BiteBackOff();
         }
+        else if (currentState == FishState.Hooked && HasTargetBait())
+        {
+            FollowHookMinigameCircle();
+        }
         // If state is Caught, do absolutely nothing. Let the bait carry the fish!
     }
 
     private void WanderAroundLake()
     {
-        Vector3 nextPos = Vector3.MoveTowards(transform.position, wanderTarget, (swimSpeed * 0.5f) * Time.deltaTime);
-        nextPos = ClampBelowWaterSurface(nextPos, idleSurfaceClearance);
-        MoveToPosition(nextPos);
-        transform.LookAt(wanderTarget);
+        Vector3 toTarget = wanderTarget - transform.position;
 
-        if (Vector3.Distance(transform.position, wanderTarget) < 1f)
+        if (toTarget.sqrMagnitude < 1.0f * 1.0f)
         {
             PickNewWanderTarget();
         }
+
+        Vector3 nextPos = SteerPositionTowards(
+            wanderTarget,
+            swimSpeed * 0.2f,
+            wanderTurnSpeedDegrees,
+            idleSurfaceClearance
+        );
+
+        MoveToPosition(nextPos);
+    }
+
+    private Vector3 SteerPositionTowards(Vector3 targetPosition, float speed, float turnSpeedDegrees, float surfaceClearance)
+    {
+        Vector3 toTarget = targetPosition - transform.position;
+
+        if (toTarget.sqrMagnitude < 0.001f)
+        {
+            return transform.position;
+        }
+
+        Vector3 desiredDirection = toTarget.normalized;
+
+        if (swimDirection.sqrMagnitude < 0.001f)
+        {
+            swimDirection = transform.forward;
+        }
+
+        swimDirection = Vector3.RotateTowards(
+            swimDirection,
+            desiredDirection,
+            turnSpeedDegrees * Mathf.Deg2Rad * Time.deltaTime,
+            0f
+        ).normalized;
+
+        Vector3 nextPos = transform.position + swimDirection * speed * Time.deltaTime;
+        nextPos = ClampBelowWaterSurface(nextPos, surfaceClearance);
+
+        transform.rotation = Quaternion.LookRotation(swimDirection, Vector3.up);
+
+        return nextPos;
+    }
+
+    private Vector3 SteerArriveTowards(Vector3 targetPosition, float maxSpeed, float turnSpeedDegrees, float surfaceClearance, float slowRadius, float stopRadius)
+    {
+        Vector3 toTarget = targetPosition - transform.position;
+        float distance = toTarget.magnitude;
+
+        if (distance < stopRadius)
+        {
+            if (swimDirection.sqrMagnitude > 0.001f)
+            {
+                transform.rotation = Quaternion.LookRotation(swimDirection, Vector3.up);
+            }
+
+            return transform.position;
+        }
+
+        Vector3 desiredDirection = toTarget / distance;
+
+        if (swimDirection.sqrMagnitude < 0.001f)
+        {
+            swimDirection = transform.forward;
+        }
+
+        swimDirection = Vector3.RotateTowards(
+            swimDirection,
+            desiredDirection,
+            turnSpeedDegrees * Mathf.Deg2Rad * Time.deltaTime,
+            0f
+        ).normalized;
+
+        float speedMultiplier = Mathf.Clamp01(distance / slowRadius);
+        float speed = maxSpeed * speedMultiplier;
+
+        Vector3 nextPos = transform.position + swimDirection * speed * Time.deltaTime;
+        nextPos = ClampBelowWaterSurface(nextPos, surfaceClearance);
+
+        transform.rotation = Quaternion.LookRotation(swimDirection, Vector3.up);
+
+        return nextPos;
     }
 
     private void PickNewWanderTarget()
     {
-        // Ask the manager for a safe, raycasted spot
         if (fishRaceManager != null)
         {
             wanderTarget = fishRaceManager.GetRandomUnderwaterPosition();
-            return;
+        }
+        else
+        {
+            wanderTarget = transform.position;
         }
 
-        wanderTarget = transform.position;
+        // Only initialize once. Do NOT reset this every time,
+        // or the fish will snap to the new target direction.
+        if (swimDirection.sqrMagnitude < 0.001f)
+        {
+            Vector3 initialDirection = wanderTarget - transform.position;
+
+            if (initialDirection.sqrMagnitude > 0.001f)
+            {
+                swimDirection = initialDirection.normalized;
+            }
+            else
+            {
+                swimDirection = transform.forward;
+            }
+        }
     }
 
     private void SwimToBait()
     {
         attractedStateElapsed += Time.deltaTime;
-        transform.LookAt(targetBait.transform.position);
 
         // Check if fish is close enough to start biting
         bool shouldStartBiting = IsWithinBiteRange();
@@ -162,15 +270,21 @@ public class FishCompetitor : MonoBehaviour
             failedBiteAttempts = 0;
             biteAttemptTimer = 0f;
             attractedStateElapsed = 0f;
+            return;
         }
-        Vector3 nextPos = Vector3.MoveTowards(transform.position, targetBait.transform.position, swimSpeed * Time.deltaTime);
-        nextPos = ClampBelowWaterSurface(nextPos, biteSurfaceClearance);
+
+        Vector3 nextPos = SteerPositionTowards(
+            targetBait.transform.position,
+            swimSpeed * 0.2f,
+            chaseTurnSpeedDegrees,
+            biteSurfaceClearance
+        );
+
         MoveToPosition(nextPos);
     }
     
     private void BiteBait()
     {
-        transform.LookAt(targetBait.transform.position);
         biteStateElapsed += Time.deltaTime;
         biteAttemptTimer += Time.deltaTime;
 
@@ -180,8 +294,13 @@ public class FishCompetitor : MonoBehaviour
         if (!inRange)
         {
             // Keep pursuing while in bite state so fast or moving bobbers are still catchable.
-            Vector3 chasePos = Vector3.MoveTowards(transform.position, targetBait.transform.position, biteSpeed * Time.deltaTime);
-            chasePos = ClampBelowWaterSurface(chasePos, biteSurfaceClearance);
+            Vector3 chasePos = SteerPositionTowards(
+                targetBait.transform.position,
+                biteSpeed,
+                biteTurnSpeedDegrees,
+                biteSurfaceClearance
+            );
+
             MoveToPosition(chasePos);
         }
 
@@ -194,7 +313,7 @@ public class FishCompetitor : MonoBehaviour
             float biteChance = biteProbability;
             if (forceHook || Random.value < biteChance)
             {
-                currentState = FishState.Caught;
+                currentState = FishState.Hooked;
                 targetBait.DeclareWinner(this);
                 // Debug.Log("Fish hooked. Starting hook minigame.");
                 return;
@@ -210,13 +329,52 @@ public class FishCompetitor : MonoBehaviour
         // Safety fallback: if fish stays engaged too long, force a hook to avoid deadlock.
         if (maxBiteTimeBeforeAutoHook > 0f && biteStateElapsed >= maxBiteTimeBeforeAutoHook * 1.25f)
         {
-            currentState = FishState.Caught;
+            currentState = FishState.Hooked;
             targetBait.DeclareWinner(this);
             return;
         }
 
-        Vector3 nextPos = Vector3.MoveTowards(transform.position, targetBait.transform.position, biteSpeed * Time.deltaTime);
-        nextPos = ClampBelowWaterSurface(nextPos, biteSurfaceClearance);
+        Vector3 nextPos = SteerPositionTowards(
+            targetBait.transform.position,
+            biteSpeed,
+            biteTurnSpeedDegrees,
+            biteSurfaceClearance
+        );
+
+        MoveToPosition(nextPos);
+    }
+
+    private void FollowHookMinigameCircle()
+    {
+        if (!HasTargetBait())
+        {
+            return;
+        }
+
+        BaitHookMinigameController hookMinigame = targetBait.GetComponent<BaitHookMinigameController>();
+
+        if (hookMinigame == null || !hookMinigame.IsActive)
+        {
+            return;
+        }
+
+        Vector3 hookCircleTarget = hookMinigame.HookCirclePosition;
+
+        // Follow the circle in X/Z, but keep the fish below the surface.
+        hookCircleTarget.y = Mathf.Min(
+            hookCircleTarget.y - biteSurfaceClearance,
+            transform.position.y
+        );
+
+        Vector3 nextPos = SteerArriveTowards(
+            hookCircleTarget,
+            biteSpeed,
+            biteTurnSpeedDegrees,
+            biteSurfaceClearance,
+            slowRadius: 0.5f,
+            stopRadius: 0.15f
+        );
+
         MoveToPosition(nextPos);
     }
 
@@ -285,12 +443,11 @@ public class FishCompetitor : MonoBehaviour
 
     private void MoveToPosition(Vector3 nextPos)
     {
-        if (fishRigidbody != null)
-        {
-            fishRigidbody.MovePosition(nextPos);
-            return;
-        }
-
+        // if (fishRigidbody != null)
+        // {
+        //     fishRigidbody.MovePosition(nextPos);
+        //     return;
+        // }
         transform.position = nextPos;
     }
 
@@ -301,15 +458,12 @@ public class FishCompetitor : MonoBehaviour
 
     private bool IsWithinBiteRange()
     {
-        if (!HasTargetBait())
-        {
-            return false;
-        }
+        if (!HasTargetBait()) { return false; }
 
         Vector3 toBait = targetBait.transform.position - transform.position;
         float horizontalDistance = new Vector2(toBait.x, toBait.z).magnitude;
         float verticalDistance = Mathf.Abs(toBait.y);
-        float dynamicHorizontalRange = Mathf.Max(biteHorizontalRange, (targetBait.biteRadius > 0f ? targetBait.biteRadius * 0.85f : 0.45f));
+        float dynamicHorizontalRange = Mathf.Max(biteDetectionRadius, targetBait.biteRadius);
         float verticalCompensation = Mathf.Max(0f, surfaceTopOffset + Mathf.Abs(biteSurfaceClearance));
         float dynamicVerticalTolerance = Mathf.Max(biteVerticalTolerance, targetBait.biteRadius + verticalCompensation);
         return horizontalDistance <= dynamicHorizontalRange && verticalDistance <= dynamicVerticalTolerance;
@@ -317,14 +471,11 @@ public class FishCompetitor : MonoBehaviour
 
     private bool IsCloseEnoughForForcedBiteStart()
     {
-        if (!HasTargetBait())
-        {
-            return false;
-        }
+        if (!HasTargetBait()) { return false; }
 
         Vector3 toBait = targetBait.transform.position - transform.position;
         float horizontalDistance = new Vector2(toBait.x, toBait.z).magnitude;
-        float forcedRange = Mathf.Max(targetBait.biteRadius * 1.5f, biteHorizontalRange * 2f);
+        float forcedRange = Mathf.Max(targetBait.biteRadius * 1.5f, biteDetectionRadius * 2f);
         return horizontalDistance <= forcedRange;
     }
 
@@ -339,8 +490,13 @@ public class FishCompetitor : MonoBehaviour
             biteStateElapsed = 0f;
             biteAttemptTimer = 0f;
         }
-        Vector3 nextPos = Vector3.MoveTowards(transform.position, initialBitePosition, 0.1f * biteSpeed * Time.deltaTime);
-        nextPos = ClampBelowWaterSurface(nextPos, biteSurfaceClearance);
+        Vector3 nextPos = SteerPositionTowards(
+            initialBitePosition,
+            0.1f * biteSpeed,
+            disengageTurnSpeedDegrees,
+            biteSurfaceClearance
+        );
+
         MoveToPosition(nextPos);
     }
 
@@ -403,6 +559,7 @@ public class FishCompetitor : MonoBehaviour
         BaitRaceController baitRaceController = FindAnyObjectByType<BaitRaceController>();
         baitRaceController?.ReturnFishToActivePopulation(this);
         
+        grabInteractable.enabled = false;
         OnEnterWater();
     }
 
