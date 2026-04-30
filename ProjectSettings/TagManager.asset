@@ -5,16 +5,20 @@ TagManager:
   serializedVersion: 3
   tags:
   - Anchor
+  - Ground
+  - Fish
+  - Water
+  - TriggerWater
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ground
   - Water
   - UI
-  - 
-  - 
-  - 
+  - Bobber
+  - Block
+  - TriggerWater
   - 
   - 
   - 

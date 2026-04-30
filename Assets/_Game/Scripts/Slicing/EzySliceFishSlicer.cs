@@ -1,0 +1,170 @@
+using UnityEngine;
+using EzySlice;
+using System.Collections.Generic;
+
+public class EzySliceFishSlicer : MonoBehaviour
+{
+  [Header("Blade References")]
+  public Transform swordTip;
+  public Transform swordBase;
+
+  [Header("Slice Settings")]
+  public Material crossSectionMaterial;
+  public float minSliceSpeed = 0.2f;
+  public float explosionForce = 3f;
+  public float upwardForce = 1f;
+  public float destroyAfterSeconds = 4f;
+
+  private Vector3 tipPosition;
+  private Vector3 basePosition;
+  private Vector3 midpoint;
+  private Vector3 swingDirection = new (0f, 0f, 0f);
+  private float swingSpeed = 0f;
+  private readonly HashSet<int> slicedRoots = new HashSet<int>();
+
+  private readonly float minSliceSoundSpeed = 4f;
+  [SerializeField] private AudioVariation swooshAudio;
+
+  private void Start()
+  {
+    if (swordTip == null)
+      swordTip = transform;
+
+    if (swordBase == null)
+      swordBase = transform;
+
+    tipPosition = swordTip.position;
+    basePosition = swordBase.position;
+    midpoint = (tipPosition + basePosition) * 0.5f;
+  }
+
+  private void LateUpdate()
+  {
+    Vector3 newTipPosition = swordTip.position;
+    Vector3 newBasePosition = swordBase.position;
+    Vector3 newMidpoint = (newTipPosition - newBasePosition) * 0.5f;
+    swingDirection = newMidpoint - midpoint;;
+    swingSpeed = swingDirection.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
+
+    tipPosition = newTipPosition;
+    basePosition = newBasePosition;
+    midpoint = newMidpoint;
+
+    if (swingSpeed > minSliceSoundSpeed)
+    {
+      OneShotAudioManager.instance.PlayVariation(swooshAudio, transform.position, swingSpeed);
+    }
+    Debug.Log($"[EzySlicer] Swing speed: {swingSpeed}");
+    Debug.Log($"[EzySlicer] Sword tip position: {tipPosition}");
+  }
+
+  private void OnTriggerEnter(Collider other)
+  {
+    TrySlice(other);
+  }
+
+  private void OnTriggerStay(Collider other)
+  {
+    TrySlice(other);
+  }
+
+  private void TrySlice(Collider other)
+  {
+    if (other == null)
+      return;
+
+    GameObject rootObject = other.attachedRigidbody != null
+        ? other.attachedRigidbody.gameObject
+        : other.transform.root.gameObject;
+
+    if (!rootObject.CompareTag("Fish"))
+      return;
+
+    int rootId = rootObject.GetInstanceID();
+    if (slicedRoots.Contains(rootId))
+      return;
+
+    if (swingSpeed < minSliceSpeed)
+    {
+      Debug.Log($"[EzySliceFishSlicer] Fish hit: {other.name}, speed below threshold ({swingSpeed:F3} < {minSliceSpeed:F3}), continuing for debug.");
+    }
+
+    MeshFilter meshFilter = rootObject.GetComponentInChildren<MeshFilter>();
+    if (meshFilter == null)
+    {
+      Debug.LogWarning($"[EzySliceFishSlicer] Slice failed: no MeshFilter found on '{rootObject.name}'.");
+      return;
+    }
+    HapticManager.Instance.Play(HapticManager.HapticType.Slice, "right");
+    GameObject meshObject = meshFilter.gameObject;
+    Vector3 bladeMidpoint = midpoint;
+    Vector3 hitPoint = other.ClosestPoint(bladeMidpoint);
+    Vector3 slicePoint = Vector3.Lerp(bladeMidpoint, hitPoint, 0.5f);
+
+    Vector3 bladeDirection = (tipPosition - basePosition).normalized;
+    Vector3 planeNormal = Vector3.Cross(swingDirection.normalized, bladeDirection).normalized;
+
+    if (planeNormal.sqrMagnitude < 0.0001f)
+    {
+      planeNormal = transform.right;
+      Debug.Log("[EzySliceFishSlicer] Plane normal was too small, falling back to transform.right.");
+    }
+
+    SlicedHull hull = meshObject.Slice(slicePoint, planeNormal, crossSectionMaterial);
+
+    if (hull == null)
+    {
+      Debug.LogWarning($"[EzySliceFishSlicer] Slice failed: hull is null for '{meshObject.name}'.");
+      return;
+    }
+
+    slicedRoots.Add(rootId);
+
+    GameObject upperHull = hull.CreateUpperHull(meshObject, crossSectionMaterial);
+    GameObject lowerHull = hull.CreateLowerHull(meshObject, crossSectionMaterial);
+
+    Vector3 splitForceDirection = swingDirection.sqrMagnitude > 0.0001f
+      ? swingDirection.normalized
+      : transform.forward;
+
+    SetupHull(upperHull, meshObject.transform, splitForceDirection);
+    SetupHull(lowerHull, meshObject.transform, -splitForceDirection);
+
+    Destroy(rootObject);
+
+
+    Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
+  }
+
+  private void SetupHull(GameObject hullObject, Transform sourceTransform, Vector3 forceDirection)
+  {
+    if (hullObject == null)
+      return;
+
+    // Prevent freshly sliced halves from being sliced again while they are still
+    // overlapping the blade trigger, which was causing recursive fragmentation.
+    hullObject.tag = "Untagged";
+
+    // EzySlice creates a fresh GameObject at root, so re-apply the source mesh's
+    // world transform to keep the halves where the fish was cut.
+    hullObject.transform.position = sourceTransform.position;
+    hullObject.transform.rotation = sourceTransform.rotation;
+    hullObject.transform.localScale = sourceTransform.lossyScale;
+
+    MeshCollider meshCollider = hullObject.GetComponent<MeshCollider>();
+    if (meshCollider == null)
+      meshCollider = hullObject.AddComponent<MeshCollider>();
+
+    meshCollider.convex = true;
+
+    Rigidbody rb = hullObject.GetComponent<Rigidbody>();
+    if (rb == null)
+      rb = hullObject.AddComponent<Rigidbody>();
+
+    rb.linearVelocity = Vector3.zero;
+    rb.angularVelocity = Vector3.zero;
+    rb.AddForce(forceDirection * explosionForce + Vector3.up * upwardForce, ForceMode.Impulse);
+
+    Destroy(hullObject, destroyAfterSeconds);
+  }
+}
