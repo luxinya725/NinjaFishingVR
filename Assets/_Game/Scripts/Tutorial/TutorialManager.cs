@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using TMPro;
 
 public class TutorialManager : MonoBehaviour
@@ -21,6 +22,11 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private Sprite castSprite;
     [SerializeField] private Sprite minigameSprite;
     [SerializeField] private Sprite reelSprite;
+    [SerializeField] private Sprite controllerNoHighlightSprite; // Assign the default non-highlighted controller image
+
+    [Header("Input Controls")]
+    private InputAction continueAction; // Hardcoded to Left Controller X button
+    private InputAction goBackAction;   // Hardcoded to Left Controller Y button
 
     [Header("Settings")]
     [SerializeField] private float fadeDuration = 0.4f;
@@ -29,10 +35,16 @@ public class TutorialManager : MonoBehaviour
 
     private int currentStep = -1;
     private bool stepComplete = false;
+    private bool tryingToAdvance = false;
     private CanvasGroup canvasGroup;
+    private Coroutine imageFlashCoroutine;
 
     private void Awake()
     {
+        // Hardcode bindings to the Left Controller
+        continueAction = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/primaryButton");
+        goBackAction = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/secondaryButton");
+
         if (tutorialPanel == null)
         {
             Debug.LogError("[Tutorial] tutorialPanel is not assigned!");
@@ -50,6 +62,58 @@ public class TutorialManager : MonoBehaviour
         if (stepImage == null) Debug.LogWarning("[Tutorial] stepImage is not assigned — images will not show.");
         if (bait == null) Debug.LogWarning("[Tutorial] bait is not assigned — steps 2/3/4 will never complete.");
         if (rod == null) Debug.LogWarning("[Tutorial] rod is not assigned — step 1 will never complete.");
+    }
+
+    private void OnEnable()
+    {
+        if (continueAction != null)
+        {
+            continueAction.Enable();
+            continueAction.performed += OnContinuePerformed;
+        }
+        if (goBackAction != null)
+        {
+            goBackAction.Enable();
+            goBackAction.performed += OnGoBackPerformed;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (continueAction != null)
+        {
+            continueAction.performed -= OnContinuePerformed;
+            continueAction.Disable();
+        }
+        if (goBackAction != null)
+        {
+            goBackAction.performed -= OnGoBackPerformed;
+            goBackAction.Disable();
+        }
+    }
+
+    private void OnContinuePerformed(InputAction.CallbackContext context)
+    {
+        if (stepComplete && !tryingToAdvance)
+        {
+            tryingToAdvance = true;
+            if (currentStep == 3) // Only show success when the fish is hooked/caught from the minigame
+            {
+                StartCoroutine(ShowSuccessAndAdvance());
+            }
+            else
+            {
+                AdvanceTo(currentStep + 1);
+            }
+        }
+    }
+
+    private void OnGoBackPerformed(InputAction.CallbackContext context)
+    {
+        if (currentStep > 1)
+        {
+            AdvanceTo(currentStep - 1);
+        }
     }
 
     private IEnumerator Start()
@@ -110,26 +174,17 @@ public class TutorialManager : MonoBehaviour
     {
         Debug.Log($"[Tutorial] Step {currentStep} completed.");
         stepComplete = true;
-        StartCoroutine(ShowSuccessAndAdvance());
+        
+        bodyText.text += "\n\n<color=green>✓ Step Complete</color>\n<size=80%>(Press X to continue)</size>";
     }
 
     private IEnumerator ShowSuccessAndAdvance()
     {
-        string[] successMessages = {
-            "",
-            "Good job!",
-            "Nice! Now let's start fishing — wait for a bite...",
-            "Fish on! Keep it up!",
-            "Great catch! Now reel it in.\n Hold Trigger to reel.",
-            "Perfect! Drop the fish in the cooler."
-        };
-
-        if (currentStep < successMessages.Length && successMessages[currentStep] != "")
-        {
-            Debug.Log($"[Tutorial] Showing success message for step {currentStep}: \"{successMessages[currentStep]}\"");
-            yield return StartCoroutine(SetText("", successMessages[currentStep]));
-            yield return new WaitForSeconds(successLingerDuration);
-        }
+        string successMessage = "Great catch! Now reel it in.\n Hold Trigger to reel.";
+        
+        Debug.Log($"[Tutorial] Showing success message: \"{successMessage}\"");
+        yield return StartCoroutine(SetText("", successMessage));
+        yield return new WaitForSeconds(successLingerDuration);
 
         AdvanceTo(currentStep + 1);
     }
@@ -139,6 +194,13 @@ public class TutorialManager : MonoBehaviour
         Debug.Log($"[Tutorial] AdvanceTo({step})");
         currentStep = step;
         stepComplete = false;
+        tryingToAdvance = false;
+
+        if (imageFlashCoroutine != null)
+        {
+            StopCoroutine(imageFlashCoroutine);
+            imageFlashCoroutine = null;
+        }
 
         string title = "";
         string body = "";
@@ -186,10 +248,18 @@ public class TutorialManager : MonoBehaviour
                 return;
         }
 
+        if (step > 1)
+        {
+            body += "\n\n<size=80%>(Press Y to go back)</size>";
+        }
+
         if (stepImage != null)
         {
-            stepImage.sprite = imageForStep;
             stepImage.enabled = imageForStep != null;
+            if (imageForStep != null)
+            {
+                imageFlashCoroutine = StartCoroutine(FlashStepImage(imageForStep));
+            }
             Debug.Log($"[Tutorial] Step image set to: {(imageForStep != null ? imageForStep.name : "None")}");
         }
 
@@ -197,6 +267,21 @@ public class TutorialManager : MonoBehaviour
             StartCoroutine(SetTextNoFadeOut(title, body));
         else
             StartCoroutine(SetText(title, body));
+    }
+
+    private IEnumerator FlashStepImage(Sprite highlightSprite)
+    {
+        while (true)
+        {
+            stepImage.sprite = highlightSprite;
+            yield return new WaitForSeconds(0.5f);
+            
+            if (controllerNoHighlightSprite != null)
+            {
+                stepImage.sprite = controllerNoHighlightSprite;
+            }
+            yield return new WaitForSeconds(0.5f);
+        }
     }
 
     private IEnumerator SetTextNoFadeOut(string title, string body)
