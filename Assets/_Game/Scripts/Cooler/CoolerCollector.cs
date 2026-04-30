@@ -5,7 +5,7 @@ public class CoolerCollector : MonoBehaviour
 {
     [SerializeField] private float collectDuration = 0.6f;
     [SerializeField] private float soundWaitTime = 0.2f;
-    [SerializeField] private AudioVariations collectVariations;
+    [SerializeField] private AudioVariation collectVariations;
     
     private bool hasPlayed = false;
 
@@ -28,7 +28,7 @@ public class CoolerCollector : MonoBehaviour
             if (elapsed > soundWaitTime && !hasPlayed)
             {
                 hasPlayed = true;
-                collectVariations.Play();
+                OneShotAudioManager.instance.PlayVariation(collectVariations, transform.position);
             }
 
             float t = elapsed / collectDuration;

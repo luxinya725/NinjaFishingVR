@@ -15,9 +15,15 @@ public class EzySliceFishSlicer : MonoBehaviour
   public float upwardForce = 1f;
   public float destroyAfterSeconds = 4f;
 
-  private Vector3 lastTipPosition;
-  private Vector3 lastBasePosition;
+  private Vector3 tipPosition;
+  private Vector3 basePosition;
+  private Vector3 midpoint;
+  private Vector3 swingDirection = new (0f, 0f, 0f);
+  private float swingSpeed = 0f;
   private readonly HashSet<int> slicedRoots = new HashSet<int>();
+
+  private readonly float minSliceSoundSpeed = 4f;
+  [SerializeField] private AudioVariation swooshAudio;
 
   private void Start()
   {
@@ -27,14 +33,29 @@ public class EzySliceFishSlicer : MonoBehaviour
     if (swordBase == null)
       swordBase = transform;
 
-    lastTipPosition = swordTip.position;
-    lastBasePosition = swordBase.position;
+    tipPosition = swordTip.position;
+    basePosition = swordBase.position;
+    midpoint = (tipPosition + basePosition) * 0.5f;
   }
 
   private void LateUpdate()
   {
-    lastTipPosition = swordTip.position;
-    lastBasePosition = swordBase.position;
+    Vector3 newTipPosition = swordTip.position;
+    Vector3 newBasePosition = swordBase.position;
+    Vector3 newMidpoint = (newTipPosition - newBasePosition) * 0.5f;
+    swingDirection = newMidpoint - midpoint;;
+    swingSpeed = swingDirection.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
+
+    tipPosition = newTipPosition;
+    basePosition = newBasePosition;
+    midpoint = newMidpoint;
+
+    if (swingSpeed > minSliceSoundSpeed)
+    {
+      OneShotAudioManager.instance.PlayVariation(swooshAudio, transform.position, swingSpeed);
+    }
+    Debug.Log($"[EzySlicer] Swing speed: {swingSpeed}");
+    Debug.Log($"[EzySlicer] Sword tip position: {tipPosition}");
   }
 
   private void OnTriggerEnter(Collider other)
@@ -63,13 +84,6 @@ public class EzySliceFishSlicer : MonoBehaviour
     if (slicedRoots.Contains(rootId))
       return;
 
-    Vector3 currentTipPosition = swordTip.position;
-    Vector3 currentBasePosition = swordBase.position;
-    Vector3 previousMidpoint = (lastTipPosition + lastBasePosition) * 0.5f;
-    Vector3 currentMidpoint = (currentTipPosition + currentBasePosition) * 0.5f;
-    Vector3 swingDirection = currentMidpoint - previousMidpoint;
-    float swingSpeed = swingDirection.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
-
     if (swingSpeed < minSliceSpeed)
     {
       Debug.Log($"[EzySliceFishSlicer] Fish hit: {other.name}, speed below threshold ({swingSpeed:F3} < {minSliceSpeed:F3}), continuing for debug.");
@@ -83,11 +97,11 @@ public class EzySliceFishSlicer : MonoBehaviour
     }
     HapticManager.Instance.Play(HapticManager.HapticType.Slice, "right");
     GameObject meshObject = meshFilter.gameObject;
-    Vector3 bladeMidpoint = currentMidpoint;
+    Vector3 bladeMidpoint = midpoint;
     Vector3 hitPoint = other.ClosestPoint(bladeMidpoint);
     Vector3 slicePoint = Vector3.Lerp(bladeMidpoint, hitPoint, 0.5f);
 
-    Vector3 bladeDirection = (currentTipPosition - currentBasePosition).normalized;
+    Vector3 bladeDirection = (tipPosition - basePosition).normalized;
     Vector3 planeNormal = Vector3.Cross(swingDirection.normalized, bladeDirection).normalized;
 
     if (planeNormal.sqrMagnitude < 0.0001f)

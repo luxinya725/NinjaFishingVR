@@ -76,7 +76,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1035682212224930742}
   - component: {fileID: 7743182348294702519}
-  - component: {fileID: 2611967151804713354}
   m_Layer: 3
   m_Name: CollectSound
   m_TagString: Untagged
@@ -196,24 +195,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2611967151804713354
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2812948575806291950}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89bcc1eb5fe33bc4e9eb36e22c0301d0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioVariations
-  audioClips:
-  - {fileID: 8300000, guid: 92226495a90a1ef46b7ce20a25ed4a9b, type: 3}
-  - {fileID: 8300000, guid: 68a92df017a09a146a2dcbf3ca279574, type: 3}
-  - {fileID: 8300000, guid: 6091132634a08a14f84ea43a33a368ef, type: 3}
-  pitchRange: {x: 0.8, y: 1.5}
-  volumeRange: {x: 0.3, y: 0.5}
 --- !u!1 &4907252771697700758
 GameObject:
   m_ObjectHideFlags: 0
@@ -302,7 +283,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoolerCollector
   collectDuration: 0.6
   soundWaitTime: 0
-  collectVariations: {fileID: 2611967151804713354}
+  collectVariations:
+    audioClips: []
+    pitchRange: {x: 1, y: 1}
+    volumeRange: {x: 1, y: 1}
+    maxRelevantSpeed: 10
+    speedToVolume:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.4
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
 --- !u!1 &7316404808879848225
 GameObject:
   m_ObjectHideFlags: 0
@@ -313,7 +322,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8001192639512719352}
   - component: {fileID: 1016364490256874907}
-  - component: {fileID: 732166859752568318}
   m_Layer: 3
   m_Name: SuckSound
   m_TagString: Untagged
@@ -433,24 +441,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &732166859752568318
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7316404808879848225}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89bcc1eb5fe33bc4e9eb36e22c0301d0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioVariations
-  audioClips:
-  - {fileID: 8300000, guid: e39c1be140ccf2043bde06a5d491218a, type: 3}
-  - {fileID: 8300000, guid: 06f749ee42498e7418f4fa627773f0e7, type: 3}
-  - {fileID: 8300000, guid: 8607dd2965e843e4ba6d7ce0d61805fc, type: 3}
-  pitchRange: {x: 0.5, y: 0.7}
-  volumeRange: {x: 0.3, y: 0.6}
 --- !u!1 &8567490090329212873
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections;
 
@@ -57,6 +58,8 @@ public class BaitHookMinigameController : MonoBehaviour
     [SerializeField] private bool autoScaleRuntimeHookCircle = true;
     [Tooltip("Used to normalize swim speed into difficulty. Set close to your fastest fish speed.")]
     [SerializeField] private float maxFishSwimSpeedForDifficulty = 8f;
+
+    [SerializeField] private SoundDefinition audioBeginMinigame;
 
     private bool hookMinigameActive = false;
     private bool fishWasCaught = false;
@@ -139,6 +142,9 @@ public class BaitHookMinigameController : MonoBehaviour
     public void Begin(FishCompetitor hookedWinner)
     {
         if (hookedWinner == null) { return; }
+
+        // Play audio to signal that minigame has started
+        OneShotAudioManager.instance.PlayClip(audioBeginMinigame, transform.position);
 
         hapticRoutine = StartCoroutine(HapticLoop());
 
@@ -398,7 +404,7 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private Vector3 RandomDirectionOnHorizontalPlane()
     {
-        Vector2 random = Random.insideUnitCircle;
+        Vector2 random = UnityEngine.Random.insideUnitCircle;
         if (random.sqrMagnitude < 0.0001f)
         {
             random = Vector2.right;
