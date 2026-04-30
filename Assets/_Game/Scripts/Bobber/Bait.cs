@@ -13,7 +13,8 @@ public class Bait : MonoBehaviour
     [SerializeField] private InputActionReference releaseCaughtFishAction;
     [SerializeField] private Transform fishReleaseParent;
     [SerializeField] private Transform hookPoint;
-    
+    [SerializeField] private AudioVariation plopVariations;
+
     // [Header("Attraction")]
     // [Tooltip("How often to refresh nearby fish attraction while the bait is in water and no fish is hooked.")]
     private readonly float attractionRefreshInterval = 1f;
@@ -27,7 +28,7 @@ public class Bait : MonoBehaviour
     // [SerializeField] private float hookResultIndicatorDuration = 1.75f;
 
     // private InputActionProperty releaseCaughtFishAction; // Maybe keep / maybe not
-    private AudioVariation plopVariations;
+
     private Rigidbody body;
     private BaitRaceController raceController;
     private BaitHookMinigameController hookMinigameController;
