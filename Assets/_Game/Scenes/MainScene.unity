@@ -903,6 +903,50 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2275581502238345741, guid: e1e2bb991373bb84480a900f81a3b5d8, type: 3}
   m_PrefabInstance: {fileID: 912205865}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &433521240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 433521242}
+  - component: {fileID: 433521241}
+  m_Layer: 0
+  m_Name: Inventory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &433521241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433521240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 215f2bbd0bee844bcb83e62dfaa0f06b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+--- !u!4 &433521242
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433521240}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.83612, y: 1.12873, z: 19.54961}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &457242930 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 5046095252473017753, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
@@ -1558,6 +1602,10 @@ PrefabInstance:
     - target: {fileID: 8748015981010857370, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_Name
       value: XR Origin Hands (XR Rig)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8748015981010857370, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9145610355808660507, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_CameraYOffset
@@ -3095,6 +3143,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FishSpawner
       objectReference: {fileID: 0}
+    - target: {fileID: 3596504480337309873, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6150965638078477580, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 437.884
@@ -3141,6 +3193,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: isRunning
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
+      propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
@@ -4343,3 +4399,4 @@ SceneRoots:
   - {fileID: 1548979286}
   - {fileID: 1767880088}
   - {fileID: 1514683003}
+  - {fileID: 433521242}
