@@ -79,7 +79,6 @@ public class FishRaceManager : MonoBehaviour
             transform
         );
         newFish.InitializeIdle(this);
-        newFish.name = chosenFish.name;
         allActiveFish.Add(newFish);
     }
 
