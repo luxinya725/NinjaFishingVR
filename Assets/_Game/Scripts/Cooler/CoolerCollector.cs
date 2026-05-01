@@ -40,6 +40,11 @@ public class CoolerCollector : MonoBehaviour
             elapsed += Time.deltaTime;
             yield return null;
         }
+
+        FishCompetitor comp = fish.GetComponentInParent<FishCompetitor>();
+        Inventory.storage.AddFish(comp.fishName);
+        Debug.Log($"[Cooler] Collecting {comp.fishName}");
+        Debug.Log($"[Cooler] inventory data stored for {comp.fishName}: {Inventory.storage.GetNumber(comp.fishName)}");
         Destroy(fish);
     }
 }
