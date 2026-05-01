@@ -1,49 +1,99 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class HandVisualSwitcher : MonoBehaviour
 {
-  [SerializeField] private GameObject openHand;
-  [SerializeField] private GameObject grabHand;
-  [SerializeField] private XRBaseInteractor interactor;
+  [Header("Hand Models")]
+  [Tooltip("The default hand model used in the idle state.")]
+  public GameObject defaultHand;
 
-  private bool showingGrab;
+  [Tooltip("The hand model displayed when the grab action is triggered or holding an object.")]
+  public GameObject grabHand;
+
+  [Header("Input Settings")]
+  [Tooltip("The Input Action Reference for grabbing (usually Grip or Select).")]
+  public InputActionReference grabAction;
+
+  [Header("XR Interaction")]
+  [Tooltip("Drag the Interactor that handles grabbing here (e.g., Near-Far Interactor or Direct Interactor).")]
+  public UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInteractor interactor;
+
+  // State tracking
+  private bool isPressing = false;
+  private bool isHoldingObject = false;
+
+  private void OnEnable()
+  {
+    // 1. Listen to Input System events (Button presses)
+    if (grabAction != null)
+    {
+      grabAction.action.Enable();
+      grabAction.action.started += OnGrabStarted;
+      grabAction.action.canceled += OnGrabCanceled;
+    }
+
+    // 2. Listen to XR Interaction Toolkit events (Grabbing objects)
+    if (interactor != null)
+    {
+      interactor.selectEntered.AddListener(OnSelectEntered);
+      interactor.selectExited.AddListener(OnSelectExited);
+    }
+  }
+
+  private void OnDisable()
+  {
+    if (grabAction != null)
+    {
+      grabAction.action.started -= OnGrabStarted;
+      grabAction.action.canceled -= OnGrabCanceled;
+    }
+
+    if (interactor != null)
+    {
+      interactor.selectEntered.RemoveListener(OnSelectEntered);
+      interactor.selectExited.RemoveListener(OnSelectExited);
+    }
+  }
 
   private void Start()
   {
-    UpdateHandVisual();
+    UpdateHandVisuals();
   }
 
-  private void Update()
+  // --- Input Events ---
+  private void OnGrabStarted(InputAction.CallbackContext context)
   {
-    UpdateHandVisual();
+    isPressing = true;
+    UpdateHandVisuals();
   }
 
-  private void UpdateHandVisual()
+  private void OnGrabCanceled(InputAction.CallbackContext context)
   {
-    bool shouldShowGrab = interactor != null && interactor.hasSelection;
-
-    if (shouldShowGrab == showingGrab)
-      return;
-
-    showingGrab = shouldShowGrab;
-
-    if (showingGrab)
-      ShowGrabHand();
-    else
-      ShowOpenHand();
+    isPressing = false;
+    UpdateHandVisuals();
   }
 
-  private void ShowOpenHand()
+  // --- XRI Interactor Events ---
+  private void OnSelectEntered(SelectEnterEventArgs args)
   {
-    if (openHand != null) openHand.SetActive(true);
-    if (grabHand != null) grabHand.SetActive(false);
+    isHoldingObject = true;
+    UpdateHandVisuals();
   }
 
-  private void ShowGrabHand()
+  private void OnSelectExited(SelectExitEventArgs args)
   {
-    if (openHand != null) openHand.SetActive(false);
-    if (grabHand != null) grabHand.SetActive(true);
+    isHoldingObject = false;
+    UpdateHandVisuals();
+  }
+
+  // --- Core Logic ---
+  private void UpdateHandVisuals()
+  {
+    // Show grab hand if EITHER pressing the button OR holding an object
+    bool shouldShowGrab = isPressing || isHoldingObject;
+
+    if (defaultHand != null) defaultHand.SetActive(!shouldShowGrab);
+    if (grabHand != null) grabHand.SetActive(shouldShowGrab);
   }
 }
