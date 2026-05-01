@@ -113,6 +113,8 @@ public class BaitHookMinigameController : MonoBehaviour
     public float HookTargetRadius => GetCircleRadius();
     public Vector3 HookCirclePosition => hookCirclePosition;
 
+    private FishCompetitor fish;
+
     private IEnumerator HapticLoop()
     {
             while (true)
@@ -156,6 +158,7 @@ public class BaitHookMinigameController : MonoBehaviour
     public void Begin(FishCompetitor hookedWinner)
     {
         if (hookedWinner == null) { return; }
+        fish = hookedWinner;
 
         // Play audio to signal that minigame has started
         OneShotAudioManager.instance.PlayClip(audioBeginMinigame, transform.position);
@@ -315,6 +318,9 @@ public class BaitHookMinigameController : MonoBehaviour
         if (hookProgress >= 1f)
         {
             fishWasCaught = true;
+            CollectionBook.book.UpdateEntry(fish.fishName);
+            Debug.Log($"{fish.fishName} caught!!!");
+            Debug.Log($"{CollectionBook.book.GetEntry(fish.fishName)}");
             // Debug.Log("Fish caught! Hook minigame complete.");
             EndHookMinigame();
             owner.HandleHookMinigameFinished(fishCaught: true);

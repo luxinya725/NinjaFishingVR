@@ -7,7 +7,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public class FishCompetitor : MonoBehaviour
 {
     [Header("Fish Data")]
-    [SerializeField] private string fishName = "Standard Fish";
+    [SerializeField] public string fishName = "Standard Fish";
     // [Tooltip("Higher number = more likely to spawn")]
     [SerializeField] private float spawnWeight = 50f;
     [SerializeField] private float swimSpeed = 3f;

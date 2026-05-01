@@ -1,0 +1,29 @@
+{
+  "fishList": [
+    {
+      "name": "Bass",
+      "rarity": 1, 
+      "lore": "This generic fish is ubiquitous!"
+    },
+    {
+      "name": "Neon Tetra",
+      "rarity": 1,
+      "lore": "Placeholder"
+    },
+    {
+      "name": "Pufferfish",
+      "rarity": 2,
+      "lore": "Placeholder"
+    },
+    {
+      "name": "Shark",
+      "rarity": 2, 
+      "lore": "Haps!"
+    },
+    {
+      "name": "Whale",
+      "rarity": 3,
+      "lore": "Placeholder"
+    }
+  ]
+}
