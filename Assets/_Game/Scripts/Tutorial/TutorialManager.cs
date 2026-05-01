@@ -15,6 +15,7 @@ public class TutorialManager : MonoBehaviour
     [Header("Game References")]
     [SerializeField] private Bait bait;
     [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable rod;
+    [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable katana;
     [SerializeField] private Transform tutorialCanvasRoot;
 
     [Header("Step Sprites")]
@@ -22,6 +23,7 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private Sprite castSprite;
     [SerializeField] private Sprite minigameSprite;
     [SerializeField] private Sprite reelSprite;
+    [SerializeField] private Sprite sliceSprite;
     [SerializeField] private Sprite controllerNoHighlightSprite; // Assign the default non-highlighted controller image
 
     [Header("Input Controls")]
@@ -36,6 +38,9 @@ public class TutorialManager : MonoBehaviour
     private int currentStep = -1;
     private bool stepComplete = false;
     private bool tryingToAdvance = false;
+    private bool tutorialFinished = false;
+    private int savedRodStep = 2;
+    private int savedKatanaStep = 6;
     private CanvasGroup canvasGroup;
     private Coroutine imageFlashCoroutine;
 
@@ -121,7 +126,15 @@ public class TutorialManager : MonoBehaviour
         if (rod != null)
         {
             rod.selectEntered.AddListener(_ => OnRodGrabbed());
+            rod.selectExited.AddListener(_ => OnWeaponDropped());
             Debug.Log("[Tutorial] Rod grab event wired.");
+        }
+
+        if (katana != null)
+        {
+            katana.selectEntered.AddListener(_ => OnKatanaGrabbed());
+            katana.selectExited.AddListener(_ => OnWeaponDropped());
+            Debug.Log("[Tutorial] Katana grab event wired.");
         }
 
         Debug.Log("[Tutorial] Waiting one frame for XR init...");
@@ -159,14 +172,49 @@ public class TutorialManager : MonoBehaviour
     private void OnRodGrabbed()
     {
         Debug.Log($"[Tutorial] Rod grabbed. Current step: {currentStep}");
-        if (currentStep == 1)
-            CompleteCurrentStep();
+        if (currentStep == 1 && !tutorialFinished)
+        {
+            AdvanceTo(savedRodStep);
+        }
+    }
+
+    private void OnKatanaGrabbed()
+    {
+        Debug.Log($"[Tutorial] Katana grabbed. Switching to slicing tutorial.");
+        if (currentStep == 1 && !tutorialFinished)
+        {
+            AdvanceTo(savedKatanaStep);
+        }
+    }
+
+    private void OnWeaponDropped()
+    {
+        if (tutorialFinished) return;
+
+        Debug.Log($"[Tutorial] Weapon dropped. Current step: {currentStep}");
+        if (currentStep >= 2 && currentStep <= 5)
+        {
+            savedRodStep = currentStep;
+            AdvanceTo(1);
+        }
+        else if (currentStep == 6)
+        {
+            savedKatanaStep = currentStep;
+            AdvanceTo(1);
+        }
     }
 
     public void OnFishDroppedInCooler()
     {
         Debug.Log($"[Tutorial] Fish dropped in cooler. Current step: {currentStep}");
         if (currentStep == 5)
+            CompleteCurrentStep();
+    }
+
+    public void OnFishSliced()
+    {
+        Debug.Log($"[Tutorial] Fish sliced. Current step: {currentStep}");
+        if (currentStep == 6)
             CompleteCurrentStep();
     }
 
@@ -210,12 +258,12 @@ public class TutorialManager : MonoBehaviour
         {
             case 0:
                 title = "Welcome to RealDeal!";
-                body = "Let's get started — grab the rod.";
+                body = "Let's get started — grab the rod or the katana.";
                 break;
 
             case 1:
-                title = "Grab the Rod";
-                body = "Reach out and grip the fishing rod with your hand.";
+                title = "Choose Your Weapon";
+                body = "Reach out and grip the fishing rod or the katana with your hand.";
                 imageForStep = grabRodSprite;
                 break;
 
@@ -242,8 +290,15 @@ public class TutorialManager : MonoBehaviour
                 body = "Drop the fish into the cooler to finish, by grabbing it with your hand or pressing A.";
                 break;
 
+            case 6:
+                title = "Slicing Game";
+                body = "Slice the fish with your katana!";
+                imageForStep = sliceSprite;
+                break;
+
             default:
                 Debug.Log("[Tutorial] All steps complete. Fading out.");
+                tutorialFinished = true;
                 StartCoroutine(FadeOut());
                 return;
         }
@@ -258,7 +313,15 @@ public class TutorialManager : MonoBehaviour
             stepImage.enabled = imageForStep != null;
             if (imageForStep != null)
             {
-                imageFlashCoroutine = StartCoroutine(FlashStepImage(imageForStep));
+                // Katana slicing step does not flash the image
+                if (step == 6)
+                {
+                    stepImage.sprite = imageForStep;
+                }
+                else
+                {
+                    imageFlashCoroutine = StartCoroutine(FlashStepImage(imageForStep));
+                }
             }
             Debug.Log($"[Tutorial] Step image set to: {(imageForStep != null ? imageForStep.name : "None")}");
         }
