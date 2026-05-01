@@ -304,7 +304,7 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator FadeIn()
     {
-        Debug.Log("[Tutorial] FadeIn start");
+        // Debug.Log("[Tutorial] FadeIn start");
         float t = 0f;
         while (t < 1f)
         {
@@ -312,12 +312,12 @@ public class TutorialManager : MonoBehaviour
             canvasGroup.alpha = Mathf.Clamp01(t);
             yield return null;
         }
-        Debug.Log("[Tutorial] FadeIn complete");
+        // Debug.Log("[Tutorial] FadeIn complete");
     }
 
     private IEnumerator FadeOut()
     {
-        Debug.Log("[Tutorial] FadeOut start");
+        // Debug.Log("[Tutorial] FadeOut start");
         float t = 1f;
         while (t > 0f)
         {
@@ -325,6 +325,6 @@ public class TutorialManager : MonoBehaviour
             canvasGroup.alpha = Mathf.Clamp01(t);
             yield return null;
         }
-        Debug.Log("[Tutorial] FadeOut complete");
+        // Debug.Log("[Tutorial] FadeOut complete");
     }
 }

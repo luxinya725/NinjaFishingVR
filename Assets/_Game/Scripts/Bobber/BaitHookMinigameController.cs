@@ -14,9 +14,14 @@ public class BaitHookMinigameController : MonoBehaviour
     [Tooltip("If the assigned hook target circle is a prefab/asset, spawn a runtime instance so it can be shown in scene.")]
     [SerializeField] private bool instantiateHookCircleIfAssetReference = true;
     [Tooltip("Radius around the moving circle that counts as inside.")]
-    [SerializeField] private float hookTargetRadius = 0.4f;
-    [Tooltip("How far the moving circle can drift from the hook start point.")]
-    [SerializeField] private float hookTargetMaxOffset = 1.2f;
+    // [SerializeField] private float hookTargetRadius = 0.4f;
+    [SerializeField] private float circleStartRadiusEasy = 0.8f;
+    [SerializeField] private float circleEndRadiusEasy = 0.3f;
+    [SerializeField] private float circleStartRadiusHard = 0.6f;
+    [SerializeField] private float circleEndRadiusHard = 0.15f;
+
+    // [Tooltip("How far the moving circle can drift from the hook start point.")]
+    // [SerializeField] private float hookTargetMaxOffset = 1.2f;
     [Tooltip("How quickly the progress fills while the bobber is inside the circle.")]
     [SerializeField] private float progressFillPerSecondEasy = 0.5f;
     [SerializeField] private float progressFillPerSecondHard = 0.25f;
@@ -35,13 +40,15 @@ public class BaitHookMinigameController : MonoBehaviour
     [Tooltip("Direction change interval for hard fish.")]
     [SerializeField] private float directionChangeIntervalHard = 0.6f;
 
+
     [Header("Hook Ring Visual")]
-    [Tooltip("Neutral color shown when progress is at zero.")]
-    [SerializeField] private Color progressNeutralColor = Color.white;
-    [Tooltip("Color shown while progressing toward a catch.")]
-    [SerializeField] private Color progressCatchColor = Color.green;
-    [Tooltip("Color shown while progressing toward an escape.")]
-    [SerializeField] private Color progressEscapeColor = Color.red;
+    // [Tooltip("Neutral color shown when progress is at zero.")]
+    // [SerializeField] private Color progressNeutralColor = Color.white;
+    // [Tooltip("Color shown while progressing toward a catch.")]
+    // [SerializeField] private Color progressCatchColor = Color.green;
+    // [Tooltip("Color shown while progressing toward an escape.")]
+    // [SerializeField] private Color progressEscapeColor = Color.red;
+    [SerializeField] private Gradient hookProgressGradient;
     [Tooltip("Tint the world-space hook circle model based on progress.")]
     [SerializeField] private bool tintHookCircleRenderer = true;
     [Tooltip("Also tint emission on supported hook circle materials.")]
@@ -56,8 +63,12 @@ public class BaitHookMinigameController : MonoBehaviour
     [SerializeField] private float fallbackLineWidth = 0.03f;
     [Tooltip("Auto-scale runtime-instantiated ring mesh to approximately match hookTargetRadius.")]
     [SerializeField] private bool autoScaleRuntimeHookCircle = true;
-    [Tooltip("Used to normalize swim speed into difficulty. Set close to your fastest fish speed.")]
-    [SerializeField] private float maxFishSwimSpeedForDifficulty = 8f;
+    // [Tooltip("Used to normalize swim speed into difficulty. Set close to your fastest fish speed.")]
+    // [SerializeField] private float maxFishSwimSpeedForDifficulty = 8f;
+
+    private Vector3 targetCircleDirection = Vector3.forward;
+    [Tooltip("How quickly the circle turns toward a new direction, in degrees per second.")]
+    [SerializeField] private float circleTurnSpeedDegrees = 180f;
 
     [SerializeField] private SoundDefinition audioBeginMinigame;
 
@@ -86,6 +97,9 @@ public class BaitHookMinigameController : MonoBehaviour
     private LineRenderer fallbackLineRenderer;
     private bool fallbackLineRingActive = false;
     private bool activeHookCircleIsRuntimeInstance = false;
+    
+    private float activeCircleStartRadius;
+    private float activeCircleEndRadius;
 
     private static readonly int colorPropertyId = Shader.PropertyToID("_Color");
     private static readonly int baseColorPropertyId = Shader.PropertyToID("_BaseColor");
@@ -96,7 +110,7 @@ public class BaitHookMinigameController : MonoBehaviour
     public float HookProgress => hookProgress;
     public bool LastBobberInsideCircle => lastBobberInsideCircle;
     public float LastFishDifficulty => lastFishDifficulty;
-    public float HookTargetRadius => hookTargetRadius;
+    public float HookTargetRadius => GetCircleRadius();
     public Vector3 HookCirclePosition => hookCirclePosition;
 
     private IEnumerator HapticLoop()
@@ -156,6 +170,7 @@ public class BaitHookMinigameController : MonoBehaviour
         hookCenterPosition = transform.position;
         hookCirclePosition = hookCenterPosition;
         circleDirection = RandomDirectionOnHorizontalPlane();
+        targetCircleDirection = circleDirection;
         directionTimer = 0f;
 
         float fishDifficulty = GetFishDifficulty(hookedWinner);
@@ -165,6 +180,8 @@ public class BaitHookMinigameController : MonoBehaviour
         activeFailFillPerSecond = Mathf.Lerp(progressFailFillPerSecondEasy, progressFailFillPerSecondHard, fishDifficulty);
         activeCircleSpeed = Mathf.Lerp(circleSpeedEasy, circleSpeedHard, fishDifficulty);
         activeDirectionChangeInterval = Mathf.Lerp(directionChangeIntervalEasy, directionChangeIntervalHard, fishDifficulty);
+        activeCircleStartRadius = Mathf.Lerp(circleStartRadiusEasy, circleStartRadiusHard, fishDifficulty);
+        activeCircleEndRadius = Mathf.Lerp(circleEndRadiusEasy, circleEndRadiusHard, fishDifficulty);
 
         if (raceController != null)
         {
@@ -242,19 +259,26 @@ public class BaitHookMinigameController : MonoBehaviour
         directionTimer -= Time.deltaTime;
         if (directionTimer <= 0f)
         {
-            circleDirection = RandomDirectionOnHorizontalPlane();
+            targetCircleDirection = RandomDirectionOnHorizontalPlane();
             directionTimer = activeDirectionChangeInterval;
         }
 
-        hookCirclePosition += circleDirection * activeCircleSpeed * Time.deltaTime;
+        circleDirection = Vector3.RotateTowards(
+            circleDirection,
+            targetCircleDirection,
+            circleTurnSpeedDegrees * Mathf.Deg2Rad * Time.deltaTime,
+            0f
+        ).normalized;
 
-        Vector3 offset = hookCirclePosition - hookCenterPosition;
-        if (offset.magnitude > hookTargetMaxOffset)
-        {
-            Vector3 edgeNormal = offset.normalized;
-            hookCirclePosition = hookCenterPosition + edgeNormal * hookTargetMaxOffset;
-            circleDirection = Vector3.Reflect(circleDirection, edgeNormal);
-        }
+        hookCirclePosition += activeCircleSpeed * Time.deltaTime * circleDirection;
+
+        // Vector3 offset = hookCirclePosition - hookCenterPosition;
+        // if (offset.magnitude > hookTargetMaxOffset)
+        // {
+        //     Vector3 edgeNormal = offset.normalized;
+        //     hookCirclePosition = hookCenterPosition + edgeNormal * hookTargetMaxOffset;
+        //     circleDirection = Vector3.Reflect(circleDirection, edgeNormal);
+        // }
 
         hookCirclePosition.y = hookCenterPosition.y; // stable plane, not transform.position.y
 
@@ -272,7 +296,7 @@ public class BaitHookMinigameController : MonoBehaviour
             new Vector2(transform.position.x, transform.position.z),
             new Vector2(hookCirclePosition.x, hookCirclePosition.z));
 
-        bool bobberInsideCircle = horizontalDistance <= hookTargetRadius;
+        bool bobberInsideCircle = horizontalDistance <= GetCircleRadius();
         lastBobberInsideCircle = bobberInsideCircle;
         if (bobberInsideCircle)
         {
@@ -333,6 +357,9 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private void EnsureHookTargetCircleReference()
     {
+        activeHookTargetCircle = null;
+        return;
+
         if (hookTargetCircle != null)
         {
             return;
@@ -396,10 +423,10 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private float GetFishDifficulty(FishCompetitor fish)
     {
-        // return fish.minigameDifficulty;
-        float speedT = Mathf.InverseLerp(0f, Mathf.Max(0.01f, maxFishSwimSpeedForDifficulty), fish.SwimSpeed);
-        float biteT = 1f - Mathf.Clamp01(fish.BiteProbability);
-        return Mathf.Clamp01((speedT + biteT) * 0.5f);
+        return fish.MinigameDifficulty;
+        // float speedT = Mathf.InverseLerp(0f, Mathf.Max(0.01f, maxFishSwimSpeedForDifficulty), fish.SwimSpeed);
+        // float biteT = 1f - Mathf.Clamp01(fish.BiteProbability);
+        // return Mathf.Clamp01((speedT + biteT) * 0.5f);
     }
 
     private Vector3 RandomDirectionOnHorizontalPlane()
@@ -413,11 +440,15 @@ public class BaitHookMinigameController : MonoBehaviour
         return new Vector3(random.x, 0f, random.y).normalized;
     }
 
+    public float GetCircleRadius()
+    {
+        return Mathf.Lerp(activeCircleStartRadius, activeCircleEndRadius, hookProgress);
+    }
+
     private void SetProgressVisual(float signedProgress)
     {
         float magnitude = Mathf.Clamp01(Mathf.Abs(signedProgress));
-        Color progressColor = EvaluateProgressColor(signedProgress, magnitude);
-
+        Color progressColor = EvaluateProgressColor(signedProgress);
         SetHookCircleRendererTint(progressColor, magnitude);
         SetFallbackLineRingColor(progressColor);
     }
@@ -479,7 +510,7 @@ public class BaitHookMinigameController : MonoBehaviour
         fallbackLineRenderer.sharedMaterial = fallbackMaterial;
 
         UpdateFallbackLineRingGeometry();
-        SetFallbackLineRingColor(progressNeutralColor);
+        SetFallbackLineRingColor(Color.white);
         ringObject.SetActive(false);
     }
 
@@ -510,7 +541,7 @@ public class BaitHookMinigameController : MonoBehaviour
         fallbackLineRenderer.positionCount = segments;
         fallbackLineRenderer.widthMultiplier = Mathf.Max(0.005f, fallbackLineWidth);
 
-        float radius = Mathf.Max(0.05f, hookTargetRadius);
+        float radius = Mathf.Max(0.05f, GetCircleRadius());
         bool useWorldSpace = fallbackLineRenderer.useWorldSpace;
         Vector3 center = useWorldSpace
             ? hookCirclePosition + Vector3.up * 0.01f
@@ -528,25 +559,17 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private void SetFallbackLineRingColor(Color color)
     {
-        if (fallbackLineRenderer == null)
-        {
-            return;
-        }
-
+        if (fallbackLineRenderer == null) { return; }
         fallbackLineRenderer.startColor = color;
         fallbackLineRenderer.endColor = color;
     }
 
-    private Color EvaluateProgressColor(float signedProgress, float magnitude)
+    private Color EvaluateProgressColor(float signedProgress)
     {
-        if (magnitude <= 0.001f)
-        {
-            return progressNeutralColor;
-        }
-
-        return signedProgress > 0f
-            ? Color.Lerp(progressNeutralColor, progressCatchColor, magnitude)
-            : Color.Lerp(progressNeutralColor, progressEscapeColor, magnitude);
+        float t = Mathf.InverseLerp(-1f, 1f, signedProgress);
+        Color sampled = hookProgressGradient.Evaluate(t);
+        Color.RGBToHSV(sampled, out float h, out _, out _);
+        return Color.HSVToRGB(h, 1f, 1f);
     }
 
     private void CacheHookCircleRenderers()
@@ -648,7 +671,7 @@ public class BaitHookMinigameController : MonoBehaviour
             return;
         }
 
-        float desiredRadius = Mathf.Max(0.05f, hookTargetRadius);
+        float desiredRadius = Mathf.Max(0.05f, GetCircleRadius());
         float scaleFactor = desiredRadius / currentRadius;
 
         if (Mathf.Abs(scaleFactor - 1f) <= 0.01f)

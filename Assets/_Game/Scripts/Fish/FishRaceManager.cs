@@ -7,10 +7,10 @@ public class FishRaceManager : MonoBehaviour
 {
     [Header("Lake Settings")]
     [SerializeField] private List<FishCompetitor> fishPrefabs;
-    public int totalFishInLake = 30;
-    public float lakeRadius = 25f;
+    [SerializeField] private int totalFishInLake = 30;
+    [SerializeField] private float lakeRadius = 25f;
     [Tooltip("Optional center point for fish spawning (assign your boat transform). If left empty, this object's transform is used.")]
-    public Transform spawnCenter;
+    [SerializeField] private Transform spawnCenter;
 
     [Header("Environment Settings")]
     [Tooltip("How often (in seconds) the lake checks for despawns")]
@@ -19,6 +19,11 @@ public class FishRaceManager : MonoBehaviour
     public float initialSpawnDelay = 0.2f;
     [Tooltip("Max fish allowed to respawn during a single environment tick")]
     public int maxSpawnsPerTick = 2;
+    [SerializeField] private int minFishInLake = 15;
+    [Tooltip("Maximum idle fish that can despawn during one environment tick.")]
+    [SerializeField] private int maxDespawnsPerTick = 1;
+    [Tooltip("If true, the lake only despawns idle fish when there are more than the minimum idle fish available.")]
+    // [SerializeField] private bool protectMinimumPopulation = true;
 
     [Header("Depth Constraints")]
 
@@ -31,6 +36,7 @@ public class FishRaceManager : MonoBehaviour
     public float bottomClearance = 0.5f;
     [Tooltip("Maximum depth below water surface where fish can spawn. Fish are spawned between (surface - 0.25) and (surface - maxSpawnDepthFromSurface).")]
     public float maxSpawnDepthFromSurface = 2f; 
+
 
     [HideInInspector] public List<FishCompetitor> allActiveFish = new List<FishCompetitor>();
 
@@ -101,12 +107,15 @@ public class FishRaceManager : MonoBehaviour
         CleanupActiveFishList();
 
         // Iterate backwards when removing items from a list!
+        int availableDespawns = maxDespawnsPerTick;
         for (int i = allActiveFish.Count - 1; i >= 0; i--)
         {
             FishCompetitor fish = allActiveFish[i];
 
+            if (totalFishInLake <= minFishInLake) { break; }
+
             // Only despawn fish that are just wandering around (don't despawn racing or caught fish!)
-            if (fish != null && fish.currentState == FishCompetitor.FishState.Idle)
+            if (fish != null && fish.CurrentState == FishCompetitor.FishState.Idle)
             {
                 float roll = Random.Range(0f, 100f);
                 float despawnChance = fish.DespawnProbability;
@@ -115,7 +124,8 @@ public class FishRaceManager : MonoBehaviour
                 {
                     // The fish got bored and left the lake
                     allActiveFish.RemoveAt(i);
-                    Destroy(fish.gameObject); 
+                    Destroy(fish.gameObject);
+                    if (--availableDespawns <= 0) break;
                 }
             }
         }

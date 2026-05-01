@@ -81,12 +81,16 @@ PrefabInstance:
       value: Pufferfish
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: biteSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: swimSpeed
-      value: 3.2
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: spawnWeight
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: biteProbability

@@ -58,7 +58,7 @@ public class BaitRaceController : MonoBehaviour
         for (int i = 0; i < allFish.Count; i++)
         {
             FishCompetitor fish = allFish[i];
-            if (fish == null || fish.currentState != FishCompetitor.FishState.Idle)
+            if (fish == null || fish.CurrentState != FishCompetitor.FishState.Idle)
             {
                 continue;
             }
@@ -127,7 +127,7 @@ public class BaitRaceController : MonoBehaviour
         }
 
         // Officially catch the fish and snap it to the hook.
-        winner.OnCaught();
+        // winner.OnCaught();
         // winner.transform.SetParent(owner.transform, worldPositionStays: false);
         // winner.transform.localPosition = Vector3.zero;
         // winner.transform.localRotation = Quaternion.identity;

@@ -97,12 +97,16 @@ PrefabInstance:
       value: Shark
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: biteSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: swimSpeed
-      value: 10
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: spawnWeight

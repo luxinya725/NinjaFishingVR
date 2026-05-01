@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
+[RequireComponent(typeof(XRGrabInteractable))]
 [RequireComponent(typeof(ReelAudio))]
 public class RodLogic : MonoBehaviour
 {
@@ -42,6 +45,10 @@ public class RodLogic : MonoBehaviour
     private Vector3 lastRodTipPos;
     private Vector3 rodTipVelocity;
 
+    private XRGrabInteractable grabInteractable;
+
+    private bool isDisabled => !grabInteractable.isSelected;
+
     public Vector3 RodTipPosition => rodTip != null ? rodTip.position : transform.position;
     public Vector3 RodTipVelocity => rodTipVelocity;
     public bool ReelReleased => reelReleased;
@@ -54,6 +61,10 @@ public class RodLogic : MonoBehaviour
         reelAudio = GetComponent<ReelAudio>();
         bobberBait = bobber != null ? bobber.GetComponent<Bait>() : null;
         steeringReference = Camera.main.transform;
+        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable.selectEntered.AddListener(EnableActions);
+        grabInteractable.selectExited.AddListener(DisableActions);
+        DisableActions(null);
     }
 
     private void Start()
@@ -69,14 +80,14 @@ public class RodLogic : MonoBehaviour
         previousLineLength = lineLength;
     }
 
-    private void OnEnable()
+    private void EnableActions(SelectEnterEventArgs args)
     {
         reelReleaseAction.action?.Enable();
         retractLineAction.action?.Enable();
         reelStickAction.action?.Enable();
     }
 
-    private void OnDisable()
+    private void DisableActions(SelectExitEventArgs args)
     {
         reelReleaseAction.action?.Disable();
         retractLineAction.action?.Disable();
@@ -89,7 +100,7 @@ public class RodLogic : MonoBehaviour
 
         float reelInput = 0f;
 
-        if (retractLineAction.action.IsPressed() || bobberBait.HasCaughtFishAttached) { reelInput -= 1f; }
+        if (retractLineAction.action.IsPressed() || bobberBait.HasCaughtFishAttached || isDisabled) { reelInput -= 1f; }
 
         float effectiveReelSpeed = reelSpeed;
         if (reelInput < 0f && maxLength > 0f)

@@ -38,9 +38,10 @@ public class FishCatch : MonoBehaviour
             ownerBait.ReleaseCaughtFish();
     }
 
-    public void AttachToBobberPhysics(Transform bobberHookPoint, XRInteractionManager interactionManager, Bait bait)
+    public void AttachToBobberPhysics(Transform bobberHookPoint, Bait bait)
     {
-        grabInteractable.interactionManager = interactionManager;
+        grabInteractable.enabled = true;
+        
         ownerBait = bait;
 
         Rigidbody bobberRb = bobberHookPoint.GetComponentInParent<Rigidbody>();

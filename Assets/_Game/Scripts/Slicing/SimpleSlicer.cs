@@ -7,7 +7,7 @@ public class SimpleSlicer : MonoBehaviour
 
   void OnTriggerEnter(Collider other)
   {
-    Debug.Log(other);
+    // Debug.Log(other);
     GameObject rootObject = other.attachedRigidbody != null
       ? other.attachedRigidbody.gameObject
       : other.transform.root.gameObject;
@@ -19,10 +19,10 @@ public class SimpleSlicer : MonoBehaviour
 
       SpawnHalf(spawnPos, spawnRot, Vector3.left);
       SpawnHalf(spawnPos, spawnRot, Vector3.right);
-
+      
       Destroy(rootObject);
       HapticManager.Instance.Play(HapticManager.HapticType.Slice, "right");
-      Debug.Log("Sliced!");
+      // Debug.Log("Sliced!");
     }
   }
 

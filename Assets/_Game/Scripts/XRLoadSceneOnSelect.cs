@@ -31,7 +31,6 @@ public class XRLoadSceneOnSelect : MonoBehaviour
       Debug.LogWarning("XRLoadSceneOnSelect: fishSpawner is not assigned.", this);
       return;
     }
-
     fishSpawner.StartSpawning();
   }
 }
