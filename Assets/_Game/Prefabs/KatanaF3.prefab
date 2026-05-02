@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3602935053862224696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2121263408471813832}
+  m_Layer: 0
+  m_Name: SwordTip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2121263408471813832
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3602935053862224696}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0.7020597, w: 0.7121182}
+  m_LocalPosition: {x: -1.02, y: 19.69, z: -1.23}
+  m_LocalScale: {x: 21.556007, y: 31.805065, z: 31.808132}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1142947430944451595}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4311193063943921594
 GameObject:
   m_ObjectHideFlags: 0
@@ -25,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 4311193063943921594}
   serializedVersion: 2
   m_LocalRotation: {x: -0.29728967, y: -0, z: -0, w: 0.9547874}
-  m_LocalPosition: {x: -0.5200863, y: -6.46, z: -0.74}
+  m_LocalPosition: {x: -0.24, y: -2.79, z: -0.12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -223,15 +254,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.020990383
+      value: 0.0314385
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.033345543
+      value: 0.046393793
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.019492919
+      value: 0.0314385
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       propertyPath: m_LocalPosition.x
@@ -317,6 +348,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7625329880695346670}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2121263408471813832}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
       insertIndex: -1
@@ -542,7 +576,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330803529072768689}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cde6e238ceca04d15b36afbd37fd31db, type: 3}
   m_Name: 
@@ -587,13 +621,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1bdc48ee3721482ab6906a062344518, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EzySliceFishSlicer
-  swordTip: {fileID: 7625329880695346670}
+  swordTip: {fileID: 2121263408471813832}
   swordBase: {fileID: 1199250507177894211}
   crossSectionMaterial: {fileID: 2100000, guid: 93be6a9d5f83445f5a2a447c3d7c7f4f, type: 2}
   minSliceSpeed: 0.2
   explosionForce: 2
   upwardForce: 1
   destroyAfterSeconds: 1
+  swooshAudio:
+    audioClips:
+    - {fileID: 8300000, guid: f4393d72484c74c808708091d1fa1d46, type: 3}
+    - {fileID: 8300000, guid: 714967cc77cb34b7d93ce411d5817be8, type: 3}
+    - {fileID: 8300000, guid: 874196cef04c642dab42d927db974e09, type: 3}
+    - {fileID: 8300000, guid: a2b63bc4ed93746208547898e633a251, type: 3}
+    pitchRange: {x: 1, y: 1}
+    volumeRange: {x: 1, y: 1}
+    maxRelevantSpeed: 10
+    speedToVolume:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.4
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
 --- !u!4 &1142947430944451595 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7b91190219c367d4da1d1298aee12626, type: 3}
