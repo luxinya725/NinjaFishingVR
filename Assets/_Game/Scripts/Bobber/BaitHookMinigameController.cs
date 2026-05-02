@@ -318,7 +318,7 @@ public class BaitHookMinigameController : MonoBehaviour
         if (hookProgress >= 1f)
         {
             fishWasCaught = true;
-            CollectionBook.book.UpdateEntry(fish.fishName);
+            CollectionBook.book.UpdateEntry(fish.fishName, fish.transform.localScale);
             Debug.Log($"{fish.fishName} caught!!!");
             Debug.Log($"{CollectionBook.book.GetEntry(fish.fishName)}");
             // Debug.Log("Fish caught! Hook minigame complete.");

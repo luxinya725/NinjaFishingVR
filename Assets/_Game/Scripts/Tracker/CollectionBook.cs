@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class CollectionBook : MonoBehaviour {
 
@@ -12,7 +13,7 @@ public class CollectionBook : MonoBehaviour {
         public int totalNumberReeledIn = 0;
         public int rarity;
         public float sizeAverage;
-        public float? biggestCaught;
+        public float biggestCaught = 0;
         public string lore;
 
         public SingleEntry() {} 
@@ -64,7 +65,7 @@ public class CollectionBook : MonoBehaviour {
     }
 
     // The following method should be called by the fish class when caught
-    public void UpdateEntry(string name) { // IMPLEMENT LATER FOR THE FISH, int size) {
+    public void UpdateEntry(string name, Vector3 size) { // IMPLEMENT LATER FOR THE FISH, int size) {
         if (!lookup.ContainsKey(name))
         {
             Debug.LogWarning($"The fish {name} could not be found in the database. \n Check Resources/fishdata for info on registered fishes");
@@ -80,10 +81,10 @@ public class CollectionBook : MonoBehaviour {
         // Update the entry
         lookup[name].totalNumberReeledIn++;
 
-        // IMPLEMENT LATER for the fish
-        // if (size > entries[name].size) {
-        //     entries[name].size = size;
-        // }
+        float largestSizeDim = Mathf.Max(size.x, Mathf.Max(size.y, size.z));
+        if (largestSizeDim > lookup[name].biggestCaught) {
+            lookup[name].biggestCaught = largestSizeDim;
+        }
     }
 
     public string GetEntry(string name)

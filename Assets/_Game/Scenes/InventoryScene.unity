@@ -5635,6 +5635,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf33ceff0a4448d4b94cefa22ee242f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectionBook
+  entries:
+    fishList: []
 --- !u!4 &1514683003
 Transform:
   m_ObjectHideFlags: 0
