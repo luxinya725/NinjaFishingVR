@@ -779,6 +779,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 215f2bbd0bee844bcb83e62dfaa0f06b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  entries:
+  - fish: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
+    amountRaw: 0
+    amountSushiIngredient: 0
+  - fish: {fileID: 1528129016526118526, guid: 9ac983411799bed459d8629066da1fb4, type: 3}
+    amountRaw: 0
+    amountSushiIngredient: 0
+  - fish: {fileID: 5941459253774520257, guid: 0398a108e67c9d64eba962d78f42ea38, type: 3}
+    amountRaw: 0
+    amountSushiIngredient: 0
+  - fish: {fileID: 3127488441881185072, guid: b3dd8971a047cdd468e42b4b122dd1d0, type: 3}
+    amountRaw: 0
+    amountSushiIngredient: 0
+  - fish: {fileID: -4994385312240608617, guid: 6140a9b2b8a34e9439a39f465c726c6d, type: 3}
+    amountRaw: 0
+    amountSushiIngredient: 0
 --- !u!4 &433521242
 Transform:
   m_ObjectHideFlags: 0
@@ -1277,6 +1293,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1021425571510510406, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1538793754341052327, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -4105,6 +4125,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf33ceff0a4448d4b94cefa22ee242f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectionBook
+  entries:
+    fishList: []
 --- !u!4 &1514683003
 Transform:
   m_ObjectHideFlags: 0
@@ -4131,6 +4153,10 @@ PrefabInstance:
     - target: {fileID: 3596504480337309873, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_Name
       value: FishSpawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596504480337309873, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6150965638078477580, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_LocalPosition.x
