@@ -1,14 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class SoundAMBManager : MonoBehaviour
 {
-    [Header("---------- Audio Clips ----------")]
+    [Header("Audio Clips")]
     [SerializeField] private SoundDefinition[] ambienceSounds;
     private readonly List<AudioSource> ambienceSources = new ();
 
-    public float general_volume = 1f;
+    [SerializeField] private AudioMixerGroup ambientGroup;
+
+    public float generalVolume = 1f;
 
     private void Start()
     {
@@ -19,8 +22,9 @@ public class SoundAMBManager : MonoBehaviour
             source.clip = sound.clip;
             source.loop = sound.loop;
             source.playOnAwake = false;
-            source.volume = sound.volume * general_volume;
+            source.volume = sound.volume * generalVolume;
             source.spatialBlend = 0f;
+            source.outputAudioMixerGroup = ambientGroup;
 
             source.Play();
 
@@ -51,7 +55,7 @@ public class SoundAMBManager : MonoBehaviour
         for (int i = 0; i < ambienceSounds.Length && i < ambienceSources.Count; i++)
         {
             ambienceSources[i].loop = ambienceSounds[i].loop;
-            ambienceSources[i].volume = ambienceSounds[i].volume * general_volume;
+            ambienceSources[i].volume = ambienceSounds[i].volume * generalVolume;
         }
     }
 }

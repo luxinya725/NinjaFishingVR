@@ -41,17 +41,17 @@ public class EzySliceFishSlicer : MonoBehaviour
     lastBasePosition = swordBase.position;
   }
 
-    private void Update()
-    {
-        currentTipPosition = swordTip.position;
-        currentBasePosition = swordBase.position;
-        previousMidpoint = (lastTipPosition + lastBasePosition) * 0.5f;
-        currentMidpoint = (currentTipPosition + currentBasePosition) * 0.5f;
-        swingDirection = currentMidpoint - previousMidpoint;
-        swingSpeed = swingDirection.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
-    }
+  private void Update()
+  {
+    currentTipPosition = swordTip.position;
+    currentBasePosition = swordBase.position;
+    previousMidpoint = (lastTipPosition + lastBasePosition) * 0.5f;
+    currentMidpoint = (currentTipPosition + currentBasePosition) * 0.5f;
+    swingDirection = currentMidpoint - previousMidpoint;
+    swingSpeed = swingDirection.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
+  }
 
-    private void LateUpdate()
+  private void LateUpdate()
   {
     lastTipPosition = swordTip.position;
     lastBasePosition = swordBase.position;
@@ -60,8 +60,6 @@ public class EzySliceFishSlicer : MonoBehaviour
     {
       OneShotAudioManager.instance.PlayVariation(swooshAudio, transform.position, swingSpeed);
     }
-    // Debug.Log($"[EzySlicer] Swing speed: {swingSpeed}");
-    // Debug.Log($"[EzySlicer] Sword tip position: {tipPosition}");
   }
 
   private void OnTriggerEnter(Collider other)
