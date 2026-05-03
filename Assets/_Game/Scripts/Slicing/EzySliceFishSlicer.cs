@@ -140,6 +140,12 @@ public class EzySliceFishSlicer : MonoBehaviour
     SetupHull(upperHull, meshObject.transform, splitForceDirection);
     SetupHull(lowerHull, meshObject.transform, -splitForceDirection);
 
+    // Remove fish as raw ingrendient and add to the sushi ingrendients list:
+    FishCompetitor fish = rootObject.GetComponentInChildren<FishCompetitor>();
+    Debug.Log($"Fish to slice: {fish.fishName}");
+    Inventory.storage.RemoveFishRaw(fish);
+    Inventory.storage.AddFishSushiIngredient(fish);
+
     Destroy(rootObject);
 
     // Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");

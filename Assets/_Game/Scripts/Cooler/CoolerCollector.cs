@@ -42,9 +42,9 @@ public class CoolerCollector : MonoBehaviour
         }
 
         FishCompetitor comp = fish.GetComponentInParent<FishCompetitor>();
-        Inventory.storage.AddFish(comp.fishName);
+        Inventory.storage.AddFishRaw(comp);
         Debug.Log($"[Cooler] Collecting {comp.fishName}");
-        Debug.Log($"[Cooler] inventory data stored for {comp.fishName}: {Inventory.storage.GetNumber(comp.fishName)}");
+        Debug.Log($"[Cooler] inventory data stored for {comp.fishName}: {Inventory.storage.GetAmountRaw(comp)}");
         Destroy(fish);
     }
 }

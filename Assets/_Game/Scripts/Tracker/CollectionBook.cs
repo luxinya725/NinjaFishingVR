@@ -1,24 +1,27 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class CollectionBook : MonoBehaviour {
 
     // Container for each fish data
     [Serializable]
-    private class Entry {
+    private class SingleEntry {
         public string name;
+        public int totalNumberReeledIn = 0;
         public int rarity;
+        public float sizeAverage;
+        public float biggestCaught = 0;
         public string lore;
 
-        public int count = 0;
-        public float size = 0;
+        public SingleEntry() {} 
 
-        public Entry() {} 
-
-        public Entry(string name, int rarity, string lore) {
+        public SingleEntry(string name, int rarity, float sizeAverage, string lore) {
             this.name = name;
             this.rarity = rarity;
+            this.sizeAverage = sizeAverage;
             this.lore = lore;
         }
 
@@ -26,12 +29,13 @@ public class CollectionBook : MonoBehaviour {
 
     // Wrapper class to read the JSON file
     [Serializable]
-    private class FishDataWrapper {
-        public List<Entry> fishList;
+    private class Entries {
+        public List<SingleEntry> fishList;
     }
     
     public static CollectionBook book;
-    private Dictionary<string, Entry> entries = new Dictionary<string, Entry>();
+    [SerializeField] private Entries entries;
+    private Dictionary<string, SingleEntry> lookup = new();
 
     private void Awake() {
         if (book != null && book != this) {
@@ -47,22 +51,22 @@ public class CollectionBook : MonoBehaviour {
             return;
         }
 
-        FishDataWrapper wrapper = JsonUtility.FromJson<FishDataWrapper>(textAsset.text);
+        entries = JsonUtility.FromJson<Entries>(textAsset.text);
         
         // Populate a dictionary for the data for easy lookup
-        foreach (var entry in wrapper.fishList)
+        foreach (var entry in entries.fishList)
         {
-            entries[entry.name] = entry;
+            lookup[entry.name] = entry;
         }
     }
 
     private bool EntryRegistered(string name) {
-        return entries[name].count != 0;
+        return lookup[name].totalNumberReeledIn != 0;
     }
 
     // The following method should be called by the fish class when caught
-    public void UpdateEntry(string name) { // IMPLEMENT LATER FOR THE FISH, int size) {
-        if (!entries.ContainsKey(name))
+    public void UpdateEntry(string name, Vector3 size) { // IMPLEMENT LATER FOR THE FISH, int size) {
+        if (!lookup.ContainsKey(name))
         {
             Debug.LogWarning($"The fish {name} could not be found in the database. \n Check Resources/fishdata for info on registered fishes");
             return;
@@ -75,22 +79,22 @@ public class CollectionBook : MonoBehaviour {
         }
 
         // Update the entry
-        entries[name].count++;
+        lookup[name].totalNumberReeledIn++;
 
-        // IMPLEMENT LATER for the fish
-        // if (size > entries[name].size) {
-        //     entries[name].size = size;
-        // }
+        float largestSizeDim = Mathf.Max(size.x, Mathf.Max(size.y, size.z));
+        if (largestSizeDim > lookup[name].biggestCaught) {
+            lookup[name].biggestCaught = largestSizeDim;
+        }
     }
 
     public string GetEntry(string name)
     {
-        if (!entries.ContainsKey(name))
+        if (!lookup.ContainsKey(name))
         {
             Debug.LogWarning($"The fish {name} could not be found in the database. \n Check Resources/fishdata for info on registered fishes");
             return "No entry";
         }
 
-        return $"{entries[name].name}: {entries[name].count}";
+        return $"{lookup[name].name}: {lookup[name].totalNumberReeledIn}";
     }
 }

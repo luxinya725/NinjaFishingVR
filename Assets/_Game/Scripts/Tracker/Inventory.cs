@@ -1,102 +1,104 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour {
     
     public static Inventory storage;
-    private Dictionary<string, int> fish = new ();
-    private Dictionary<string, int> ingredients = new ();
+
+    // Container for each fish data
+    [Serializable]
+    public class InventoryEntry
+    {
+        public FishCompetitor fish;
+        public int amountRaw;
+        public int amountSushiIngredient;
+    }
+
+    [SerializeField] private List<InventoryEntry> entries = new();
+    private Dictionary<string, InventoryEntry> lookup = new();
 
     private void Awake() {
         if (storage != null && storage != this) {
             Destroy(gameObject);
         } 
         storage = this;
+        BuildLookUp();
     }
 
-    public void AddFish(string name) {
-        if (!fish.ContainsKey(name))
-        {
-            fish[name] = 1;
-        }
-        else
-        {
-            fish[name]++;
-        }
-        Debug.Log($"[Inventory] {name} added to the inventory raw fish!");
-        return;
-    }
-
-    public void RemoveFish(string name)
+    void BuildLookUp()
     {
-        if (!fish.ContainsKey(name))
-        {
-            Debug.LogWarning($"[Inventory] No {name} has been caught yet. How could you slice it?");
-        }
-        else if (fish[name] == 0)
-        {
-            Debug.LogWarning($"[Inventory] You have zero {name} in the inventory (although registered prior). How could you slice it?");
-        }
-        else
-        {
-            fish[name]--;
-        }
-        Debug.Log($"[Inventory] {name} removed from the raw fish inventory!");
+        lookup.Clear();
 
-        return;
+        foreach (var entry in entries)
+        {
+            if (entry.fish != null)
+                lookup[entry.fish.fishName] = entry;
+        }
     }
-
-    public void AddIngredient(string name)
+    public void AddFishRaw(FishCompetitor fish)
     {
-        if (!ingredients.ContainsKey(name))
+        if (!lookup.ContainsKey(fish.fishName))
         {
-            ingredients[name] = 1;
+            Debug.LogWarning("[Inventory] This fish hasn't been added to the lookup. Remember to add it in the inspector");
+            var newEntry = new InventoryEntry { fish = fish, amountRaw = 0, amountSushiIngredient = 0};
+            lookup[fish.fishName] = newEntry;
         }
-        else
-        {
-            ingredients[name]++;
-        }
-        Debug.Log($"[Inventory] {name} added to the inventory ingredients!");
 
-        return;
+        lookup[fish.fishName].amountRaw += 1;
     }
 
-    public void RemoveIngredient(string name)
+    public void AddFishSushiIngredient(FishCompetitor fish)
     {
-        if (!ingredients.ContainsKey(name))
+        if (!lookup.ContainsKey(fish.fishName))
         {
-            Debug.LogWarning($"[Inventory] No {name} has been caught yet. How could you slice it?");
+            Debug.LogWarning("[Inventory] This fish hasn't been added to the lookup. Remember to add it in the inspector");
+            var newEntry = new InventoryEntry { fish = fish, amountRaw = 0, amountSushiIngredient = 0};
+            lookup[fish.fishName] = newEntry;
         }
-        else if (ingredients[name] == 0)
-        {
-            Debug.LogWarning($"[Inventory] You have zero {name} in the inventory (although registered prior). How could you slice it?");
-        }
-        else
-        {
-            ingredients[name]--;
-        }
-        Debug.Log($"[Inventory] {name} removed from the ingredients inventory!");
 
-        return;
+        lookup[fish.fishName].amountSushiIngredient += 1;
     }
 
-    public int GetNumber(string name)
+    public void RemoveFishRaw(FishCompetitor fish)
     {
-        bool inFishDict = fish.ContainsKey(name);
-        bool inIngredientsDict = ingredients.ContainsKey(name);
+        if (!lookup.ContainsKey(fish.fishName))
+        {
+            Debug.LogWarning("[Inventory] Trying to remove a fish that hasn't been registered in the lookup. How can you cut a fish you haven't caught?");
+            return;
+        } 
+        else if (lookup[fish.fishName].amountRaw == 0)
+        {
+            Debug.LogWarning("[Inventory] Attempting to remove a fish you have zero left (yet registered).");
+            return;
+        }
 
-        if (!inFishDict && !inIngredientsDict)
-        {
-            Debug.LogWarning($"[Inventory] {name} has neither been caught nor sliced according to the inventory.");
-            return 0;
-        }
-        else if (inFishDict)
-        {
-            return fish[name];
-        } else
-        {
-            return ingredients[name];
-        }
+        lookup[fish.fishName].amountRaw -= 1;
     }
 
+    public void RemoveFishSushiIngredient(FishCompetitor fish)
+    {
+        if (!lookup.ContainsKey(fish.fishName))
+        {
+            Debug.LogWarning("[Inventory] Trying to remove a sushi ingredient that hasn't been registered in the lookup. How can you sell a fish you haven't caught nor sliced?");
+            return;
+        }
+        else if (lookup[fish.fishName].amountSushiIngredient == 0)
+        {
+            Debug.LogWarning("[Inventory] Attempting to make sushi of an ingredient you have zero left of (yet registered).");
+            return;
+        }
+
+        lookup[fish.fishName].amountSushiIngredient -= 1;
+    }
+
+    public int GetAmountRaw(FishCompetitor fish)
+    {
+        return lookup.ContainsKey(fish.fishName) ? lookup[fish.fishName].amountRaw : 0;
+    }
+
+    public int GetAmountSushiIngredient(FishCompetitor fish)
+    {
+        return lookup.ContainsKey(fish.fishName) ? lookup[fish.fishName].amountSushiIngredient : 0;
+    }
 }
