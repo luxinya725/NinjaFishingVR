@@ -101,4 +101,24 @@ public class Inventory : MonoBehaviour {
     {
         return lookup.ContainsKey(fish.fishName) ? lookup[fish.fishName].amountSushiIngredient : 0;
     }
+
+    public List<FishCompetitor> GetAvailableRawFish()
+    {
+        List<FishCompetitor> availableFish = new List<FishCompetitor>();
+
+        foreach (InventoryEntry entry in lookup.Values)
+        {
+            if (entry.fish == null || entry.amountRaw <= 0)
+            {
+                continue;
+            }
+
+            for (int i = 0; i < entry.amountRaw; i++)
+            {
+                availableFish.Add(entry.fish);
+            }
+        }
+
+        return availableFish;
+    }
 }

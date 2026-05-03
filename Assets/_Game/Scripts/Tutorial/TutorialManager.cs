@@ -38,6 +38,7 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private Sprite minigameSprite;
     [SerializeField] private Sprite reelSprite;
     [SerializeField] private Sprite sliceSprite;
+    [SerializeField] private Sprite slicingTriggerSprite;
     [SerializeField] private Sprite controllerNoHighlightSprite;
 
     [Header("Input Controls")]
@@ -471,8 +472,8 @@ public class TutorialManager : MonoBehaviour
             case StartSlicingStep:
                 title = "Start Slicing";
                 body = "Press the trigger with the katana to launch fish from the cooler.";
-                imageForStep = sliceSprite;
-                flashImage = false;
+                imageForStep = slicingTriggerSprite != null ? slicingTriggerSprite : castSprite;
+                flashImage = true;
                 break;
 
             case SliceFishStep:

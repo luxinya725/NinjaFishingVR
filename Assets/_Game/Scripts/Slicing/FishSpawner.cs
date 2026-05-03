@@ -3,13 +3,6 @@ using UnityEngine;
 
 public class FishSpawner : MonoBehaviour
 {
-  [Header("Fish Pool")]
-  public FishRaceManager fishRaceManager;
-  public List<FishCompetitor> fishPool = new List<FishCompetitor>();
-  [SerializeField] private bool useFishRaceManagerPool = true;
-
-  public FishCompetitor fishPrefab;
-
   [Header("Spawn Timing")]
   public float minInterval = 0.85f;
   public float maxInterval = 1.35f;
@@ -38,10 +31,6 @@ public class FishSpawner : MonoBehaviour
 
   void Awake()
   {
-    if (fishRaceManager == null)
-    {
-      fishRaceManager = FindAnyObjectByType<FishRaceManager>();
-    }
   }
 
   void Start()
@@ -73,6 +62,12 @@ public class FishSpawner : MonoBehaviour
       return;
     }
 
+    if (!HasAnyRawFishAvailable())
+    {
+      Debug.Log("[FishSpawner] No raw fish in the cooler to spawn.", this);
+      return;
+    }
+
     timer = 0f;
     SetNextSpawnTime();
     isRunning = true;
@@ -89,6 +84,17 @@ public class FishSpawner : MonoBehaviour
     isRunning = false;
   }
 
+  public void ToggleSpawning()
+  {
+    if (isRunning)
+    {
+      StopSpawning();
+      return;
+    }
+
+    StartSpawning();
+  }
+
   void SetNextSpawnTime()
   {
     float low = Mathf.Min(minInterval, maxInterval);
@@ -98,12 +104,24 @@ public class FishSpawner : MonoBehaviour
 
   void SpawnBatch()
   {
+    if (!HasAnyRawFishAvailable())
+    {
+      StopSpawning();
+      return;
+    }
+
     int minCount = Mathf.Max(1, Mathf.Min(minSpawnCount, maxSpawnCount));
     int maxCount = Mathf.Max(minCount, Mathf.Max(minSpawnCount, maxSpawnCount));
     int count = Random.Range(minCount, maxCount + 1);
 
     for (int i = 0; i < count; i++)
     {
+      if (!HasAnyRawFishAvailable())
+      {
+        StopSpawning();
+        return;
+      }
+
       FishCompetitor prefab = ChooseSpawnPrefab();
       if (prefab == null)
       {
@@ -117,25 +135,12 @@ public class FishSpawner : MonoBehaviour
 
   FishCompetitor ChooseSpawnPrefab()
   {
-    if (useFishRaceManagerPool && fishRaceManager != null && fishRaceManager.allActiveFish != null)
+    if (Inventory.storage == null)
     {
-      FishCompetitor prefab = ChooseRandomPrefabFromFishData(fishRaceManager.allActiveFish);
-      if (prefab != null)
-      {
-        return prefab;
-      }
+      return null;
     }
 
-    if (fishPool.Count > 0)
-    {
-      FishCompetitor prefab = ChooseRandomPrefabFromFishData(fishPool);
-      if (prefab != null)
-      {
-        return prefab;
-      }
-    }
-
-    return fishPrefab;
+    return ChooseRandomPrefabFromFishData(Inventory.storage.GetAvailableRawFish());
   }
 
   FishCompetitor ChooseRandomPrefabFromFishData(List<FishCompetitor> fishDataList)
@@ -164,7 +169,12 @@ public class FishSpawner : MonoBehaviour
 
     Vector3 spawnPosition = transform.position + Random.insideUnitSphere * spawnPositionJitterRadius;
     FishCompetitor newFish = Instantiate(prefab, spawnPosition, Random.rotation, transform);
-    SlicingFishMarker.EnsureOn(newFish.gameObject, spawnedFishLifetime);
+    SlicingFishMarker.EnsureOn(newFish.gameObject, prefab, spawnedFishLifetime);
+
+    if (Inventory.storage != null)
+    {
+      Inventory.storage.RemoveFishRaw(prefab);
+    }
 
     FishCompetitor fish = newFish.GetComponent<FishCompetitor>();
     if (fish != null)
@@ -192,6 +202,11 @@ public class FishSpawner : MonoBehaviour
     }
 
     RegisterNoCollisionWithOtherSpawnedFish(newFish);
+  }
+
+  bool HasAnyRawFishAvailable()
+  {
+    return Inventory.storage != null && Inventory.storage.GetAvailableRawFish().Count > 0;
   }
 
   void RegisterNoCollisionWithOtherSpawnedFish(FishCompetitor newFish)
@@ -246,10 +261,14 @@ public class FishSpawner : MonoBehaviour
 public class SlicingFishMarker : MonoBehaviour
 {
   private bool registered;
+  private FishCompetitor sourceFish;
+  private bool consumedBySlicing;
 
   public static int ActiveCount { get; private set; }
 
-  public static SlicingFishMarker EnsureOn(GameObject fishObject, float lifetimeSeconds)
+  public FishCompetitor SourceFish => sourceFish;
+
+  public static SlicingFishMarker EnsureOn(GameObject fishObject, FishCompetitor sourceFish, float lifetimeSeconds)
   {
     SlicingFishMarker marker = fishObject.GetComponent<SlicingFishMarker>();
     if (marker == null)
@@ -257,7 +276,7 @@ public class SlicingFishMarker : MonoBehaviour
       marker = fishObject.AddComponent<SlicingFishMarker>();
     }
 
-    marker.Arm(lifetimeSeconds);
+    marker.Arm(sourceFish, lifetimeSeconds);
     return marker;
   }
 
@@ -299,8 +318,24 @@ public class SlicingFishMarker : MonoBehaviour
     ActiveCount = Mathf.Max(0, ActiveCount - 1);
   }
 
-  private void Arm(float lifetimeSeconds)
+  private void OnDestroy()
   {
+    if (!consumedBySlicing && sourceFish != null && Inventory.storage != null)
+    {
+      Inventory.storage.AddFishRaw(sourceFish);
+    }
+  }
+
+  public void ConsumeForSlicing()
+  {
+    consumedBySlicing = true;
+  }
+
+  private void Arm(FishCompetitor fishPrefab, float lifetimeSeconds)
+  {
+    sourceFish = fishPrefab;
+    consumedBySlicing = false;
+
     if (lifetimeSeconds > 0f)
     {
       Destroy(gameObject, lifetimeSeconds);
