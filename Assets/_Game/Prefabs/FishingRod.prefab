@@ -164,8 +164,8 @@ MonoBehaviour:
   bobber: {fileID: 0}
   spool: {fileID: 2578160399386554886}
   WaterPlane: {fileID: 0}
-  lineLength: 1
-  minLength: 0.3
+  lineLength: 0
+  minLength: 0
   maxLength: 15
   reelSpeed: 4
   reelRotateAnimSpeed: -500
@@ -182,7 +182,7 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: -9121651348960833617, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
   retractLineAction:
-    m_UseReference: 0
+    m_UseReference: 1
     m_Action:
       m_Name: Retract Line
       m_Type: 0
@@ -192,7 +192,7 @@ MonoBehaviour:
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
-    m_Reference: {fileID: 0}
+    m_Reference: {fileID: 1456455480185975259, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
   reelStickAction:
     m_UseReference: 1
     m_Action:
@@ -205,7 +205,7 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 9145271342325753257, guid: 5a466813aa0fefd44b3e565d58a9fd62, type: 3}
-  bobberSurfaceMoveSpeed: 2.5
+  bobberSurfaceMoveSpeed: 1.1
   stickDeadzone: 0.2
   rodVelocityBoost: 0.8
 --- !u!54 &5046095252473017753
@@ -751,6 +751,26 @@ PrefabInstance:
     - target: {fileID: 4214726985332892257, guid: b9e53688669c4b747bb37ed7b2003bda, type: 3}
       propertyPath: m_Name
       value: Spool
+      objectReference: {fileID: 0}
+    - target: {fileID: 6732398567079961185, guid: b9e53688669c4b747bb37ed7b2003bda, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6732398567079961185, guid: b9e53688669c4b747bb37ed7b2003bda, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6732398567079961185, guid: b9e53688669c4b747bb37ed7b2003bda, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6732398567079961185, guid: b9e53688669c4b747bb37ed7b2003bda, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 6732398567079961185, guid: b9e53688669c4b747bb37ed7b2003bda, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
