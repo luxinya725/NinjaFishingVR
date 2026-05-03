@@ -10,21 +10,31 @@ public class FishSpawner : MonoBehaviour
 
   public FishCompetitor fishPrefab;
 
-  public float minInterval = 1.0f;
-  public float maxInterval = 3.0f;
-
+  [Header("Spawn Timing")]
+  public float minInterval = 0.85f;
+  public float maxInterval = 1.35f;
   public int minSpawnCount = 1;
-  public int maxSpawnCount = 3;
+  public int maxSpawnCount = 2;
+  [SerializeField] private bool spawnImmediatelyOnStart = true;
 
-  public float upForce = 5f;
-  public float sideForce = 2f;
+  [Header("Launch")]
+  public float upForce = 4.75f;
+  public float sideForce = 1.15f;
+  [SerializeField] private float forwardForce = 1.75f;
+  [SerializeField] private float upwardForceVariance = 0.45f;
+  [SerializeField] private float spawnPositionJitterRadius = 0.12f;
+  [SerializeField] private float spawnTorque = 1.25f;
 
+  [Header("Slicing Fish")]
   public Vector3 slicingTargetScale = new Vector3(0.5f, 0.5f, 0.5f);
+  [SerializeField] private float spawnedFishLifetime = 7.5f;
   public bool isRunning = false;
 
   private float timer;
   private float nextSpawnTime;
   private readonly List<Collider> spawnedFishColliders = new List<Collider>();
+
+  public bool IsRunning => isRunning;
 
   void Awake()
   {
@@ -39,11 +49,6 @@ public class FishSpawner : MonoBehaviour
     SetNextSpawnTime();
   }
 
-  void OnEnable()
-  {
-
-  }
-
   void Update()
   {
     if (!isRunning)
@@ -56,16 +61,27 @@ public class FishSpawner : MonoBehaviour
     if (timer >= nextSpawnTime)
     {
       SpawnBatch();
-      timer = 0;
+      timer = 0f;
       SetNextSpawnTime();
     }
   }
 
   public void StartSpawning()
   {
+    if (isRunning)
+    {
+      return;
+    }
+
     timer = 0f;
     SetNextSpawnTime();
     isRunning = true;
+    TutorialManager.NotifySlicingStarted();
+
+    if (spawnImmediatelyOnStart)
+    {
+      SpawnBatch();
+    }
   }
 
   public void StopSpawning()
@@ -75,12 +91,16 @@ public class FishSpawner : MonoBehaviour
 
   void SetNextSpawnTime()
   {
-    nextSpawnTime = Random.Range(minInterval, maxInterval);
+    float low = Mathf.Min(minInterval, maxInterval);
+    float high = Mathf.Max(minInterval, maxInterval);
+    nextSpawnTime = Random.Range(Mathf.Max(0.05f, low), Mathf.Max(0.05f, high));
   }
 
   void SpawnBatch()
   {
-    int count = Random.Range(minSpawnCount, maxSpawnCount + 1);
+    int minCount = Mathf.Max(1, Mathf.Min(minSpawnCount, maxSpawnCount));
+    int maxCount = Mathf.Max(minCount, Mathf.Max(minSpawnCount, maxSpawnCount));
+    int count = Random.Range(minCount, maxCount + 1);
 
     for (int i = 0; i < count; i++)
     {
@@ -142,7 +162,10 @@ public class FishSpawner : MonoBehaviour
   {
     CleanupSpawnedColliderCache();
 
-    FishCompetitor newFish = Instantiate(prefab, transform.position, Random.rotation, transform);
+    Vector3 spawnPosition = transform.position + Random.insideUnitSphere * spawnPositionJitterRadius;
+    FishCompetitor newFish = Instantiate(prefab, spawnPosition, Random.rotation, transform);
+    SlicingFishMarker.EnsureOn(newFish.gameObject, spawnedFishLifetime);
+
     FishCompetitor fish = newFish.GetComponent<FishCompetitor>();
     if (fish != null)
     {
@@ -154,21 +177,21 @@ public class FishSpawner : MonoBehaviour
     Rigidbody rb = newFish.GetComponent<Rigidbody>();
     if (rb != null)
     {
-      // rb.isKinematic = false;
-      // rb.useGravity = true;
+      rb.isKinematic = false;
+      rb.useGravity = true;
+      rb.linearVelocity = Vector3.zero;
+      rb.angularVelocity = Vector3.zero;
 
-      Vector3 force = new Vector3(
-          Random.Range(-sideForce, sideForce),
-          upForce + Random.Range(-1f, 1f),
-          0f
-      );
+      Vector3 force =
+        transform.right * Random.Range(-sideForce, sideForce)
+        + Vector3.up * (upForce + Random.Range(-upwardForceVariance, upwardForceVariance))
+        + transform.forward * forwardForce;
 
       rb.AddForce(force, ForceMode.Impulse);
+      rb.AddTorque(Random.insideUnitSphere * spawnTorque, ForceMode.Impulse);
     }
 
     RegisterNoCollisionWithOtherSpawnedFish(newFish);
-    // newFish.gameObject.AddComponent<FishLife>();
-    // Destroy(newFish, 5f);
   }
 
   void RegisterNoCollisionWithOtherSpawnedFish(FishCompetitor newFish)
@@ -216,6 +239,71 @@ public class FishSpawner : MonoBehaviour
       {
         spawnedFishColliders.RemoveAt(i);
       }
+    }
+  }
+}
+
+public class SlicingFishMarker : MonoBehaviour
+{
+  private bool registered;
+
+  public static int ActiveCount { get; private set; }
+
+  public static SlicingFishMarker EnsureOn(GameObject fishObject, float lifetimeSeconds)
+  {
+    SlicingFishMarker marker = fishObject.GetComponent<SlicingFishMarker>();
+    if (marker == null)
+    {
+      marker = fishObject.AddComponent<SlicingFishMarker>();
+    }
+
+    marker.Arm(lifetimeSeconds);
+    return marker;
+  }
+
+  public static bool IsSlicingFish(Collider collider)
+  {
+    if (collider == null)
+    {
+      return false;
+    }
+
+    if (collider.GetComponentInParent<SlicingFishMarker>() != null)
+    {
+      return true;
+    }
+
+    Rigidbody attachedBody = collider.attachedRigidbody;
+    return attachedBody != null && attachedBody.GetComponent<SlicingFishMarker>() != null;
+  }
+
+  private void OnEnable()
+  {
+    if (registered)
+    {
+      return;
+    }
+
+    registered = true;
+    ActiveCount++;
+  }
+
+  private void OnDisable()
+  {
+    if (!registered)
+    {
+      return;
+    }
+
+    registered = false;
+    ActiveCount = Mathf.Max(0, ActiveCount - 1);
+  }
+
+  private void Arm(float lifetimeSeconds)
+  {
+    if (lifetimeSeconds > 0f)
+    {
+      Destroy(gameObject, lifetimeSeconds);
     }
   }
 }

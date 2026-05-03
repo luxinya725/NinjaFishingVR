@@ -48,11 +48,17 @@ MonoBehaviour:
   fishPool: []
   useFishRaceManagerPool: 1
   fishPrefab: {fileID: 5941459253774520257, guid: 0398a108e67c9d64eba962d78f42ea38, type: 3}
-  minInterval: 0.5
-  maxInterval: 1
-  minSpawnCount: 2
-  maxSpawnCount: 3
-  upForce: 4
-  sideForce: 2
+  minInterval: 0.85
+  maxInterval: 1.35
+  minSpawnCount: 1
+  maxSpawnCount: 2
+  spawnImmediatelyOnStart: 1
+  upForce: 4.75
+  sideForce: 1.15
+  forwardForce: 1.75
+  upwardForceVariance: 0.45
+  spawnPositionJitterRadius: 0.12
+  spawnTorque: 1.25
   slicingTargetScale: {x: 1, y: 1, z: 1}
+  spawnedFishLifetime: 7.5
   isRunning: 0

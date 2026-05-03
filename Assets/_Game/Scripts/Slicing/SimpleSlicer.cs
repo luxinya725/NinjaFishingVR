@@ -22,6 +22,7 @@ public class SimpleSlicer : MonoBehaviour
       
       Destroy(rootObject);
       HapticManager.Instance.Play(HapticManager.HapticType.Slice, "right");
+      TutorialManager.NotifyFishSliced();
       // Debug.Log("Sliced!");
     }
   }
