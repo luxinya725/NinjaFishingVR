@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6244043777627516477}
   - component: {fileID: 4227921435634726111}
   - component: {fileID: 771270770473133108}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: CollectionCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 6607987118175419013}
   - component: {fileID: 7277546341884768287}
   - component: {fileID: 1971016063245894501}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: DetectionCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -314,9 +314,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6876218604132128480, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3147137642222533478, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
       propertyPath: m_Name
       value: FreezerWithAnimationF9
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1385931336996836243, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015691097394752414, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8609347540540017556, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9137591913491534708, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

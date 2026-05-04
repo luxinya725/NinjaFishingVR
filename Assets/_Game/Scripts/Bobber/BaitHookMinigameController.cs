@@ -365,20 +365,6 @@ public class BaitHookMinigameController : MonoBehaviour
     {
         activeHookTargetCircle = null;
         return;
-
-        if (hookTargetCircle != null)
-        {
-            return;
-        }
-
-        Transform discoveredRing = FindBestChildRingTransform();
-        if (discoveredRing == null)
-        {
-            return;
-        }
-
-        hookTargetCircle = discoveredRing;
-        // Debug.Log($"Auto-assigned hookTargetCircle to scene ring '{discoveredRing.name}'.");
     }
 
     private Transform FindBestChildRingTransform()

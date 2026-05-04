@@ -24,14 +24,11 @@ public class CoolerDetect : MonoBehaviour
         bool fishNearby = false;
         for (int i = 0; i < count; i++)
         {
-            if (hitBuffer[i].CompareTag("Fish"))
+            Collider hit = hitBuffer[i];
+            if (hit != null && hit.CompareTag("Fish") && !SlicingFishMarker.IsSlicingFish(hit))
             {
-                FishCatch fish = hitBuffer[i].GetComponentInParent<FishCatch>();
-                // if (!fish.HasOwnerBait)
-                // {
                 fishNearby = true;
                 break;
-                // }
             }
         }
 

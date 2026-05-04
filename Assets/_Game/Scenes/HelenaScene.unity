@@ -4776,8 +4776,8 @@ MonoBehaviour:
   m_MaxDistanceAllowed: 1.5
   m_TimeUntilThresholdReachesMaxDistance: 3
   m_RotationFollowMode: 2
-  m_MinAngleAllowed: 45
-  m_MaxAngleAllowed: 60
+  m_MinAngleAllowed: 60
+  m_MaxAngleAllowed: 90
   m_TimeUntilThresholdReachesMaxAngle: 3
 --- !u!1 &1265633380
 GameObject:
@@ -5670,15 +5670,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6150965638078477580, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 437.884
+      value: 437.333
       objectReference: {fileID: 0}
     - target: {fileID: 6150965638078477580, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 30.144
+      value: 29.307
       objectReference: {fileID: 0}
     - target: {fileID: 6150965638078477580, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 509.328
+      value: 506.743
       objectReference: {fileID: 0}
     - target: {fileID: 6150965638078477580, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5710,7 +5710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: upForce
-      value: 4
+      value: 4.75
       objectReference: {fileID: 0}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: isRunning
@@ -5722,7 +5722,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: sideForce
-      value: 2
+      value: 1.15
       objectReference: {fileID: 0}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: fishPrefab
@@ -5730,15 +5730,15 @@ PrefabInstance:
       objectReference: {fileID: 5941459253774520257, guid: 0398a108e67c9d64eba962d78f42ea38, type: 3}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: maxInterval
-      value: 1
+      value: 1.35
       objectReference: {fileID: 0}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: minInterval
-      value: 0.5
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: minSpawnCount
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6958466945273944778, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: fishRaceManager

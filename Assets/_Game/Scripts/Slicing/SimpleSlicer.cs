@@ -19,9 +19,12 @@ public class SimpleSlicer : MonoBehaviour
 
       SpawnHalf(spawnPos, spawnRot, Vector3.left);
       SpawnHalf(spawnPos, spawnRot, Vector3.right);
+
+      ConvertFishToSushiIngredient(rootObject);
       
       Destroy(rootObject);
       HapticManager.Instance.Play(HapticManager.HapticType.Slice, "right");
+      TutorialManager.NotifyFishSliced();
       // Debug.Log("Sliced!");
     }
   }
@@ -38,5 +41,34 @@ public class SimpleSlicer : MonoBehaviour
     }
 
     Destroy(half, 3f);
+  }
+
+  void ConvertFishToSushiIngredient(GameObject rootObject)
+  {
+    if (Inventory.storage == null)
+    {
+      return;
+    }
+
+    SlicingFishMarker slicingMarker = rootObject.GetComponent<SlicingFishMarker>();
+    FishCompetitor fish = slicingMarker != null
+      ? slicingMarker.SourceFish
+      : rootObject.GetComponentInChildren<FishCompetitor>();
+
+    if (fish == null)
+    {
+      return;
+    }
+
+    if (slicingMarker != null)
+    {
+      slicingMarker.ConsumeForSlicing();
+    }
+    else
+    {
+      Inventory.storage.RemoveFishRaw(fish);
+    }
+
+    Inventory.storage.AddFishSushiIngredient(fish);
   }
 }
