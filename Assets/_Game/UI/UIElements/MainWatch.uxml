@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Game/UI/UIElements/styles/ExampleButton.uss?fileID=7433441132597879392&amp;guid=2e00c3d42cc10dc41b66507748c011f0&amp;type=3#ExampleButton"/>
+    <ui:VisualElement style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_Game/UI/popup_empty.png?fileID=2800000&amp;guid=02ea866b95a45f54cb2a61aef37a0b23&amp;type=3#popup_empty&quot;);">
+        <ui:Label text="HELLO THERE" style="-unity-text-align: middle-center; height: 77px; width: 461px;"/>
+        <ui:VisualElement style="flex-grow: 1;">
+            <ui:Button text="Collection Book" class="ExampleButton" style="height: 67px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
