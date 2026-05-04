@@ -1,19 +1,9 @@
 fileFormatVersion: 2
-guid: 7909d94a23dd70b45aae24688c8dae36
+guid: d5edb00414a724b4a86da96ce17b5b25
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material #3
-    second: {fileID: 2100000, guid: 593a035f38709a24597239ad860609a9, type: 2}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: UVFishTexture3
-    second: {fileID: 2800000, guid: d5b50d1365426af498b0e4f85315da35, type: 3}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -41,11 +31,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Armature|Armature|Take 001|BaseLayer
-      takeName: Armature|Armature|Take 001|BaseLayer
-      internalID: 5862543501114407046
+      name: Armature|Armature|Armature|Armature|Take 001|BaseLayer
+      takeName: Armature|Armature|Armature|Armature|Take 001|BaseLayer
+      internalID: 3217440353842357523
       firstFrame: 0
-      lastFrame: 30
+      lastFrame: 57
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
