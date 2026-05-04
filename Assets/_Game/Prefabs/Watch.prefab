@@ -43,6 +43,7 @@ GameObject:
   m_Component:
   - component: {fileID: 536040357979014838}
   - component: {fileID: 5299019322159501915}
+  - component: {fileID: 7194623276153818064}
   - component: {fileID: 8622384590840007134}
   - component: {fileID: 389387014716819942}
   - component: {fileID: 2161515727350526634}
@@ -91,6 +92,21 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &7194623276153818064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6156939546549861015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42b18d4d13f6434da94f5dd2d38af2f1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WatchHomeCarousel
+  uiDocument: {fileID: 5299019322159501915}
+  startFocusedIndex: 0
+  wrapNavigation: 1
 --- !u!114 &8622384590840007134
 MonoBehaviour:
   m_ObjectHideFlags: 0

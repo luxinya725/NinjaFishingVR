@@ -1,9 +1,47 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/_Game/UI/UIElements/styles/ExampleButton.uss?fileID=7433441132597879392&amp;guid=2e00c3d42cc10dc41b66507748c011f0&amp;type=3#ExampleButton"/>
-    <ui:VisualElement style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_Game/UI/popup_empty.png?fileID=2800000&amp;guid=02ea866b95a45f54cb2a61aef37a0b23&amp;type=3#popup_empty&quot;);">
-        <ui:Label text="HELLO THERE" style="-unity-text-align: middle-center; height: 77px; width: 461px;"/>
-        <ui:VisualElement style="flex-grow: 1;">
-            <ui:Button text="Collection Book" class="ExampleButton" style="height: 67px;"/>
+    <ui:VisualElement name="watch-home-root" class="watch-home-root">
+        <ui:VisualElement class="watch-glass">
+            <ui:VisualElement class="watch-status-bar">
+                <ui:Label name="watch-time-label" text="19:02" class="watch-time-label"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="watch-home-header">
+                <ui:Label name="watch-focused-app-label" text="Collection Book" class="watch-focused-app"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="xmb-stage">
+                <ui:VisualElement name="app-carousel" class="app-carousel">
+                    <ui:Button name="app-card-collection-book" tooltip="Collection Book" class="app-card app-card-focus" style="display: flex;">
+                        <ui:Label text="CB" class="app-card-icon app-card-icon-book"/>
+                        <ui:Label text="Collection Book" class="app-card-title"/>
+                        <ui:Label text="Fish codex" class="app-card-subtitle"/>
+                    </ui:Button>
+                    <ui:Button name="app-card-sushi-recipes" tooltip="Sushi Recipes" class="app-card app-card-right-one">
+                        <ui:Label text="SR" class="app-card-icon app-card-icon-sushi"/>
+                        <ui:Label text="Sushi Recipes" class="app-card-title"/>
+                        <ui:Label text="Kitchen log" class="app-card-subtitle"/>
+                    </ui:Button>
+                    <ui:Button name="app-card-equipment" tooltip="Equipment" class="app-card app-card-right-two">
+                        <ui:Label text="EQ" class="app-card-icon app-card-icon-equipment"/>
+                        <ui:Label text="Equipment" class="app-card-title"/>
+                        <ui:Label text="Loadout" class="app-card-subtitle"/>
+                    </ui:Button>
+                    <ui:Button name="app-card-settings" tooltip="Settings" class="app-card app-card-hidden">
+                        <ui:Label text="ST" class="app-card-icon app-card-icon-settings"/>
+                        <ui:Label text="Settings" class="app-card-title"/>
+                        <ui:Label text="System" class="app-card-subtitle"/>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="carousel-dots">
+                <ui:VisualElement name="carousel-dot-0" class="carousel-dot carousel-dot-active"/>
+                <ui:VisualElement name="carousel-dot-1" class="carousel-dot"/>
+                <ui:VisualElement name="carousel-dot-2" class="carousel-dot"/>
+                <ui:VisualElement name="carousel-dot-3" class="carousel-dot"/>
+                <ui:VisualElement name="carousel-dot-4" class="carousel-dot"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="watch-footer">
+                <ui:Label name="watch-action-label" text="Select an app" class="watch-action-label"/>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
