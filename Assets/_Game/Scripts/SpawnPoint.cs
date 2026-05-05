@@ -3,15 +3,16 @@ using Unity.XR.CoreUtils;
 
 public class SpawnPoint : MonoBehaviour
 {
-    public XROrigin xrOrigin;
-    public Transform spawnPoint;
+    // public XROrigin xrOrigin;
+    // public Transform spawnPoint;
 
-    [Header("Spawn Settings")]
-    public bool matchHeight = true;
+    // [Header("Spawn Settings")]
+    // public bool matchHeight = true;
 
     void Start()
     {
-        Vector3 targetPos = spawnPoint.position;
+        XROrigin xrOrigin = GetComponent<XROrigin>();
+        Vector3 targetPos = transform.position;
 
         // If height should NOT change, keep current XR Origin Y
         // if (!matchHeight)
@@ -21,8 +22,8 @@ public class SpawnPoint : MonoBehaviour
 
         xrOrigin.MoveCameraToWorldLocation(targetPos);
         xrOrigin.MatchOriginUpCameraForward(
-            spawnPoint.up,
-            spawnPoint.forward
+            transform.up,
+            transform.forward
         );
     }
 }
