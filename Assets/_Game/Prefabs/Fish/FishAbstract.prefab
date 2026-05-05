@@ -94,6 +94,12 @@ MonoBehaviour:
   chaseTurnSpeedDegrees: 280
   disengageTurnSpeedDegrees: 360
   biteTurnSpeedDegrees: 280
+  collisionVelocityThreshold: 0.6
+  audioBump:
+    clip: {fileID: 8300000, guid: 74a3d3880a60f4e58b7a59188464e478, type: 3}
+    volume: 0.209
+    loop: 0
+    initialized: 0
 --- !u!114 &6702486904264278084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251,8 +257,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   hueShiftRange: 0.05
-  baseScale: 1
-  scaleVariance: 0.2
+  thickVariance: 0.2
+  lengthVariance: 0.2
 --- !u!1 &6962245616164724814
 GameObject:
   m_ObjectHideFlags: 0
