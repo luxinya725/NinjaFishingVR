@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class CollectionBook : MonoBehaviour {
 
@@ -27,10 +25,36 @@ public class CollectionBook : MonoBehaviour {
 
     }
 
+    public readonly struct EntrySnapshot {
+        public EntrySnapshot(
+            string name,
+            int totalNumberReeledIn,
+            int rarity,
+            float sizeAverage,
+            float biggestCaught,
+            string lore
+        ) {
+            Name = name;
+            TotalNumberReeledIn = totalNumberReeledIn;
+            Rarity = rarity;
+            SizeAverage = sizeAverage;
+            BiggestCaught = biggestCaught;
+            Lore = lore;
+        }
+
+        public string Name { get; }
+        public int TotalNumberReeledIn { get; }
+        public int Rarity { get; }
+        public float SizeAverage { get; }
+        public float BiggestCaught { get; }
+        public string Lore { get; }
+        public bool IsCaught => TotalNumberReeledIn > 0;
+    }
+
     // Wrapper class to read the JSON file
     [Serializable]
     private class Entries {
-        public List<SingleEntry> fishList;
+        public List<SingleEntry> fishList = new();
     }
     
     public static CollectionBook book;
@@ -96,5 +120,46 @@ public class CollectionBook : MonoBehaviour {
         }
 
         return $"{lookup[name].name}: {lookup[name].totalNumberReeledIn}";
+    }
+
+    public IReadOnlyList<EntrySnapshot> GetEntries()
+    {
+        List<EntrySnapshot> snapshots = new();
+
+        if (entries?.fishList == null)
+        {
+            return snapshots;
+        }
+
+        foreach (var entry in entries.fishList)
+        {
+            snapshots.Add(CreateSnapshot(entry));
+        }
+
+        return snapshots;
+    }
+
+    public bool TryGetEntry(string name, out EntrySnapshot entry)
+    {
+        if (!lookup.TryGetValue(name, out var storedEntry))
+        {
+            entry = default;
+            return false;
+        }
+
+        entry = CreateSnapshot(storedEntry);
+        return true;
+    }
+
+    private EntrySnapshot CreateSnapshot(SingleEntry entry)
+    {
+        return new EntrySnapshot(
+            entry?.name ?? string.Empty,
+            entry?.totalNumberReeledIn ?? 0,
+            entry?.rarity ?? 0,
+            entry?.sizeAverage ?? 0f,
+            entry?.biggestCaught ?? 0f,
+            entry?.lore ?? string.Empty
+        );
     }
 }

@@ -47,6 +47,7 @@ GameObject:
   - component: {fileID: 8622384590840007134}
   - component: {fileID: 389387014716819942}
   - component: {fileID: 2161515727350526634}
+  - component: {fileID: 5802317592238438179}
   m_Layer: 0
   m_Name: Hologram
   m_TagString: Untagged
@@ -87,11 +88,11 @@ MonoBehaviour:
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 462
-  m_WorldSpaceHeight: 387
+  m_WorldSpaceWidth: 650
+  m_WorldSpaceHeight: 450
   m_PivotReferenceSize: 0
   m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
+  m_WorldSpaceCollider: {fileID: 2161515727350526634}
 --- !u!114 &7194623276153818064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,8 +106,95 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WatchHomeCarousel
   uiDocument: {fileID: 5299019322159501915}
+  collectionBook: {fileID: 0}
+  inventory: {fileID: 0}
   startFocusedIndex: 0
   wrapNavigation: 1
+  apps:
+  - id: collection-book
+    title: Collection Book
+    subtitle: Fish codex
+    actionText: Open the fish codex
+    iconText: CB
+    iconClass: app-card-icon-book
+    iconTexture: {fileID: 0}
+    iconSprite: {fileID: 0}
+    screenAsset: {fileID: 9197481963319205126, guid: 8f031b18214a48eeb2d88f4fb5aaa656, type: 3}
+    screenRootName: collection-book-screen
+    kind: 1
+  - id: sushi-recipes
+    title: Sushi Recipes
+    subtitle: Kitchen log
+    actionText: Open the kitchen log
+    iconText: SR
+    iconClass: app-card-icon-sushi
+    iconTexture: {fileID: 0}
+    iconSprite: {fileID: 0}
+    screenAsset: {fileID: 9197481963319205126, guid: 67eae83800a24353b80e04b80f0abc41, type: 3}
+    screenRootName: watch-generic-app-screen
+    kind: 0
+  - id: equipment
+    title: Equipment
+    subtitle: Loadout
+    actionText: Open loadout
+    iconText: EQ
+    iconClass: app-card-icon-equipment
+    iconTexture: {fileID: 0}
+    iconSprite: {fileID: 0}
+    screenAsset: {fileID: 9197481963319205126, guid: 67eae83800a24353b80e04b80f0abc41, type: 3}
+    screenRootName: watch-generic-app-screen
+    kind: 0
+  - id: settings
+    title: Settings
+    subtitle: System
+    actionText: Open system settings
+    iconText: ST
+    iconClass: app-card-icon-settings
+    iconTexture: {fileID: 0}
+    iconSprite: {fileID: 0}
+    screenAsset: {fileID: 9197481963319205126, guid: 67eae83800a24353b80e04b80f0abc41, type: 3}
+    screenRootName: watch-generic-app-screen
+    kind: 0
+  - id: map
+    title: Map
+    subtitle: Waters
+    actionText: Open fishing waters
+    iconText: MP
+    iconClass: app-card-icon-map
+    iconTexture: {fileID: 0}
+    iconSprite: {fileID: 0}
+    screenAsset: {fileID: 9197481963319205126, guid: 67eae83800a24353b80e04b80f0abc41, type: 3}
+    screenRootName: watch-generic-app-screen
+    kind: 0
+  collectionFishCodexScreenAsset: {fileID: 9197481963319205126, guid: 823818275c004bfda5a4c3cedce3c5f4, type: 3}
+  collectionFishCodexScreenRootName: fish-codex-screen
+  fishIcons:
+  - fishName: Bass
+    caughtIcon: {fileID: 2800000, guid: 57da70f0ffa4b774eb9fd5dc6ed22a63, type: 3}
+    caughtSprite: {fileID: 0}
+    lockedIcon: {fileID: 2800000, guid: 7a0a87d911dba4a43b1b0a6e1b5a639a, type: 3}
+    lockedSprite: {fileID: 0}
+  - fishName: Neon Tetra
+    caughtIcon: {fileID: 2800000, guid: 5f112cd2435ff644a9b355937286a93c, type: 3}
+    caughtSprite: {fileID: 0}
+    lockedIcon: {fileID: 2800000, guid: 1ada144f967c5a145b6bf362016f1b6e, type: 3}
+    lockedSprite: {fileID: 0}
+  - fishName: Pufferfish
+    caughtIcon: {fileID: 2800000, guid: 01228feaf87f50543a6327cef277f8c8, type: 3}
+    caughtSprite: {fileID: 0}
+    lockedIcon: {fileID: 2800000, guid: 58b56e737bbfcb340bf8c56b3baef04d, type: 3}
+    lockedSprite: {fileID: 0}
+  - fishName: Shark
+    caughtIcon: {fileID: 2800000, guid: 6c6256fded10bc142afbefcf33462266, type: 3}
+    caughtSprite: {fileID: 0}
+    lockedIcon: {fileID: 2800000, guid: d46c62892ba8d1e47a0ce322474daadd, type: 3}
+    lockedSprite: {fileID: 0}
+  - fishName: Whale
+    caughtIcon: {fileID: 2800000, guid: 5c9065257090eed41b79631ec92017a8, type: 3}
+    caughtSprite: {fileID: 0}
+    lockedIcon: {fileID: 2800000, guid: cbbd03ae92df6184cba1873fa5575e66, type: 3}
+    lockedSprite: {fileID: 0}
+  allowCollectionBookFallbackToCatchLog: 1
 --- !u!114 &8622384590840007134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,8 +310,24 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 4.63, y: 3.8700004, z: 0.00000033832615}
+  m_Size: {x: 6.5, y: 4.5, z: 0.01}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5802317592238438179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6156939546549861015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5e4adbde1ba477c91419f5610470e22, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WatchWorldSpaceColliderSync
+  uiDocument: {fileID: 5299019322159501915}
+  panelCollider: {fileID: 2161515727350526634}
+  pixelsPerWorldUnit: 100
+  colliderDepth: 0.01
 --- !u!1001 &532921659300552256
 PrefabInstance:
   m_ObjectHideFlags: 0

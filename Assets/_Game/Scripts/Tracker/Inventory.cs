@@ -97,9 +97,34 @@ public class Inventory : MonoBehaviour {
         return lookup.ContainsKey(fish.fishName) ? lookup[fish.fishName].amountRaw : 0;
     }
 
+    public int GetAmountRaw(string fishName)
+    {
+        if (string.IsNullOrEmpty(fishName))
+        {
+            return 0;
+        }
+
+        return lookup.ContainsKey(fishName) ? lookup[fishName].amountRaw : 0;
+    }
+
     public int GetAmountSushiIngredient(FishCompetitor fish)
     {
         return lookup.ContainsKey(fish.fishName) ? lookup[fish.fishName].amountSushiIngredient : 0;
+    }
+
+    public int GetAmountSushiIngredient(string fishName)
+    {
+        if (string.IsNullOrEmpty(fishName))
+        {
+            return 0;
+        }
+
+        return lookup.ContainsKey(fishName) ? lookup[fishName].amountSushiIngredient : 0;
+    }
+
+    public bool HasFish(string fishName)
+    {
+        return GetAmountRaw(fishName) > 0 || GetAmountSushiIngredient(fishName) > 0;
     }
 
     public List<FishCompetitor> GetAvailableRawFish()
