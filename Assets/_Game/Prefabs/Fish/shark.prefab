@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SharkV2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d6f2bd25faea8b74fb937defed32621d, type: 3}
+      propertyPath: m_TagString
+      value: Fish
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -117,7 +121,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_Name
-      value: Shark
+      value: shark
       objectReference: {fileID: 0}
     - target: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_TagString

@@ -185,6 +185,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SwimmingOrangePeelAngelFishV2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d5edb00414a724b4a86da96ce17b5b25, type: 3}
+      propertyPath: m_TagString
+      value: Fish
+      objectReference: {fileID: 0}
     - target: {fileID: 5106100113720459132, guid: d5edb00414a724b4a86da96ce17b5b25, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
