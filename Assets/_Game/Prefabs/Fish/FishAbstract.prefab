@@ -94,10 +94,11 @@ MonoBehaviour:
   chaseTurnSpeedDegrees: 280
   disengageTurnSpeedDegrees: 360
   biteTurnSpeedDegrees: 280
-  collisionVelocityThreshold: 0.6
+  bumpMinSpeed: 0
+  bumpMaxSpeed: 4
   audioBump:
     clip: {fileID: 8300000, guid: 74a3d3880a60f4e58b7a59188464e478, type: 3}
-    volume: 0.209
+    volume: 0.15
     loop: 0
     initialized: 0
 --- !u!114 &6702486904264278084

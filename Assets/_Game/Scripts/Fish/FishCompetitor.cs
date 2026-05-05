@@ -1,8 +1,8 @@
 // using UnityEditor.ShortcutManagement;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
-[RequireComponent(typeof(Rigidbody))]
 
+[RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(XRGrabInteractable))]
 public class FishCompetitor : MonoBehaviour
 {
@@ -63,30 +63,27 @@ public class FishCompetitor : MonoBehaviour
     public float SpawnWeight => spawnWeight;
     public FishState CurrentState => currentState;
 
-    [SerializeField] private float collisionVelocityThreshold = 0.6f;       
-    [SerializeField] private SoundDefinition audioBump;       
+    [SerializeField] private float bumpMinSpeed = 0.1f;
+    [SerializeField] private float bumpMaxSpeed = 0.6f;
+    [SerializeField] private SoundDefinition audioBump;
 
+
+    public void Awake()
+    {
+        grabInteractable = GetComponent<XRGrabInteractable>();
+        fishRigidbody = GetComponent<Rigidbody>();
+    }
 
     public void InitializeIdle(FishRaceManager fishRaceManager)
     {
-        grabInteractable = GetComponent<XRGrabInteractable>();
         grabInteractable.enabled = false;
-
         this.fishRaceManager = fishRaceManager;
+
         currentState = FishState.Idle;
-
-        // Setup Rigidbody for swimming (no gravity, kinematic movement)
-        fishRigidbody = GetComponent<Rigidbody>();
-        if (fishRigidbody == null)
-        {
-            fishRigidbody = gameObject.AddComponent<Rigidbody>();
-        }
-
         fishRigidbody.useGravity = false;
         fishRigidbody.isKinematic = true;
 
         RefreshSurfaceTopOffset();
-
         PickNewWanderTarget();
     }
 
@@ -449,11 +446,6 @@ public class FishCompetitor : MonoBehaviour
 
     private void MoveToPosition(Vector3 nextPos)
     {
-        // if (fishRigidbody != null)
-        // {
-        //     fishRigidbody.MovePosition(nextPos);
-        //     return;
-        // }
         transform.position = nextPos;
     }
 
@@ -526,11 +518,6 @@ public class FishCompetitor : MonoBehaviour
     {
         targetBait = null;
         currentState = FishState.Caught;
-
-        if (fishRigidbody == null)
-        {
-            fishRigidbody = GetComponent<Rigidbody>();
-        }
         fishRigidbody.useGravity = true;
         fishRigidbody.isKinematic = false;
     }
@@ -545,14 +532,8 @@ public class FishCompetitor : MonoBehaviour
     {
         targetBait = null;
         currentState = FishState.Idle;
-
-        if (fishRigidbody == null) { fishRigidbody = GetComponent<Rigidbody>(); }
-
-        if (fishRigidbody != null)
-        {
-            fishRigidbody.useGravity = false;
-            fishRigidbody.isKinematic = true;
-        }
+        fishRigidbody.useGravity = false;
+        fishRigidbody.isKinematic = true;
         PickNewWanderTarget();
     }
 
@@ -578,14 +559,11 @@ public class FishCompetitor : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.layer != 3) return; // 3 = Ground layer
+        // if (collision.gameObject.layer != 3) return; // 3 = Ground layer
 
         Debug.Log($"[FishCatch] Collision check. Current rigid body speed is: {fishRigidbody.linearVelocity.magnitude}");
-        if (fishRigidbody.linearVelocity.magnitude > collisionVelocityThreshold)
-        {
-            OneShotAudioManager.instance.PlayClip(audioBump, transform.position);
-        }
-
+        float volumeFactor = Mathf.InverseLerp(bumpMinSpeed, bumpMaxSpeed, fishRigidbody.linearVelocity.magnitude);
+        OneShotAudioManager.instance.PlayClip(audioBump, transform.position, volumeFactor);
         // Consider adding a cool down to this audio with an OnCollisionExit...
     }
 }
