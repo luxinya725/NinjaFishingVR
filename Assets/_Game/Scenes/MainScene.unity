@@ -664,7 +664,10 @@ MonoBehaviour:
   - fish: {fileID: 3127488441881185072, guid: b3dd8971a047cdd468e42b4b122dd1d0, type: 3}
     amountRaw: 0
     amountSushiIngredient: 0
-  - fish: {fileID: -4994385312240608617, guid: 6140a9b2b8a34e9439a39f465c726c6d, type: 3}
+  - fish: {fileID: 5697702910283139936, guid: 55dd66206901e0042b112bc11b17e4ef, type: 3}
+    amountRaw: 0
+    amountSushiIngredient: 0
+  - fish: {fileID: 8231052789526780716, guid: b35c3df8dc7383c45914c55964efed7c, type: 3}
     amountRaw: 0
     amountSushiIngredient: 0
 --- !u!4 &433521242

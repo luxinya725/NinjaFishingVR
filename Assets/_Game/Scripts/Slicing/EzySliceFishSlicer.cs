@@ -28,6 +28,7 @@ public class EzySliceFishSlicer : MonoBehaviour
 
   private readonly float minSliceSoundSpeed = 4f;
   [SerializeField] private AudioVariation swooshAudio;
+  [SerializeField] private AudioVariation splatAudio;
 
   private void Start()
   {
@@ -159,6 +160,7 @@ public class EzySliceFishSlicer : MonoBehaviour
       Inventory.storage.AddFishSushiIngredient(fish);
     }
 
+    OneShotAudioManager.instance.PlayVariation(splatAudio, transform.position);
     TutorialManager.NotifyFishSliced();
 
     Destroy(rootObject);
