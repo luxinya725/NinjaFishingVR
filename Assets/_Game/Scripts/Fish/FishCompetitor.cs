@@ -306,7 +306,6 @@ public class FishCompetitor : MonoBehaviour
 
         if (canAttemptBite)
         {
-            HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Bite, "right"); // TODO: Get the fishing rod hand and play that
             biteAttemptTimer = 0f;
             bool forceHook = (maxFailedBiteAttemptsBeforeAutoHook > 0 && failedBiteAttempts >= maxFailedBiteAttemptsBeforeAutoHook)
                 || (maxBiteTimeBeforeAutoHook > 0f && biteStateElapsed >= maxBiteTimeBeforeAutoHook);
@@ -317,10 +316,12 @@ public class FishCompetitor : MonoBehaviour
                 OnHooked();
                 targetBait.DeclareWinner(this);
                 // Debug.Log("Fish hooked. Starting hook minigame.");
+                HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Hooked, "right"); // TODO: Get the fishing rod hand and play that
                 return;
             }
             else
             {
+                HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Bite, "right"); // TODO: Get the fishing rod hand and play that
                 failedBiteAttempts++;
                 // Debug.Log("failed bite, backing off");
                 currentState = FishState.BiteFail;
