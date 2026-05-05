@@ -71,6 +71,7 @@ public class BaitHookMinigameController : MonoBehaviour
     [SerializeField] private float circleTurnSpeedDegrees = 180f;
 
     [SerializeField] private SoundDefinition audioBeginMinigame;
+    [SerializeField] private SoundDefinition audioFishCaught;
 
     private bool hookMinigameActive = false;
     private bool fishWasCaught = false;
@@ -318,6 +319,7 @@ public class BaitHookMinigameController : MonoBehaviour
         if (hookProgress >= 1f)
         {
             fishWasCaught = true;
+            OneShotAudioManager.instance.PlayClip(audioFishCaught, transform.position);
             CollectionBook.book.UpdateEntry(fish.fishName, fish.transform.localScale);
             Debug.Log($"{fish.fishName} caught!!!");
             Debug.Log($"{CollectionBook.book.GetEntry(fish.fishName)}");

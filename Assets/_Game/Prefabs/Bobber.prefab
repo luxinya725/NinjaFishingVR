@@ -244,6 +244,11 @@ MonoBehaviour:
     volume: 0.207
     loop: 0
     initialized: 0
+  audioFishCaught:
+    clip: {fileID: 8300000, guid: 21745f36f431240b593ec959d3f95fec, type: 3}
+    volume: 0.25
+    loop: 0
+    initialized: 0
 --- !u!1 &6998210816571869618
 GameObject:
   m_ObjectHideFlags: 0
