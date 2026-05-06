@@ -61,6 +61,7 @@ public class FishCompetitor : MonoBehaviour
     public float DespawnProbability => despawnProbability;
     public float SwimSpeed => swimSpeed * 0.2f;
     public float SpawnWeight => spawnWeight;
+    public bool IsSliceable => currentState == FishState.Caught;
     public FishState CurrentState => currentState;
 
     [SerializeField] private float bumpMinSpeed = 0.1f;
@@ -560,10 +561,20 @@ public class FishCompetitor : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         // if (collision.gameObject.layer != 3) return; // 3 = Ground layer
-
-        Debug.Log($"[FishCatch] Collision check. Current rigid body speed is: {fishRigidbody.linearVelocity.magnitude}");
+        // Debug.Log($"[FishCatch] Collision check. Current rigid body speed is: {fishRigidbody.linearVelocity.magnitude}");
         float volumeFactor = Mathf.InverseLerp(bumpMinSpeed, bumpMaxSpeed, fishRigidbody.linearVelocity.magnitude);
         OneShotAudioManager.instance.PlayClip(audioBump, transform.position, volumeFactor);
         // Consider adding a cool down to this audio with an OnCollisionExit...
+    }
+
+    public void Slice()
+    {
+        fishRaceManager?.TryRemoveFish(this);
+        FishCatch fishCatch = GetComponent<FishCatch>();
+        if (fishCatch.HasOwnerBait)
+        {
+            fishCatch.OwnerBait.ReleaseCaughtFish();
+        }
+        Destroy(gameObject);
     }
 }

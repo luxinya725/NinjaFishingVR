@@ -199,6 +199,10 @@ PrefabInstance:
       propertyPath: fishName
       value: GoldFish
       objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: spawnWeight
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

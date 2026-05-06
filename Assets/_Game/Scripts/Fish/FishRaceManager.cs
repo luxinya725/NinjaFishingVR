@@ -213,4 +213,12 @@ public class FishRaceManager : MonoBehaviour
     {
         environmentSuspended = suspended;
     }
+
+    public void TryRemoveFish(FishCompetitor fish)
+    {
+        if (fish != null && allActiveFish.Contains(fish))
+        {
+            allActiveFish.Remove(fish);
+        }
+    }
 }

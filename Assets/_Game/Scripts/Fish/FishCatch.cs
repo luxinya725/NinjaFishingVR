@@ -18,6 +18,7 @@ public class FishCatch : MonoBehaviour
     [SerializeField] private float velocityExcessBudget = 2.0f;        // seconds worth of budget
 
     public bool HasOwnerBait => ownerBait != null;
+    public Bait OwnerBait => ownerBait;
     private float accumulatedVelocityExcess;
 
     private void Awake()
