@@ -78,11 +78,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishCompetitor
   fishName: AbstractFish
-  spawnWeight: 50
+  spawnWeight: 20
   swimSpeed: 3
-  biteSpeed: 6
+  biteSpeed: 4.5
   despawnProbability: 10
-  biteProbability: 0.2
+  biteProbability: 0.3
   minigameDifficulty: 0
   currentState: 0
   biteDetectionRadius: 0.45

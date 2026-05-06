@@ -46,8 +46,9 @@ public class RodLogic : MonoBehaviour
     private Vector3 rodTipVelocity;
 
     private XRGrabInteractable grabInteractable;
+    public XRGrabInteractable GrabInteractable => grabInteractable;
 
-    private bool isDisabled => !grabInteractable.isSelected;
+    private bool IsDisabled => !grabInteractable.isSelected;
 
     public Vector3 RodTipPosition => rodTip != null ? rodTip.position : transform.position;
     public Vector3 RodTipVelocity => rodTipVelocity;
@@ -55,6 +56,8 @@ public class RodLogic : MonoBehaviour
     public float LineLength => lineLength;
     public float WaterSurfaceY => WaterPlane.position.y;
     public bool IsBobberInWater => bobberBait.IsInWater;
+
+    private bool wasFishCaught;
 
     private void Awake()
     {
@@ -96,11 +99,18 @@ public class RodLogic : MonoBehaviour
 
     private void Update()
     {
-        reelReleased = (reelReleaseAction.action.IsPressed() || (reelStickAction.action.IsPressed() && IsBobberInWater)) && !bobberBait.HasCaughtFishAttached;
+        bool fishCaught = bobberBait.HasCaughtFishAttached;
+        if (fishCaught && !wasFishCaught)
+        {
+            SnapLineLengthNearCurrentDistance(0.15f);
+        }
+        wasFishCaught = fishCaught;
+
+        reelReleased = (reelReleaseAction.action.IsPressed() || (reelStickAction.action.IsPressed() && IsBobberInWater)) && !fishCaught;
 
         float reelInput = 0f;
 
-        if (retractLineAction.action.IsPressed() || bobberBait.HasCaughtFishAttached || isDisabled) { reelInput -= 1f; }
+        if (retractLineAction.action.IsPressed() || fishCaught || IsDisabled) { reelInput -= 1f; }
 
         float effectiveReelSpeed = reelSpeed;
         if (reelInput < 0f && maxLength > 0f)
@@ -113,7 +123,6 @@ public class RodLogic : MonoBehaviour
                 effectiveReelSpeed *= 1f + (lineLength * 3f / maxLength);
             }
         }
-
         lineLength += reelInput * effectiveReelSpeed * Time.deltaTime;
         lineLength = Mathf.Clamp(lineLength, minLength, maxLength);
 
@@ -131,6 +140,16 @@ public class RodLogic : MonoBehaviour
         {
             reelAudio.currentAngularVelocity = Mathf.Abs(deltaLength) / Mathf.Max(Time.deltaTime, 0.0001f);
         }
+    }
+
+    private float caughtLaunchGraceUntil;
+
+    public bool InCaughtLaunchGrace =>
+        Time.time < caughtLaunchGraceUntil;
+
+    public void StartCaughtLaunchGrace(float duration = 0.35f)
+    {
+        caughtLaunchGraceUntil = Time.time + duration;
     }
 
     private void FixedUpdate()
@@ -162,6 +181,7 @@ public class RodLogic : MonoBehaviour
 
     private void ApplyBobberSurfaceSteering()
     {
+        if (bobberBait.HasCaughtFishAttached) { return; }
         if (!IsBobberInWater) { return; }
         if (stickInput.sqrMagnitude < stickDeadzone * stickDeadzone) { return; }
 
@@ -192,5 +212,14 @@ public class RodLogic : MonoBehaviour
         currentVelocity.x = steeringVelocity.x;
         currentVelocity.z = steeringVelocity.z;
         bobber.linearVelocity = currentVelocity;
+    }
+
+    public void SnapLineLengthNearCurrentDistance(float buffer = 0.2f)
+    {
+        if (bobber == null || rodTip == null) return;
+
+        float currentDistance = Vector3.Distance(bobber.position, rodTip.position);
+        lineLength = Mathf.Clamp(currentDistance + buffer, minLength, maxLength);
+        previousLineLength = lineLength;
     }
 }

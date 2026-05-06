@@ -35,8 +35,8 @@ public class FishCatch : MonoBehaviour
         accumulatedVelocityExcess += excess * Time.deltaTime;
         accumulatedVelocityExcess = Mathf.Max(0f, accumulatedVelocityExcess);
 
-        if (accumulatedVelocityExcess >= velocityExcessBudget)
-            ownerBait.ReleaseCaughtFish();
+        // if (accumulatedVelocityExcess >= velocityExcessBudget)
+        //     ownerBait.ReleaseCaughtFish();
     }
 
     public void AttachToBobberPhysics(Transform bobberHookPoint, Bait bait)

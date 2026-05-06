@@ -139,7 +139,10 @@ public class FishCompetitor : MonoBehaviour
 
     private void WanderAroundLake()
     {
-        Vector3 toTarget = wanderTarget - transform.position;
+        Vector3 flatWanderTarget = wanderTarget;
+        flatWanderTarget.y = transform.position.y;
+
+        Vector3 toTarget = flatWanderTarget - transform.position;
 
         if (toTarget.sqrMagnitude < 1.0f * 1.0f)
         {
@@ -161,16 +164,12 @@ public class FishCompetitor : MonoBehaviour
         Vector3 toTarget = targetPosition - transform.position;
 
         if (toTarget.sqrMagnitude < 0.001f)
-        {
             return transform.position;
-        }
 
         Vector3 desiredDirection = toTarget.normalized;
 
         if (swimDirection.sqrMagnitude < 0.001f)
-        {
             swimDirection = transform.forward;
-        }
 
         swimDirection = Vector3.RotateTowards(
             swimDirection,
@@ -354,6 +353,7 @@ public class FishCompetitor : MonoBehaviour
     {
         if (!HasTargetBait())
         {
+            // OnLoseRace();
             return;
         }
 
@@ -361,6 +361,7 @@ public class FishCompetitor : MonoBehaviour
 
         if (hookMinigame == null || !hookMinigame.IsActive)
         {
+            // OnLoseRace();
             return;
         }
 
@@ -575,6 +576,7 @@ public class FishCompetitor : MonoBehaviour
         FishCatch fishCatch = GetComponent<FishCatch>();
         if (fishCatch.HasOwnerBait)
         {
+            Debug.Log("hasOwnerBait!");
             fishCatch.OwnerBait.ReleaseCaughtFish();
         }
         Destroy(gameObject);
@@ -582,15 +584,15 @@ public class FishCompetitor : MonoBehaviour
 
     public bool CanDetect()
     {
-        if (currentState != FishState.Caught) return false;
+        if (currentState != FishState.Caught && currentState != FishState.Hooked) return false;
         return true;
     }
 
     public bool CanCollect()
     {
-        if (currentState != FishState.Caught) return false;
-        // if (fishCatch.HasOwnerBait) return false;
-        if (grabInteractable.isSelected) return false;
+        if (currentState != FishState.Caught && currentState != FishState.Hooked) return false;
+        if (fishCatch.HasOwnerBait) { fishCatch.OwnerBait.ReleaseCaughtFish(); }
+        // if (grabInteractable.isSelected) return false;
         return true;
     }
 }

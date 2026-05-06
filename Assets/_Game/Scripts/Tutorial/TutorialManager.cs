@@ -18,6 +18,8 @@ public class TutorialManager : MonoBehaviour
     private const int StartSlicingStep = 7;
     private const int SliceFishStep = 8;
 
+    [SerializeField] private bool showTutorial = true;
+
     [Header("UI References")]
     [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private TMP_Text titleText;
@@ -69,6 +71,9 @@ public class TutorialManager : MonoBehaviour
 
     private void Awake()
     {
+        tutorialPanel.SetActive(showTutorial);
+        if (!showTutorial) { gameObject.SetActive(false); return; }
+
         activeTutorial = this;
 
         continueAction = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/primaryButton");

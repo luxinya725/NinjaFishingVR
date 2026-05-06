@@ -25,7 +25,6 @@ public class CoolerCollect : MonoBehaviour
         if (SlicingFishMarker.IsSlicingFish(other)) return;
 
         FishCompetitor fish = other.GetComponentInParent<FishCompetitor>();
-        if (fish.CanCollect())
-            coolerCollector.Collect(fish.gameObject);
+        if (fish != null && fish.CanCollect()) coolerCollector.Collect(fish.gameObject);
     }
 }
