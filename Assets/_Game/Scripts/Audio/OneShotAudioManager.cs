@@ -16,7 +16,7 @@ public class OneShotAudioManager : MonoBehaviour {
         }
     }
 
-    public void PlayClip(SoundDefinition sound, Vector3 position)
+    public void PlayClip(SoundDefinition sound, Vector3 position, float volumeMultiplier = 1f)
     {
         if (transform.childCount >= maxPolyphony) { return; }
         // Spawn GameObject
@@ -24,7 +24,7 @@ public class OneShotAudioManager : MonoBehaviour {
         
         // Assign the AudioClip and volume
         source.clip = sound.clip;
-        source.volume = sound.volume;
+        source.volume = sound.volume * volumeMultiplier;
         source.outputAudioMixerGroup = sfxGroup;
 
         // Play sound

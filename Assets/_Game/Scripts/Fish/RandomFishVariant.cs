@@ -2,12 +2,9 @@ using UnityEngine;
 
 public class RandomFishVariant : MonoBehaviour
 {
-    [Header("Hue")]
     [SerializeField] private float hueShiftRange = 0.15f;
-
-    [Header("Scale")]
-    [SerializeField] private float baseScale = 1f;
-    [SerializeField] private float scaleVariance = 0.25f;
+    [SerializeField] private float thickVariance = 0.2f;
+    [SerializeField] private float lengthVariance = 0.2f;
 
     private static Shader HueShiftShader;
 
@@ -22,13 +19,15 @@ public class RandomFishVariant : MonoBehaviour
                 return;
             }
         }
-
         ApplyRandomVariant();
     }
 
     private void ApplyRandomVariant()
     {
-        transform.localScale = Vector3.one * (baseScale + Random.Range(-scaleVariance, scaleVariance));
+        float thickFactor = Random.Range(1f-thickVariance, 1f+thickVariance);
+        float lengthFactor = Random.Range(1f-lengthVariance, 1f+lengthVariance);
+        if (thickVariance == lengthVariance) { lengthFactor = thickFactor; }
+        transform.localScale = Vector3.Scale(transform.localScale, new Vector3(thickFactor, thickFactor, lengthFactor));
 
         float hueShift = Random.Range(-hueShiftRange, hueShiftRange);
 

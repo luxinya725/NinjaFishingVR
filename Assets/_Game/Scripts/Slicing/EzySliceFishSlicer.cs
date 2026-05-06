@@ -1,6 +1,7 @@
 using UnityEngine;
 using EzySlice;
 using System.Collections.Generic;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class EzySliceFishSlicer : MonoBehaviour
 {
@@ -28,9 +29,13 @@ public class EzySliceFishSlicer : MonoBehaviour
 
   private readonly float minSliceSoundSpeed = 4f;
   [SerializeField] private AudioVariation swooshAudio;
+  [SerializeField] private AudioVariation splatAudio;
+
+  private XRGrabInteractable grabInteractable;
 
   private void Start()
   {
+    grabInteractable = GetComponent<XRGrabInteractable>();
     if (swordTip == null)
       swordTip = transform;
 
@@ -74,6 +79,8 @@ public class EzySliceFishSlicer : MonoBehaviour
 
   private void TrySlice(Collider other)
   {
+    if (!grabInteractable.isSelected) { return; }
+
     if (other == null)
       return;
 
@@ -83,6 +90,9 @@ public class EzySliceFishSlicer : MonoBehaviour
 
     if (!rootObject.CompareTag("Fish"))
       return;
+
+    FishCompetitor fish = rootObject.GetComponent<FishCompetitor>();
+    if (!fish.IsSliceable) { return; }
 
     int rootId = rootObject.GetInstanceID();
     if (slicedRoots.Contains(rootId))
@@ -139,9 +149,6 @@ public class EzySliceFishSlicer : MonoBehaviour
     SetupHull(lowerHull, meshObject.transform, -splitForceDirection);
 
     SlicingFishMarker slicingMarker = rootObject.GetComponent<SlicingFishMarker>();
-    FishCompetitor fish = slicingMarker != null
-      ? slicingMarker.SourceFish
-      : rootObject.GetComponentInChildren<FishCompetitor>();
 
     if (fish != null && Inventory.storage != null)
     {
@@ -155,14 +162,12 @@ public class EzySliceFishSlicer : MonoBehaviour
       {
         Inventory.storage.RemoveFishRaw(fish);
       }
-
       Inventory.storage.AddFishSushiIngredient(fish);
     }
 
+    OneShotAudioManager.instance.PlayVariation(splatAudio, transform.position);
     TutorialManager.NotifyFishSliced();
-
-    Destroy(rootObject);
-
+    fish.Slice();
     // Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
   }
 

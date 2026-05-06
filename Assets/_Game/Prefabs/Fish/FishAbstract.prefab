@@ -94,6 +94,13 @@ MonoBehaviour:
   chaseTurnSpeedDegrees: 280
   disengageTurnSpeedDegrees: 360
   biteTurnSpeedDegrees: 280
+  bumpMinSpeed: 0
+  bumpMaxSpeed: 4
+  audioBump:
+    clip: {fileID: 8300000, guid: 74a3d3880a60f4e58b7a59188464e478, type: 3}
+    volume: 0.15
+    loop: 0
+    initialized: 0
 --- !u!114 &6702486904264278084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,6 +175,7 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
+  m_FarOnlyGrab: 1
   m_AttachTransform: {fileID: 7690325729666497748}
   m_SecondaryAttachTransform: {fileID: 0}
   m_UseDynamicAttach: 0
@@ -176,7 +184,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 1
+  m_MovementType: 0
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -211,14 +219,14 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  m_ThrowVelocityScale: 1.5
-  m_ThrowAngularVelocityScale: 1
+  m_ThrowVelocityScale: 2.5
+  m_ThrowAngularVelocityScale: 1.5
   m_ForceGravityOnDetach: 0
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
-  m_FarAttachMode: 0
+  m_FarAttachMode: 2
   m_LimitLinearVelocity: 0
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
@@ -251,8 +259,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   hueShiftRange: 0.05
-  baseScale: 1
-  scaleVariance: 0.2
+  thickVariance: 0.2
+  lengthVariance: 0.2
 --- !u!1 &6962245616164724814
 GameObject:
   m_ObjectHideFlags: 0
