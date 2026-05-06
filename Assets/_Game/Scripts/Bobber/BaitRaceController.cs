@@ -58,16 +58,12 @@ public class BaitRaceController : MonoBehaviour
         for (int i = 0; i < allFish.Count; i++)
         {
             FishCompetitor fish = allFish[i];
-            if (fish == null || fish.CurrentState != FishCompetitor.FishState.Idle)
-            {
-                continue;
-            }
+            if (fish == null || fish.CurrentState != FishCompetitor.FishState.Idle) continue;
 
             float distanceToBait = Vector3.Distance(transform.position, fish.transform.position);
-            if (distanceToBait > attractionRadius)
-            {
-                continue;
-            }
+            if (distanceToBait > attractionRadius) continue;
+
+            if (Random.value > fish.AttractionProbability) continue;
 
             candidateBuffer.Add(fish);
         }

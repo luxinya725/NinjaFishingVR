@@ -80,10 +80,10 @@ MonoBehaviour:
   fishName: AbstractFish
   spawnWeight: 20
   swimSpeed: 3
-  biteSpeed: 4.5
-  despawnProbability: 10
-  biteProbability: 0.3
+  despawnProbability: 2
   minigameDifficulty: 0
+  attractionProbability: 1
+  biteProbability: 0.3
   currentState: 0
   biteDetectionRadius: 0.45
   maxFailedBiteAttemptsBeforeAutoHook: 4
@@ -258,6 +258,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 464b73234c18106499136c392f7b19bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  applyShader: 1
   hueShiftRange: 0.05
   thickVariance: 0.2
   lengthVariance: 0.2

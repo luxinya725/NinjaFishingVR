@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class RandomFishVariant : MonoBehaviour
 {
+    [SerializeField] private bool applyShader = true;
     [SerializeField] private float hueShiftRange = 0.15f;
     [SerializeField] private float thickVariance = 0.2f;
     [SerializeField] private float lengthVariance = 0.2f;
@@ -10,6 +11,8 @@ public class RandomFishVariant : MonoBehaviour
 
     private void Awake()
     {
+        if (!applyShader) return;
+
         if (HueShiftShader == null)
         {
             HueShiftShader = Shader.Find("Custom/FishHueShift");
