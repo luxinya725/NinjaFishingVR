@@ -39,6 +39,7 @@ public class FishCompetitor : MonoBehaviour
     private Vector3 swimDirection;
     private Rigidbody fishRigidbody;
     private XRGrabInteractable grabInteractable;
+    private FishCatch fishCatch;
     private Vector3 initialBitePosition;
 
     private float surfaceTopOffset;
@@ -72,6 +73,7 @@ public class FishCompetitor : MonoBehaviour
     public void Awake()
     {
         grabInteractable = GetComponent<XRGrabInteractable>();
+        fishCatch = GetComponent<FishCatch>();
         fishRigidbody = GetComponent<Rigidbody>();
     }
 
@@ -576,5 +578,19 @@ public class FishCompetitor : MonoBehaviour
             fishCatch.OwnerBait.ReleaseCaughtFish();
         }
         Destroy(gameObject);
+    }
+
+    public bool CanDetect()
+    {
+        if (currentState != FishState.Caught) return false;
+        return true;
+    }
+
+    public bool CanCollect()
+    {
+        if (currentState != FishState.Caught) return false;
+        // if (fishCatch.HasOwnerBait) return false;
+        if (grabInteractable.isSelected) return false;
+        return true;
     }
 }

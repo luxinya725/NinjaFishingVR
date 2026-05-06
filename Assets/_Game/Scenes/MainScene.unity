@@ -1594,43 +1594,43 @@ PrefabInstance:
       objectReference: {fileID: 1931279342}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 438.396
+      value: 438.517
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 29.79
+      value: 29.874043
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 509.241
+      value: 508.991
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.24370912
+      value: -0.67735285
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.64828455
+      value: -0.23905568
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.6717476
+      value: 0.6567529
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.26284632
+      value: -0.22961088
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -2.129
+      value: 38.715
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -138.035
+      value: -88.307
       objectReference: {fileID: 0}
     - target: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -88.78
+      value: -360.216
       objectReference: {fileID: 0}
     - target: {fileID: 8810053784589700270, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_InteractionManager
@@ -1790,11 +1790,11 @@ MonoBehaviour:
   - {fileID: 8231052789526780716, guid: b35c3df8dc7383c45914c55964efed7c, type: 3}
   - {fileID: 5697702910283139936, guid: 55dd66206901e0042b112bc11b17e4ef, type: 3}
   totalFishInLake: 80
-  lakeRadius: 20
+  lakeRadius: 30
   spawnCenter: {fileID: 2068504419}
   environmentRefreshRate: 5
   initialSpawnDelay: 0.2
-  maxSpawnsPerTick: 2
+  maxSpawnsPerTick: 3
   minFishInLake: 15
   maxDespawnsPerTick: 1
   WaterPlane: {fileID: 1507636621123229431}
