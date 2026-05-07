@@ -502,9 +502,9 @@ MonoBehaviour:
   glowMaterial: {fileID: 2100000, guid: 1317307f165db477ca2bff7053cdfc12, type: 2}
   blink: 1
   blinkSpeed: 4
-  dimBaseColor: {r: 0.75, g: 0.75, b: 0.75, a: 1}
+  dimBaseColor: {r: 0.5660378, g: 0.5633678, b: 0.5633678, a: 1}
   brightBaseColor: {r: 1, g: 1, b: 1, a: 1}
-  dimGlowColor: {r: 0.75, g: 0.75, b: 0.75, a: 1}
+  dimGlowColor: {r: 0.5471698, g: 0.5445888, b: 0.5445888, a: 1}
   brightGlowColor: {r: 1, g: 1, b: 1, a: 1}
   dimGlowStrength: 1.5
   brightGlowStrength: 10
