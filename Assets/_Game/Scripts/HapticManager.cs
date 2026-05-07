@@ -15,8 +15,10 @@ public class HapticManager : MonoBehaviour
     public enum HapticType
     {
         FishingRod_Bite,
+        FishingRod_Hooked,
         FishingRod_ReelTick,
-        FishingRod_Catching,
+        FishingRod_Minigame_Failing,
+        FishingRod_Minigame_Won,
         Slice,
     }
 

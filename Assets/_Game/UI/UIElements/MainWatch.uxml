@@ -1,0 +1,14 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="WatchHome" src="project://database/Assets/_Game/UI/UIElements/WatchHome.uxml?fileID=9197481963319205126&amp;guid=ea98cb5aa4b64c0bb75be1118b2b259c&amp;type=3#WatchHome"/>
+    <Style src="project://database/Assets/_Game/UI/UIElements/styles/ExampleButton.uss?fileID=7433441132597879392&amp;guid=2e00c3d42cc10dc41b66507748c011f0&amp;type=3#ExampleButton"/>
+    <ui:VisualElement name="watch-home-root" class="watch-home-root" style="background-image: none; background-color: rgb(43, 52, 149);">
+        <ui:VisualElement class="watch-glass">
+            <ui:VisualElement class="watch-status-bar">
+                <ui:Label name="watch-time-label" text="19:02" class="watch-time-label"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="watch-screen-stack" class="watch-screen-stack">
+                <ui:Instance template="WatchHome"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

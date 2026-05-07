@@ -9,34 +9,38 @@ using UnityEngine.XR.Interaction.Toolkit;
 // [RequireComponent(typeof(AudioVariation))]
 public class Bait : MonoBehaviour
 {
-    [Header("Runtime State")]
-    [Tooltip("True while a fish is currently attached to this bait or while the hook minigame is active.")]
-    [SerializeField] private bool hooked;
-
-    [Header("Attraction")]
-    [Tooltip("How often to refresh nearby fish attraction while the bait is in water and no fish is hooked.")]
-    [SerializeField] private float attractionRefreshInterval = 0.75f;
-
-    [Header("Hook Result Indicator")]
-    [Tooltip("How long to show the catch/escape status overlay after hook minigame completes.")]
-    [SerializeField] private float hookResultIndicatorDuration = 1.75f;
-
     [Header("Caught Fish Carry & Release")]
-    [Tooltip("Optional explicit action for releasing a caught fish from the bobber.")]
-    [SerializeField] private InputActionProperty releaseCaughtFishAction;
+    [SerializeField] private InputActionReference releaseCaughtFishAction;
     [SerializeField] private Transform fishReleaseParent;
-    [SerializeField] private XRInteractionManager interactionManager;
     [SerializeField] private Transform hookPoint;
     [SerializeField] private AudioVariation plopVariations;
-    private Rigidbody body;
+    [SerializeField] private RodLogic fishingRod;
+    [SerializeField] private float launchForce = 8f;
 
+    // [Header("Attraction")]
+    // [Tooltip("How often to refresh nearby fish attraction while the bait is in water and no fish is hooked.")]
+    private readonly float attractionRefreshInterval = 1f;
+
+    // [Header("Runtime State")]
+    // [Tooltip("True while a fish is currently attached to this bait or while the hook minigame is active.")]
+
+    // Commented out because we don't need this feedback anymore
+    // [Header("Hook Result Indicator")]
+    // [Tooltip("How long to show the catch/escape status overlay after hook minigame completes.")]
+    // [SerializeField] private float hookResultIndicatorDuration = 1.75f;
+
+    // private InputActionProperty releaseCaughtFishAction; // Maybe keep / maybe not
+
+    private Rigidbody body;
     private BaitRaceController raceController;
     private BaitHookMinigameController hookMinigameController;
     private FishCompetitor caughtFish;
     private float nextAttractionRefreshTime;
     private int lastHookResultState;
-    private float hookResultIndicatorUntilTime;
+    // private float hookResultIndicatorUntilTime;
     private bool caughtFishAttachedToBobber;
+    private bool isInWater;
+    private bool hooked;
 
     public bool Hooked => hooked;
     public float biteRadius => raceController != null ? raceController.BiteRadius : 0f;
@@ -47,17 +51,12 @@ public class Bait : MonoBehaviour
     public float LastFishDifficulty => hookMinigameController != null ? hookMinigameController.LastFishDifficulty : 0f;
     public float HookTargetRadius => hookMinigameController != null ? hookMinigameController.HookTargetRadius : 0f;
     public Vector3 HookCirclePosition => hookMinigameController != null ? hookMinigameController.HookCirclePosition : transform.position;
-    public bool HasRecentHookResult => lastHookResultState != 0 && Time.time <= hookResultIndicatorUntilTime;
+    // public bool HasRecentHookResult => lastHookResultState != 0 && Time.time <= hookResultIndicatorUntilTime;
     public bool LastHookResultWasCatch => lastHookResultState > 0;
     public bool IsInWater => isInWater;
     public bool HasCaughtFishAttached => caughtFishAttachedToBobber;
 
     internal FishCompetitor CurrentCaughtFish => caughtFish;
-
-    // Kept public because BaitHookMinigameController currently reads owner.isInWater directly.
-    private bool isInWater;
-
-    private InputAction ReleaseCaughtFishAction => releaseCaughtFishAction.action;
 
     private void Awake()
     {
@@ -72,24 +71,16 @@ public class Bait : MonoBehaviour
 
     private void OnEnable()
     {
-        InputAction action = ReleaseCaughtFishAction;
-        if (action == null)
-        {
-            return;
-        }
-
+        InputAction action = releaseCaughtFishAction.action;
+        if (action == null) { return; }
         action.performed += HandleReleaseCaughtFishInput;
         action.Enable();
     }
 
     private void OnDisable()
     {
-        InputAction action = ReleaseCaughtFishAction;
-        if (action == null)
-        {
-            return;
-        }
-
+        InputAction action = releaseCaughtFishAction.action;
+        if (action == null) { return; }
         action.performed -= HandleReleaseCaughtFishInput;
         action.Disable();
     }
@@ -115,16 +106,6 @@ public class Bait : MonoBehaviour
         hookMinigameController?.Begin(winner);
     }
 
-    internal void HandleWaterEntered()
-    {
-        if (!hooked && !caughtFishAttachedToBobber && caughtFish == null)
-        {
-            AttractNearbyFish();
-            ScheduleNextAttractionRefresh();
-        }
-        OneShotAudioManager.instance.PlayVariation(plopVariations, transform.position, body.linearVelocity.magnitude);
-    }
-
     internal void HandleWaterExited()
     {
         if (caughtFishAttachedToBobber)
@@ -139,7 +120,7 @@ public class Bait : MonoBehaviour
     internal void HandleHookMinigameFinished(bool fishCaught)
     {
         lastHookResultState = fishCaught ? 1 : -1;
-        hookResultIndicatorUntilTime = Time.time + Mathf.Max(0.1f, hookResultIndicatorDuration);
+        // hookResultIndicatorUntilTime = Time.time + Mathf.Max(0.1f, hookResultIndicatorDuration);
 
         if (!fishCaught)
         {
@@ -153,6 +134,11 @@ public class Bait : MonoBehaviour
             return;
         }
 
+        Vector3 toRodDir = (fishingRod.RodTipPosition - transform.position).normalized;
+        Vector3 launchDirection = (Vector3.up * 0.6f + toRodDir * 0.4f).normalized;
+
+        fishingRod.StartCaughtLaunchGrace();
+        body.AddForce(launchDirection * launchForce, ForceMode.Impulse);
         AttachCaughtFishToBobber();
     }
 
@@ -195,6 +181,7 @@ public class Bait : MonoBehaviour
     {
         if (!IsInWater || hooked || attractionRefreshInterval <= 0f) { return; }
         if (raceController == null || raceController.HasActiveRace || Time.time < nextAttractionRefreshTime) { return; }
+        if (!fishingRod.GrabInteractable.isSelected) return;
         AttractNearbyFish();
         ScheduleNextAttractionRefresh();
     }
@@ -210,12 +197,11 @@ public class Bait : MonoBehaviour
         FishCatch fishCatch = caughtFish.GetComponent<FishCatch>();
         if (fishCatch == null)
         {
-            Debug.LogWarning($"Caught fish '{caughtFish.name}' has no FishCatch component, so it cannot be attached to the bait.");
             ResetFishingState(destroyCaughtFish: true);
             return;
         }
 
-        fishCatch.AttachToBobberPhysics(hookPoint.transform, interactionManager, this);
+        fishCatch.AttachToBobberPhysics(hookPoint.transform, this);
         caughtFishAttachedToBobber = true;
         hooked = true;
         raceController?.ResetCurrentRace();
@@ -238,7 +224,7 @@ public class Bait : MonoBehaviour
     {
         if (!other.collider.CompareTag("Water")) { return; }
         isInWater = true;
-        HandleWaterEntered();
+        OneShotAudioManager.instance.PlayVariation(plopVariations, transform.position, body.linearVelocity.magnitude);
     }
 
     private void OnCollisionExit(Collision other)

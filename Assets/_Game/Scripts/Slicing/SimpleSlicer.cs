@@ -7,7 +7,7 @@ public class SimpleSlicer : MonoBehaviour
 
   void OnTriggerEnter(Collider other)
   {
-    Debug.Log(other);
+    // Debug.Log(other);
     GameObject rootObject = other.attachedRigidbody != null
       ? other.attachedRigidbody.gameObject
       : other.transform.root.gameObject;
@@ -20,9 +20,12 @@ public class SimpleSlicer : MonoBehaviour
       SpawnHalf(spawnPos, spawnRot, Vector3.left);
       SpawnHalf(spawnPos, spawnRot, Vector3.right);
 
+      ConvertFishToSushiIngredient(rootObject);
+      
       Destroy(rootObject);
       HapticManager.Instance.Play(HapticManager.HapticType.Slice, "right");
-      Debug.Log("Sliced!");
+      TutorialManager.NotifyFishSliced();
+      // Debug.Log("Sliced!");
     }
   }
 
@@ -38,5 +41,34 @@ public class SimpleSlicer : MonoBehaviour
     }
 
     Destroy(half, 3f);
+  }
+
+  void ConvertFishToSushiIngredient(GameObject rootObject)
+  {
+    if (Inventory.storage == null)
+    {
+      return;
+    }
+
+    SlicingFishMarker slicingMarker = rootObject.GetComponent<SlicingFishMarker>();
+    FishCompetitor fish = slicingMarker != null
+      ? slicingMarker.SourceFish
+      : rootObject.GetComponentInChildren<FishCompetitor>();
+
+    if (fish == null)
+    {
+      return;
+    }
+
+    if (slicingMarker != null)
+    {
+      slicingMarker.ConsumeForSlicing();
+    }
+    else
+    {
+      Inventory.storage.RemoveFishRaw(fish);
+    }
+
+    Inventory.storage.AddFishSushiIngredient(fish);
   }
 }

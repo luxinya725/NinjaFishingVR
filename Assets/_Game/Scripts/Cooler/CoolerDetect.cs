@@ -1,15 +1,10 @@
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class CoolerDetect : MonoBehaviour
 {
-    [SerializeField] private float detectionRadius = 1f;
-    [SerializeField] private LayerMask fishLayer;
-
     private CoolerAnimation coolerAnimation;
-    private readonly Collider[] hitBuffer = new Collider[16];
     private bool lidIsOpen = false;
+    private bool sawCollectableFishThisPhysicsStep;
 
     private void Awake()
     {
@@ -18,27 +13,43 @@ public class CoolerDetect : MonoBehaviour
 
     private void FixedUpdate()
     {
-        int count = Physics.OverlapSphereNonAlloc(
-            transform.position, detectionRadius, hitBuffer, fishLayer);
+        SetLidState(sawCollectableFishThisPhysicsStep);
+        sawCollectableFishThisPhysicsStep = false;
+    }
 
-        bool fishNearby = false;
-        for (int i = 0; i < count; i++)
-        {
-            if (hitBuffer[i].CompareTag("Fish"))
-            {
-                FishCatch fish = hitBuffer[i].GetComponentInParent<FishCatch>();
-                // if (!fish.HasOwnerBait)
-                // {
-                fishNearby = true;
-                break;
-                // }
-            }
-        }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!IsValidFish(other)) return;
+        sawCollectableFishThisPhysicsStep = true;
+    }
 
-        if (fishNearby == lidIsOpen) return;
+    private void OnTriggerStay(Collider other)
+    {
+        if (!IsValidFish(other)) return;
+        sawCollectableFishThisPhysicsStep = true;
+    }
 
-        lidIsOpen = fishNearby;
-        if (lidIsOpen) coolerAnimation.Hide();
-        else coolerAnimation.Show();
+    private bool IsValidFish(Collider other)
+    {
+        if (other == null) return false;
+        if (!other.CompareTag("Fish")) return false;
+        if (SlicingFishMarker.IsSlicingFish(other)) return false;
+
+        FishCompetitor fish = other.GetComponentInParent<FishCompetitor>();
+        if (fish == null) return false;
+
+        return fish.CanDetect();
+    }
+
+    private void SetLidState(bool shouldOpen)
+    {
+        if (shouldOpen == lidIsOpen) return;
+
+        lidIsOpen = shouldOpen;
+
+        if (lidIsOpen)
+            coolerAnimation.Hide();
+        else
+            coolerAnimation.Show();
     }
 }

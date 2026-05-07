@@ -7,10 +7,10 @@ public class FishRaceManager : MonoBehaviour
 {
     [Header("Lake Settings")]
     [SerializeField] private List<FishCompetitor> fishPrefabs;
-    public int totalFishInLake = 30;
-    public float lakeRadius = 25f;
+    [SerializeField] private int totalFishInLake = 30;
+    [SerializeField] private float lakeRadius = 25f;
     [Tooltip("Optional center point for fish spawning (assign your boat transform). If left empty, this object's transform is used.")]
-    public Transform spawnCenter;
+    [SerializeField] private Transform spawnCenter;
 
     [Header("Environment Settings")]
     [Tooltip("How often (in seconds) the lake checks for despawns")]
@@ -19,6 +19,11 @@ public class FishRaceManager : MonoBehaviour
     public float initialSpawnDelay = 0.2f;
     [Tooltip("Max fish allowed to respawn during a single environment tick")]
     public int maxSpawnsPerTick = 2;
+    [SerializeField] private int minFishInLake = 15;
+    [Tooltip("Maximum idle fish that can despawn during one environment tick.")]
+    [SerializeField] private int maxDespawnsPerTick = 1;
+    [Tooltip("If true, the lake only despawns idle fish when there are more than the minimum idle fish available.")]
+    // [SerializeField] private bool protectMinimumPopulation = true;
 
     [Header("Depth Constraints")]
 
@@ -31,6 +36,7 @@ public class FishRaceManager : MonoBehaviour
     public float bottomClearance = 0.5f;
     [Tooltip("Maximum depth below water surface where fish can spawn. Fish are spawned between (surface - 0.25) and (surface - maxSpawnDepthFromSurface).")]
     public float maxSpawnDepthFromSurface = 2f; 
+
 
     [HideInInspector] public List<FishCompetitor> allActiveFish = new List<FishCompetitor>();
 
@@ -60,9 +66,9 @@ public class FishRaceManager : MonoBehaviour
 
     public void SpawnSingleFish()
     {
-        if (environmentSuspended) { return; }
+        if (environmentSuspended) return;
         CleanupActiveFishList();
-        if (allActiveFish.Count >= totalFishInLake) { return; }
+        if (allActiveFish.Count >= totalFishInLake) return;
 
         FishCompetitor chosenFish = ChooseRandomFishByWeight();
         FishCompetitor newFish = Instantiate
@@ -101,12 +107,15 @@ public class FishRaceManager : MonoBehaviour
         CleanupActiveFishList();
 
         // Iterate backwards when removing items from a list!
+        int availableDespawns = maxDespawnsPerTick;
         for (int i = allActiveFish.Count - 1; i >= 0; i--)
         {
             FishCompetitor fish = allActiveFish[i];
 
+            if (allActiveFish.Count <= minFishInLake) { break; }
+
             // Only despawn fish that are just wandering around (don't despawn racing or caught fish!)
-            if (fish != null && fish.currentState == FishCompetitor.FishState.Idle)
+            if (fish != null && fish.CurrentState == FishCompetitor.FishState.Idle)
             {
                 float roll = Random.Range(0f, 100f);
                 float despawnChance = fish.DespawnProbability;
@@ -115,7 +124,8 @@ public class FishRaceManager : MonoBehaviour
                 {
                     // The fish got bored and left the lake
                     allActiveFish.RemoveAt(i);
-                    Destroy(fish.gameObject); 
+                    Destroy(fish.gameObject);
+                    if (--availableDespawns <= 0) break;
                 }
             }
         }
@@ -133,40 +143,62 @@ public class FishRaceManager : MonoBehaviour
     public Vector3 GetRandomUnderwaterPosition()
     {
         Vector3 centerPosition = spawnCenter != null ? spawnCenter.position : transform.position;
-        const int maxAttempts = 8;
+
+        const int maxAttempts = 24;
+
+        float surfaceY = WaterSurfaceY;
+        float topPoint = surfaceY - 0.25f;
+        float deepestAllowed = surfaceY - Mathf.Max(0.25f, maxSpawnDepthFromSurface);
+
         for (int i = 0; i < maxAttempts; i++)
         {
             Vector2 randomSpot = Random.insideUnitCircle * lakeRadius;
+
             float targetX = centerPosition.x + randomSpot.x;
             float targetZ = centerPosition.z + randomSpot.y;
 
-            if (TryGetTerrainHeightAt(targetX, targetZ, out float terrainY))
+            if (!TryGetTerrainHeightAt(targetX, targetZ, out float terrainY))
             {
-                float topPoint = WaterPlane.position.y - 0.25f;
-                float deepestAllowed = WaterPlane.position.y - Mathf.Max(0.25f, maxSpawnDepthFromSurface);
-                float lowestPoint = Mathf.Max(terrainY + bottomClearance, deepestAllowed);
+                continue;
+            }
 
-                if (topPoint > lowestPoint)
-                {
-                    return new Vector3(targetX, Random.Range(lowestPoint, topPoint), targetZ);
-                }
+            float bottomPoint = terrainY + bottomClearance;
+            float lowestPoint = Mathf.Max(bottomPoint, deepestAllowed);
 
-                // If there is no valid vertical range, clamp to the safe lower point.
-                float clampedY = lowestPoint;
-                return new Vector3(targetX, clampedY, targetZ);
+            // This spot has no usable water column.
+            if (lowestPoint >= topPoint)
+            {
+                continue;
+            }
+
+            float targetY = Random.Range(lowestPoint, topPoint);
+            return new Vector3(targetX, targetY, targetZ);
+        }
+
+        return GetFallbackUnderwaterPosition(centerPosition);
+    }
+
+    private Vector3 GetFallbackUnderwaterPosition(Vector3 centerPosition)
+    {
+        float surfaceY = WaterSurfaceY;
+        float topPoint = surfaceY - 0.25f;
+        float deepestAllowed = surfaceY - Mathf.Max(0.25f, maxSpawnDepthFromSurface);
+
+        float x = centerPosition.x;
+        float z = centerPosition.z;
+
+        if (TryGetTerrainHeightAt(x, z, out float terrainY))
+        {
+            float bottomPoint = terrainY + bottomClearance;
+            float lowestPoint = Mathf.Max(bottomPoint, deepestAllowed);
+
+            if (lowestPoint < topPoint)
+            {
+                return new Vector3(x, Mathf.Lerp(lowestPoint, topPoint, 0.5f), z);
             }
         }
 
-        float fallbackX = centerPosition.x;
-        float fallbackZ = centerPosition.z;
-        float fallbackY = WaterPlane.position.y - 0.5f;
-        if (TryGetTerrainHeightAt(fallbackX, fallbackZ, out float fallbackTerrainY))
-        {
-            float lowestFallback = Mathf.Max(fallbackTerrainY + bottomClearance, WaterPlane.position.y - Mathf.Max(0.25f, maxSpawnDepthFromSurface));
-            fallbackY = Mathf.Max(fallbackY, lowestFallback);
-        }
-
-        return new Vector3(fallbackX, fallbackY, fallbackZ);
+        return new Vector3(x, surfaceY - 0.5f, z);
     }
 
     private void CleanupActiveFishList()
@@ -202,5 +234,13 @@ public class FishRaceManager : MonoBehaviour
     public void SetEnvironmentSuspended(bool suspended)
     {
         environmentSuspended = suspended;
+    }
+
+    public void TryRemoveFish(FishCompetitor fish)
+    {
+        if (fish != null && allActiveFish.Contains(fish))
+        {
+            allActiveFish.Remove(fish);
+        }
     }
 }

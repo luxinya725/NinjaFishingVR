@@ -1,6 +1,7 @@
 using UnityEngine;
 using EzySlice;
 using System.Collections.Generic;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class EzySliceFishSlicer : MonoBehaviour
 {
@@ -15,47 +16,55 @@ public class EzySliceFishSlicer : MonoBehaviour
   public float upwardForce = 1f;
   public float destroyAfterSeconds = 4f;
 
-  private Vector3 tipPosition;
-  private Vector3 basePosition;
-  private Vector3 midpoint;
-  private Vector3 swingDirection = new (0f, 0f, 0f);
+  private Vector3 lastTipPosition;
+  private Vector3 lastBasePosition;
+  private Vector3 currentTipPosition;
+  private Vector3 currentBasePosition;
+  private Vector3 previousMidpoint;
+  private Vector3 currentMidpoint;
+  private Vector3 swingDirection;
   private float swingSpeed = 0f;
+
   private readonly HashSet<int> slicedRoots = new HashSet<int>();
 
   private readonly float minSliceSoundSpeed = 4f;
   [SerializeField] private AudioVariation swooshAudio;
+  [SerializeField] private AudioVariation splatAudio;
+
+  private XRGrabInteractable grabInteractable;
 
   private void Start()
   {
+    grabInteractable = GetComponent<XRGrabInteractable>();
     if (swordTip == null)
       swordTip = transform;
 
     if (swordBase == null)
       swordBase = transform;
 
-    tipPosition = swordTip.position;
-    basePosition = swordBase.position;
-    midpoint = (tipPosition + basePosition) * 0.5f;
+    lastTipPosition = swordTip.position;
+    lastBasePosition = swordBase.position;
+  }
+
+  private void Update()
+  {
+    currentTipPosition = swordTip.position;
+    currentBasePosition = swordBase.position;
+    previousMidpoint = (lastTipPosition + lastBasePosition) * 0.5f;
+    currentMidpoint = (currentTipPosition + currentBasePosition) * 0.5f;
+    swingDirection = currentMidpoint - previousMidpoint;
+    swingSpeed = swingDirection.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
   }
 
   private void LateUpdate()
   {
-    Vector3 newTipPosition = swordTip.position;
-    Vector3 newBasePosition = swordBase.position;
-    Vector3 newMidpoint = (newTipPosition - newBasePosition) * 0.5f;
-    swingDirection = newMidpoint - midpoint;;
-    swingSpeed = swingDirection.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
-
-    tipPosition = newTipPosition;
-    basePosition = newBasePosition;
-    midpoint = newMidpoint;
+    lastTipPosition = swordTip.position;
+    lastBasePosition = swordBase.position;
 
     if (swingSpeed > minSliceSoundSpeed)
     {
       OneShotAudioManager.instance.PlayVariation(swooshAudio, transform.position, swingSpeed);
     }
-    Debug.Log($"[EzySlicer] Swing speed: {swingSpeed}");
-    Debug.Log($"[EzySlicer] Sword tip position: {tipPosition}");
   }
 
   private void OnTriggerEnter(Collider other)
@@ -70,6 +79,8 @@ public class EzySliceFishSlicer : MonoBehaviour
 
   private void TrySlice(Collider other)
   {
+    if (!grabInteractable.isSelected) { return; }
+
     if (other == null)
       return;
 
@@ -80,16 +91,23 @@ public class EzySliceFishSlicer : MonoBehaviour
     if (!rootObject.CompareTag("Fish"))
       return;
 
+    FishCompetitor fish = rootObject.GetComponent<FishCompetitor>();
+    if (!fish.IsSliceable) { return; }
+
     int rootId = rootObject.GetInstanceID();
     if (slicedRoots.Contains(rootId))
       return;
 
     if (swingSpeed < minSliceSpeed)
     {
-      Debug.Log($"[EzySliceFishSlicer] Fish hit: {other.name}, speed below threshold ({swingSpeed:F3} < {minSliceSpeed:F3}), continuing for debug.");
+      // Debug.Log($"[EzySliceFishSlicer] Fish hit: {other.name}, speed below threshold ({swingSpeed:F3} < {minSliceSpeed:F3}), continuing for debug.");
     }
 
     MeshFilter meshFilter = rootObject.GetComponentInChildren<MeshFilter>();
+    if (meshFilter == null)
+    {
+      MeshUtils.TryGetMeshFilter(rootObject, out meshFilter);
+    }
     if (meshFilter == null)
     {
       Debug.LogWarning($"[EzySliceFishSlicer] Slice failed: no MeshFilter found on '{rootObject.name}'.");
@@ -97,17 +115,17 @@ public class EzySliceFishSlicer : MonoBehaviour
     }
     HapticManager.Instance.Play(HapticManager.HapticType.Slice, "right");
     GameObject meshObject = meshFilter.gameObject;
-    Vector3 bladeMidpoint = midpoint;
+    Vector3 bladeMidpoint = currentMidpoint;
     Vector3 hitPoint = other.ClosestPoint(bladeMidpoint);
     Vector3 slicePoint = Vector3.Lerp(bladeMidpoint, hitPoint, 0.5f);
 
-    Vector3 bladeDirection = (tipPosition - basePosition).normalized;
+    Vector3 bladeDirection = (currentTipPosition - currentBasePosition).normalized;
     Vector3 planeNormal = Vector3.Cross(swingDirection.normalized, bladeDirection).normalized;
 
     if (planeNormal.sqrMagnitude < 0.0001f)
     {
       planeNormal = transform.right;
-      Debug.Log("[EzySliceFishSlicer] Plane normal was too small, falling back to transform.right.");
+      // Debug.LogWarning("[EzySliceFishSlicer] Plane normal was too small, falling back to transform.right.");
     }
 
     SlicedHull hull = meshObject.Slice(slicePoint, planeNormal, crossSectionMaterial);
@@ -130,10 +148,27 @@ public class EzySliceFishSlicer : MonoBehaviour
     SetupHull(upperHull, meshObject.transform, splitForceDirection);
     SetupHull(lowerHull, meshObject.transform, -splitForceDirection);
 
-    Destroy(rootObject);
+    SlicingFishMarker slicingMarker = rootObject.GetComponent<SlicingFishMarker>();
 
+    if (fish != null && Inventory.storage != null)
+    {
+      Debug.Log($"Fish to slice: {fish.fishName}");
 
-    Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
+      if (slicingMarker != null)
+      {
+        slicingMarker.ConsumeForSlicing();
+      }
+      else
+      {
+        Inventory.storage.RemoveFishRaw(fish);
+      }
+      Inventory.storage.AddFishSushiIngredient(fish);
+    }
+
+    OneShotAudioManager.instance.PlayVariation(splatAudio, transform.position);
+    TutorialManager.NotifyFishSliced();
+    fish.Slice();
+    // Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
   }
 
   private void SetupHull(GameObject hullObject, Transform sourceTransform, Vector3 forceDirection)

@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6150965638078477580
 Transform:
   m_ObjectHideFlags: 0
@@ -47,12 +47,18 @@ MonoBehaviour:
   fishRaceManager: {fileID: 0}
   fishPool: []
   useFishRaceManagerPool: 1
-  fishPrefab: {fileID: 3375090805001630401, guid: e66c21816c1802242b57d64d30f408c3, type: 3}
-  minInterval: 1
-  maxInterval: 3
+  fishPrefab: {fileID: 5941459253774520257, guid: 0398a108e67c9d64eba962d78f42ea38, type: 3}
+  minInterval: 0.85
+  maxInterval: 1.35
   minSpawnCount: 1
-  maxSpawnCount: 3
-  upForce: 5
-  sideForce: 3
+  maxSpawnCount: 2
+  spawnImmediatelyOnStart: 1
+  upForce: 4.75
+  sideForce: 1.15
+  forwardForce: 1.75
+  upwardForceVariance: 0.45
+  spawnPositionJitterRadius: 0.12
+  spawnTorque: 1.25
   slicingTargetScale: {x: 1, y: 1, z: 1}
+  spawnedFishLifetime: 7.5
   isRunning: 0
