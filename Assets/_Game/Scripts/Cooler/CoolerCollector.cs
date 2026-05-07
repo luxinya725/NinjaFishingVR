@@ -13,17 +13,16 @@ public class CoolerCollector : MonoBehaviour
 
     public void Collect(GameObject fish)
     {
-        if (fish == null || collectingFish.Contains(fish))
-        {
-            return;
-        }
-
+        if (fish == null || collectingFish.Contains(fish)) { return; }
         collectingFish.Add(fish);
         StartCoroutine(SuckIn(fish));
     }
 
     private IEnumerator SuckIn(GameObject fish)
     {
+        Rigidbody rb = fish.GetComponent<Rigidbody>();
+        rb.isKinematic = true;
+        
         float elapsed = 0f;
         Vector3 startPos = fish.transform.position;
         Vector3 startScale = fish.transform.localScale;
@@ -71,7 +70,7 @@ public class CoolerCollector : MonoBehaviour
 
         Inventory.storage.AddFishRaw(comp);
         TutorialManager.NotifyFishDroppedInCooler();
-        Debug.Log($"[Cooler] Collecting {comp.fishName}");
+        // Debug.Log($"[Cooler] Collecting {comp.fishName}");
         Debug.Log($"[Cooler] inventory data stored for {comp.fishName}: {Inventory.storage.GetAmountRaw(comp)}");
         collectingFish.Remove(fish);
         Destroy(fish);

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class CoolerCollect : MonoBehaviour
 {
@@ -12,16 +11,20 @@ public class CoolerCollect : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        TryCollect(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        TryCollect(other);
+    }
+
+    private void TryCollect(Collider other)
+    {
         if (!other.CompareTag("Fish")) return;
         if (SlicingFishMarker.IsSlicingFish(other)) return;
 
-        FishCatch fish = other.GetComponentInParent<FishCatch>();
-        XRGrabInteractable grabInteractable = other.GetComponentInParent<XRGrabInteractable>();
-        if (fish != null && grabInteractable != null && !fish.HasOwnerBait && !grabInteractable.isSelected)
-        {
-            Rigidbody rb = fish.GetComponent<Rigidbody>();
-            if (rb != null) { rb.isKinematic = true; }
-            coolerCollector.Collect(fish.gameObject);
-        }
+        FishCompetitor fish = other.GetComponentInParent<FishCompetitor>();
+        if (fish != null && fish.CanCollect()) coolerCollector.Collect(fish.gameObject);
     }
 }

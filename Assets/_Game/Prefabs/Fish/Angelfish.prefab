@@ -105,8 +105,24 @@ PrefabInstance:
       value: Angel Peelfish
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: swimSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: spawnWeight
-      value: 10
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: biteProbability
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: biteDetectionRadius
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: attractionProbability
+      value: 0.6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

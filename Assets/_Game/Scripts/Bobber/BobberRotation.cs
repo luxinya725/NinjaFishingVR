@@ -15,12 +15,12 @@ public class BobberRotation : MonoBehaviour
         return Physics.Raycast(transform.position, Vector3.down, groundDistance, groundLayer);
     }
 
-    void Update()
+    public void UpdateRotation()
     {
         if (IsGrounded()) {
             targetRotation = Quaternion.Euler(0f, 0f, 0f);
         } else {
-            Vector3 dir = rodLine.secondLastPos - transform.position;
+            Vector3 dir = rodLine.secondLastPos - rodLine.lastPos;
             targetRotation = Quaternion.FromToRotation(Vector3.up, dir.normalized);
         }
         transform.rotation = targetRotation; //Quaternion.Slerp(transform.rotation, targetRotation, 60f * Time.deltaTime);

@@ -66,9 +66,9 @@ public class FishRaceManager : MonoBehaviour
 
     public void SpawnSingleFish()
     {
-        if (environmentSuspended) { return; }
+        if (environmentSuspended) return;
         CleanupActiveFishList();
-        if (allActiveFish.Count >= totalFishInLake) { return; }
+        if (allActiveFish.Count >= totalFishInLake) return;
 
         FishCompetitor chosenFish = ChooseRandomFishByWeight();
         FishCompetitor newFish = Instantiate
@@ -112,7 +112,7 @@ public class FishRaceManager : MonoBehaviour
         {
             FishCompetitor fish = allActiveFish[i];
 
-            if (totalFishInLake <= minFishInLake) { break; }
+            if (allActiveFish.Count <= minFishInLake) { break; }
 
             // Only despawn fish that are just wandering around (don't despawn racing or caught fish!)
             if (fish != null && fish.CurrentState == FishCompetitor.FishState.Idle)
@@ -143,40 +143,62 @@ public class FishRaceManager : MonoBehaviour
     public Vector3 GetRandomUnderwaterPosition()
     {
         Vector3 centerPosition = spawnCenter != null ? spawnCenter.position : transform.position;
-        const int maxAttempts = 8;
+
+        const int maxAttempts = 24;
+
+        float surfaceY = WaterSurfaceY;
+        float topPoint = surfaceY - 0.25f;
+        float deepestAllowed = surfaceY - Mathf.Max(0.25f, maxSpawnDepthFromSurface);
+
         for (int i = 0; i < maxAttempts; i++)
         {
             Vector2 randomSpot = Random.insideUnitCircle * lakeRadius;
+
             float targetX = centerPosition.x + randomSpot.x;
             float targetZ = centerPosition.z + randomSpot.y;
 
-            if (TryGetTerrainHeightAt(targetX, targetZ, out float terrainY))
+            if (!TryGetTerrainHeightAt(targetX, targetZ, out float terrainY))
             {
-                float topPoint = WaterPlane.position.y - 0.25f;
-                float deepestAllowed = WaterPlane.position.y - Mathf.Max(0.25f, maxSpawnDepthFromSurface);
-                float lowestPoint = Mathf.Max(terrainY + bottomClearance, deepestAllowed);
+                continue;
+            }
 
-                if (topPoint > lowestPoint)
-                {
-                    return new Vector3(targetX, Random.Range(lowestPoint, topPoint), targetZ);
-                }
+            float bottomPoint = terrainY + bottomClearance;
+            float lowestPoint = Mathf.Max(bottomPoint, deepestAllowed);
 
-                // If there is no valid vertical range, clamp to the safe lower point.
-                float clampedY = lowestPoint;
-                return new Vector3(targetX, clampedY, targetZ);
+            // This spot has no usable water column.
+            if (lowestPoint >= topPoint)
+            {
+                continue;
+            }
+
+            float targetY = Random.Range(lowestPoint, topPoint);
+            return new Vector3(targetX, targetY, targetZ);
+        }
+
+        return GetFallbackUnderwaterPosition(centerPosition);
+    }
+
+    private Vector3 GetFallbackUnderwaterPosition(Vector3 centerPosition)
+    {
+        float surfaceY = WaterSurfaceY;
+        float topPoint = surfaceY - 0.25f;
+        float deepestAllowed = surfaceY - Mathf.Max(0.25f, maxSpawnDepthFromSurface);
+
+        float x = centerPosition.x;
+        float z = centerPosition.z;
+
+        if (TryGetTerrainHeightAt(x, z, out float terrainY))
+        {
+            float bottomPoint = terrainY + bottomClearance;
+            float lowestPoint = Mathf.Max(bottomPoint, deepestAllowed);
+
+            if (lowestPoint < topPoint)
+            {
+                return new Vector3(x, Mathf.Lerp(lowestPoint, topPoint, 0.5f), z);
             }
         }
 
-        float fallbackX = centerPosition.x;
-        float fallbackZ = centerPosition.z;
-        float fallbackY = WaterPlane.position.y - 0.5f;
-        if (TryGetTerrainHeightAt(fallbackX, fallbackZ, out float fallbackTerrainY))
-        {
-            float lowestFallback = Mathf.Max(fallbackTerrainY + bottomClearance, WaterPlane.position.y - Mathf.Max(0.25f, maxSpawnDepthFromSurface));
-            fallbackY = Mathf.Max(fallbackY, lowestFallback);
-        }
-
-        return new Vector3(fallbackX, fallbackY, fallbackZ);
+        return new Vector3(x, surfaceY - 0.5f, z);
     }
 
     private void CleanupActiveFishList()

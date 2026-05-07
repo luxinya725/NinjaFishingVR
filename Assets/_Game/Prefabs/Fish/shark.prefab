@@ -140,12 +140,8 @@ PrefabInstance:
       value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 2457828859370494204, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
-      propertyPath: m_UseGravity
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2457828859370494204, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
+      propertyPath: m_Mass
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2935564725788846587, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_Enabled
@@ -211,6 +207,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.128
       objectReference: {fileID: 0}
+    - target: {fileID: 7690325729666497748, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071079
+      objectReference: {fileID: 0}
+    - target: {fileID: 7690325729666497748, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.70710576
+      objectReference: {fileID: 0}
+    - target: {fileID: 7690325729666497748, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: fishName
       value: Shark
@@ -225,23 +233,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: swimSpeed
-      value: 3
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: spawnWeight
-      value: 10
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: biteProbability
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
-      propertyPath: despawnProbability
-      value: 2
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: minigameDifficulty
-      value: 0.582
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: biteDetectionRadius
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: attractionProbability
+      value: 0.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
