@@ -1,0 +1,36 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Game/UI/UIElements/styles/ExampleButton.uss?fileID=7433441132597879392&amp;guid=2e00c3d42cc10dc41b66507748c011f0&amp;type=3#ExampleButton"/>
+    <ui:VisualElement name="fish-codex-screen" class="watch-screen fish-codex-screen">
+        <ui:VisualElement class="dex-info-strip">
+            <ui:Button name="fish-codex-back-button" text="&lt;" tooltip="Back to collection" class="dex-back-button"/>
+            <ui:Label text="INFO" class="dex-info-title"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="dex-layout">
+            <ui:VisualElement class="dex-main-row">
+                <ui:VisualElement name="fish-codex-image-slot" class="dex-art-slot"/>
+                <ui:VisualElement class="dex-info-column">
+                    <ui:VisualElement class="dex-summary-card">
+                        <ui:VisualElement class="dex-name-strip">
+                            <ui:Label name="fish-codex-number" text="001" class="dex-number-label"/>
+                            <ui:Label name="fish-codex-title" text="Bass" class="dex-name-label"/>
+                        </ui:VisualElement>
+                        <ui:Label name="fish-codex-subtitle" text="CollectionBook record" class="dex-subtitle-label"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dex-stat-panel">
+                        <ui:VisualElement class="dex-stat-row">
+                            <ui:Label text="Average" class="dex-stat-name"/>
+                            <ui:Label name="fish-codex-average-size" text="--" class="dex-stat-value"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dex-stat-row">
+                            <ui:Label text="Biggest" class="dex-stat-name"/>
+                            <ui:Label name="fish-codex-biggest-size" text="--" class="dex-stat-value"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="dex-description-panel">
+                <ui:Label name="fish-codex-description" text="Fish description appears here." class="dex-description-label"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,23 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Game/UI/UIElements/styles/ExampleButton.uss?fileID=7433441132597879392&amp;guid=2e00c3d42cc10dc41b66507748c011f0&amp;type=3#ExampleButton"/>
+    <ui:VisualElement name="home-screen" class="watch-screen home-screen">
+        <ui:VisualElement class="watch-home-header">
+            <ui:Label name="watch-focused-app-label" text="Collection Book" class="watch-focused-app"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="xmb-stage">
+            <ui:VisualElement name="app-carousel" class="app-carousel">
+                <ui:Button name="app-card-preview" tooltip="Preview App" class="app-card app-card-focus app-card-prototype">
+                    <ui:Label text="CB" class="app-card-icon app-card-icon-book"/>
+                    <ui:Label text="Collection Book" class="app-card-title"/>
+                    <ui:Label text="Fish codex" class="app-card-subtitle"/>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="carousel-dots">
+            <ui:VisualElement name="carousel-dot-0" class="carousel-dot carousel-dot-active"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="watch-footer">
+            <ui:Label name="watch-action-label" text="Select an app" class="watch-action-label"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
