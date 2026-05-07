@@ -10,6 +10,7 @@ public class ModelPreviewSpawner : MonoBehaviour
     {
         if (currentModel != null)
             Destroy(currentModel);
+        if (prefab == null) {return;}
 
         currentModel = Instantiate(prefab, spawnPoint);
         currentModel.SetActive(true); 

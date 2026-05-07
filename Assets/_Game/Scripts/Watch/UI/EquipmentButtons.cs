@@ -2,18 +2,24 @@ using System.Collections.Generic;
 using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System;
 
 public class EquipmentButtons
 {
     private VisualElement container;
     private List<Equipment> equipment;
     private VisualElement currentlySelectedButton = null;
+    private Action<Equipment> onEquipmentSelected;
 
     // Pass the specific VisualElement where buttons should live
-    public EquipmentButtons(VisualElement targetElement, List<Equipment> equipment)
+    public EquipmentButtons(VisualElement targetElement, 
+                            List<Equipment> equipment,
+                            Action<Equipment> onEquipmentSelected)
     {
         this.container = targetElement;
         this.equipment = equipment;
+        this.onEquipmentSelected = onEquipmentSelected;
+
         CreateButtons();
     }
 
@@ -62,6 +68,7 @@ public class EquipmentButtons
                 btn.style.backgroundColor = pressedColor;
 
                 OnButtonClick(index);
+                onEquipmentSelected?.Invoke(equipment[index]);
             });
 
             container.Add(btn);

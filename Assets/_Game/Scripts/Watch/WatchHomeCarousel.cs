@@ -134,11 +134,10 @@ public class WatchHomeCarousel : MonoBehaviour
     [SerializeField] private bool allowCollectionBookFallbackToCatchLog = true;
 
     [Header("Equipment")]
-    [SerializeField] GameObject modelPrefab;
-
     [SerializeField] private RenderTexture renderTexture;
     [SerializeField] private ModelPreviewSpawner spawner;
     [SerializeField] private List<Equipment> buyableEquipment;
+    private Button priceButton;
 
     private readonly Dictionary<string, VisualElement> appScreenRoots = new();
     private readonly List<Button> appCards = new();
@@ -516,6 +515,7 @@ public class WatchHomeCarousel : MonoBehaviour
         if (clickedButton.name == "collection-book-back-button" ||
             clickedButton.name == "watch-app-back-button")
         {
+            ShowModel(null); // Delete the spinning rod if instantiated
             ShowHomeScreen();
             evt.StopPropagation();
         }
@@ -735,30 +735,62 @@ public class WatchHomeCarousel : MonoBehaviour
     private void ShowRotatingModelScreen()
     {
         var stackElement = root.Q<VisualElement>("button-stack");
+        priceButton = root.Q<Button>("price-button");
+        priceButton.style.display = DisplayStyle.None;
+
         if (stackElement != null)
         {
             // Create the buttons
-            new EquipmentButtons(stackElement, buyableEquipment);
+            new EquipmentButtons(
+                    stackElement,
+                    buyableEquipment,
+                    OnEquipmentSelected
+                );
         }
+    }
 
+    private void OnEquipmentSelected(Equipment equipment){
         // Find the UI element for the preview
         var previewSlot = root.Q<VisualElement>("model-preview-slot");
-        
+
         // Set the background to the Render Texture
         if (previewSlot != null && renderTexture != null)
         {
             previewSlot.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(renderTexture));
         }
         // 2. Tell preview system which model to show
-        if (modelPrefab != null)
-        {
-            ShowModel(modelPrefab);
-        }
+        ShowModel(equipment.fishingRodUI);
+
+        // Update price display
+        ShowPrice(equipment);
     }
 
     public void ShowModel(GameObject prefab)
     {
         spawner.ShowModel(prefab);
+    }
+
+    private void ShowPrice(Equipment equipment)
+    {
+        priceButton.style.display = DisplayStyle.Flex;
+
+        if (!equipment.purchasedBefore)
+        {
+            priceButton.SetEnabled(true);
+        }
+
+        priceButton.RegisterCallback<ClickEvent>(evt =>
+            {
+                // TODO: Check if you have money
+                priceButton.text = "Bought!";
+                priceButton.SetEnabled(false);
+                equipment.purchasedBefore = true;
+            });
+
+        if (priceButton != null)
+        {
+            priceButton.text = !equipment.purchasedBefore ? $"Buy - ${equipment.price}" : "Bought!";
+        }
     }
 
     private void ShowFishCodex(CollectionBook.EntrySnapshot entry)

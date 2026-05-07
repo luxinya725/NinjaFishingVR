@@ -1,5 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/_Game/UI/UIElements/styles/ExampleButton.uss?fileID=7433441132597879392&amp;guid=2e00c3d42cc10dc41b66507748c011f0&amp;type=3#ExampleButton"/>
+    <Style src="project://database/Assets/_Game/UI/UIElements/styles/PriceButton.uss?fileID=7433441132597879392&amp;guid=07fd5e238daa34eebabf2ae8ab88849d&amp;type=3#PriceButton"/>
     <ui:VisualElement name="equipment-screen" class="watch-screen equipment-screen">
         <ui:VisualElement class="app-page-header">
             <ui:Button name="watch-app-back-button" text="&lt;" tooltip="Back to home" class="app-back-button"/>
@@ -8,8 +9,9 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="equipment-screen" style="flex-grow: 1; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0);">
-            <ui:VisualElement name="button-stack" focusable="true" style="flex-direction: column; width: 50%; height: 45%; padding: 5px; background-image: none; background-color: rgba(0, 255, 255, 0.1); border-color: rgba(47, 255, 127, 0.53); border-left-color: rgba(0, 255, 255, 0.5); border-right-color: rgba(0, 255, 255, 0.5); border-top-color: rgba(0, 255, 255, 0.5); border-bottom-color: rgba(0, 255, 255, 0.5); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px;"/>
-            <ui:VisualElement name="model-preview-slot" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background-color: rgba(0, 255, 255, 0.1); border-left-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-top-width: 2px; border-color: rgba(0, 255, 255, 0.5); border-bottom-left-radius: 10px;"/>
+            <ui:VisualElement name="button-stack" focusable="true" style="flex-direction: column; width: 50%; height: 45%; padding: 5px; background-image: none; background-color: rgba(0, 255, 255, 0.1); border-color: rgba(47, 255, 127, 0.53); border-left-color: rgba(0, 255, 255, 0.5); border-right-color: rgba(0, 255, 255, 0.5); border-top-color: rgba(0, 255, 255, 0.5); border-bottom-color: rgba(0, 255, 255, 0.5); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px;"/>
+            <ui:Button name="price-button" text="BUY" class="shop-button"/>
+            <ui:VisualElement name="model-preview-slot" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background-color: rgba(0, 255, 255, 0.1); border-left-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-top-width: 2px; border-color: rgba(0, 255, 255, 0.5); border-bottom-left-radius: 10px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;"/>
             <ui:Label text="Preview" style="position: absolute; bottom: 10px; left: 10px; color: white; -unity-font-style: bold;"/>
         </ui:VisualElement>
     </ui:VisualElement>
