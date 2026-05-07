@@ -39,6 +39,10 @@ public class WatchWorldSpaceColliderSync : MonoBehaviour
         if (panelCollider == null)
         {
             panelCollider = GetComponent<BoxCollider>();
+            if (panelCollider == null)
+            {
+                panelCollider = gameObject.AddComponent<BoxCollider>();
+            }
         }
     }
 
