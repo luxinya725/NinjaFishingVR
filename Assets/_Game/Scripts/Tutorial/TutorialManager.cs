@@ -34,6 +34,11 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private FishSpawner fishSpawner;
     [SerializeField] private Transform slicingFocusTarget;
 
+    [Header("Tutorial Glow")]
+    [SerializeField] private TutorialGlowTarget rodGlow;
+    [SerializeField] private TutorialGlowTarget katanaGlow;
+    [SerializeField] private TutorialGlowTarget coolerGlow;
+
     [Header("Step Sprites")]
     [SerializeField] private Sprite grabRodSprite;
     [SerializeField] private Sprite castSprite;
@@ -319,6 +324,36 @@ public class TutorialManager : MonoBehaviour
         activeTutorial?.OnFishSliced();
     }
 
+        private void DisableAllGlow()
+    {
+        rodGlow?.SetGlow(false);
+        katanaGlow?.SetGlow(false);
+        coolerGlow?.SetGlow(false);
+    }
+
+    private void EnableGlowForStep(int step)
+    {
+        switch (step)
+        {
+            case ChooseWeaponStep:
+                rodGlow?.SetGlow(true);
+                katanaGlow?.SetGlow(true);
+                break;
+
+            case StoreFishStep:
+                coolerGlow?.SetGlow(true);
+                break;
+
+            case FaceCoolerStep:
+                coolerGlow?.SetGlow(true);
+                break;
+
+            case StartSlicingStep:
+                coolerGlow?.SetGlow(true);
+                break;
+        }
+    }
+
     private void CompleteAndAdvance(int nextStep, float delay = -1f)
     {
         CompleteCurrentStep();
@@ -411,6 +446,9 @@ public class TutorialManager : MonoBehaviour
 
         currentStep = step;
         stepComplete = false;
+
+        DisableAllGlow();
+        EnableGlowForStep(step);
 
         if (imageFlashCoroutine != null)
         {
@@ -515,6 +553,7 @@ public class TutorialManager : MonoBehaviour
     private void FinishTutorial()
     {
         StopPendingTransitions();
+        DisableAllGlow();
         tutorialFinished = true;
         currentStep = -1;
         stepComplete = true;
