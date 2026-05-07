@@ -46,9 +46,9 @@ GameObject:
   - component: {fileID: 7194623276153818064}
   - component: {fileID: 8622384590840007134}
   - component: {fileID: 389387014716819942}
-  - component: {fileID: 2161515727350526634}
   - component: {fileID: 5802317592238438179}
-  m_Layer: 0
+  - component: {fileID: 1159003598309845097}
+  m_Layer: 5
   m_Name: Hologram
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65,7 +65,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0.245, z: 0}
-  m_LocalScale: {x: 0.092018634, y: 0.08305511, z: 0.111589715}
+  m_LocalScale: {x: 0.08305511, y: 0.08305511, z: 0.111589715}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6712608607550555561}
@@ -88,11 +88,11 @@ MonoBehaviour:
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 650
-  m_WorldSpaceHeight: 450
+  m_WorldSpaceWidth: 1280
+  m_WorldSpaceHeight: 1024
   m_PivotReferenceSize: 0
   m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 2161515727350526634}
+  m_WorldSpaceCollider: {fileID: 1159003598309845097}
 --- !u!114 &7194623276153818064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 42b18d4d13f6434da94f5dd2d38af2f1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WatchHomeCarousel
   uiDocument: {fileID: 5299019322159501915}
   collectionBook: {fileID: 0}
@@ -208,7 +208,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 1159003598309845097}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -282,7 +283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Filtering.XRPokeFilter
   m_Interactable: {fileID: 8622384590840007134}
-  m_PokeCollider: {fileID: 0}
+  m_PokeCollider: {fileID: 1159003598309845097}
   m_PokeConfiguration:
     m_UseConstant: 1
     m_ConstantValue:
@@ -291,7 +292,25 @@ MonoBehaviour:
       m_EnablePokeAngleThreshold: 1
       m_PokeAngleThreshold: 45
     m_Variable: {fileID: 0}
---- !u!65 &2161515727350526634
+--- !u!114 &5802317592238438179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6156939546549861015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5e4adbde1ba477c91419f5610470e22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WatchWorldSpaceColliderSync
+  uiDocument: {fileID: 5299019322159501915}
+  panelCollider: {fileID: 1159003598309845097}
+  panelInteractable: {fileID: 8622384590840007134}
+  pokeFilter: {fileID: 389387014716819942}
+  pixelsPerWorldUnit: 100
+  colliderDepth: 0.01
+--- !u!65 &1159003598309845097
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -306,28 +325,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.5, y: 4.5, z: 0.01}
+  m_Size: {x: 12.8, y: 10.24, z: 0.01}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5802317592238438179
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6156939546549861015}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5e4adbde1ba477c91419f5610470e22, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::WatchWorldSpaceColliderSync
-  uiDocument: {fileID: 5299019322159501915}
-  panelCollider: {fileID: 2161515727350526634}
-  pixelsPerWorldUnit: 100
-  colliderDepth: 0.01
 --- !u!1001 &532921659300552256
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -453,6 +456,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WatchHologramToggle
   uiObject: {fileID: 6156939546549861015}
+  ensureXRUIEventSystem: 1
+  triggerInteractable: {fileID: 2746290298071694568}
+  allowSelectToggle: 0
 --- !u!114 &2746290298071694568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -501,19 +507,7 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5085639268575475563}
-        m_TargetAssemblyTypeName: WatchHologramToggle, Assembly-CSharp
-        m_MethodName: OnPoked
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
