@@ -78,6 +78,7 @@ GameObject:
   - component: {fileID: 8148693554345177632}
   - component: {fileID: 6802292895746716673}
   - component: {fileID: 2501522666731039273}
+  - component: {fileID: 6895089759889361621}
   m_Layer: 3
   m_Name: CoolerBox
   m_TagString: Untagged
@@ -184,6 +185,34 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &6895089759889361621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4907252771697700758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0572cc8050e50448fb738d9c9b9e1ea8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialGlowTarget
+  targetRenderers:
+  - {fileID: 4622244044632111448}
+  - {fileID: 8869734558945930547}
+  - {fileID: 471130434221344600}
+  - {fileID: 8567641491784181108}
+  - {fileID: 9091548207584073203}
+  - {fileID: 5813703832837766437}
+  glowMaterial: {fileID: 2100000, guid: 1317307f165db477ca2bff7053cdfc12, type: 2}
+  blink: 1
+  blinkSpeed: 4
+  dimBaseColor: {r: 0.5377358, g: 0.53519934, b: 0.53519934, a: 1}
+  brightBaseColor: {r: 1, g: 1, b: 1, a: 1}
+  dimGlowColor: {r: 0.5188679, g: 0.5164204, b: 0.5164204, a: 1}
+  brightGlowColor: {r: 1, g: 1, b: 1, a: 1}
+  dimGlowStrength: 1.5
+  brightGlowStrength: 10
 --- !u!1 &8567490090329212873
 GameObject:
   m_ObjectHideFlags: 0
@@ -250,10 +279,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a28a5618e009e284f84d7feec1686153, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  detectionRadius: 1
-  fishLayer:
-    serializedVersion: 2
-    m_Bits: 1
 --- !u!1001 &4065507283792193704
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -357,6 +382,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8445064804087375208}
   m_SourcePrefab: {fileID: 100100000, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+--- !u!23 &471130434221344600 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -4692082344812482576, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+  m_PrefabInstance: {fileID: 4065507283792193704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1799564950972645768 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6876218604132128480, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
@@ -389,6 +419,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
   m_PrefabInstance: {fileID: 4065507283792193704}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &4622244044632111448 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -554480219339861520, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+  m_PrefabInstance: {fileID: 4065507283792193704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5813703832837766437 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7549714681790551437, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+  m_PrefabInstance: {fileID: 4065507283792193704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7798136311451397170 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3147137642222533478, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
@@ -416,3 +456,18 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4631396922675665762, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+--- !u!23 &8567641491784181108 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -3562921394024755748, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+  m_PrefabInstance: {fileID: 4065507283792193704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8869734558945930547 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -4360551224080595557, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+  m_PrefabInstance: {fileID: 4065507283792193704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &9091548207584073203 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5062116046330215771, guid: 2cd81adc5930c9f449fa2c4bd689de67, type: 3}
+  m_PrefabInstance: {fileID: 4065507283792193704}
+  m_PrefabAsset: {fileID: 0}

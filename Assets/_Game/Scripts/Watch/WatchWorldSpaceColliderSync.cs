@@ -4,7 +4,6 @@ using UnityEngine.UIElements;
 
 [ExecuteAlways]
 [RequireComponent(typeof(UIDocument))]
-[RequireComponent(typeof(BoxCollider))]
 public class WatchWorldSpaceColliderSync : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDocument;
@@ -40,6 +39,10 @@ public class WatchWorldSpaceColliderSync : MonoBehaviour
         if (panelCollider == null)
         {
             panelCollider = GetComponent<BoxCollider>();
+            if (panelCollider == null)
+            {
+                panelCollider = gameObject.AddComponent<BoxCollider>();
+            }
         }
     }
 
