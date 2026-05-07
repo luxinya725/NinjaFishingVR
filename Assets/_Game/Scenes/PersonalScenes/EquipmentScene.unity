@@ -3590,6 +3590,10 @@ PrefabInstance:
       value: Upgrade
       objectReference: {fileID: 0}
     - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
       propertyPath: apps.Array.data[2].iconClass
       value: app-card-icon-equipment
       objectReference: {fileID: 0}
@@ -3605,6 +3609,38 @@ PrefabInstance:
       propertyPath: collectionFishCodexScreenAsset
       value: 
       objectReference: {fileID: 9197481963319205126, guid: 823818275c004bfda5a4c3cedce3c5f4, type: 3}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[0].name
+      value: Silver rod
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[1].name
+      value: Golden rod
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[2].name
+      value: Silver katana
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[3].name
+      value: Golden katana
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[0].price
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[1].price
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[2].price
+      value: 15000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[3].price
+      value: 20000
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

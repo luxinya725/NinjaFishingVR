@@ -138,6 +138,7 @@ public class WatchHomeCarousel : MonoBehaviour
 
     [SerializeField] private RenderTexture renderTexture;
     [SerializeField] private ModelPreviewSpawner spawner;
+    [SerializeField] private List<Equipment> buyableEquipment;
 
     private readonly Dictionary<string, VisualElement> appScreenRoots = new();
     private readonly List<Button> appCards = new();
@@ -733,18 +734,17 @@ public class WatchHomeCarousel : MonoBehaviour
 
     private void ShowRotatingModelScreen()
     {
-        // 1. Show the UI screen that contains the preview
-        // (whatever you already do to switch screens)
-        // equipmentScreen = root.Q<VisualElement>("equipment-screen");
-        // Debug.LogWarning($"Render tex: {renderTexture.name}");
-        // equipmentScreen.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(renderTexture));
-        
-        // 1. Find the UI element for the preview
-        // var previewSlot = root.Q<VisualElement>("equipment-screen");
+        var stackElement = root.Q<VisualElement>("button-stack");
+        if (stackElement != null)
+        {
+            // Create the buttons
+            new EquipmentButtons(stackElement, buyableEquipment);
+        }
+
+        // Find the UI element for the preview
         var previewSlot = root.Q<VisualElement>("model-preview-slot");
         
-        // 2. Set the background to the Render Texture
-        // Make sure 'renderTexture' is the one the Camera at -1000 is drawing to
+        // Set the background to the Render Texture
         if (previewSlot != null && renderTexture != null)
         {
             previewSlot.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(renderTexture));
@@ -752,7 +752,6 @@ public class WatchHomeCarousel : MonoBehaviour
         // 2. Tell preview system which model to show
         if (modelPrefab != null)
         {
-            Debug.LogWarning($"Showing model: {modelPrefab.name}");
             ShowModel(modelPrefab);
         }
     }
