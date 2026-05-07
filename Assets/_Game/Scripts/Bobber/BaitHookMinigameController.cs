@@ -71,12 +71,14 @@ public class BaitHookMinigameController : MonoBehaviour
     [SerializeField] private float circleTurnSpeedDegrees = 180f;
 
     [SerializeField] private SoundDefinition audioBeginMinigame;
+    [SerializeField] private SoundDefinition audioFishCaught;
 
     private bool hookMinigameActive = false;
     private bool fishWasCaught = false;
     // Signed progress in range [-1, 1].
     // > 0 = green catch ring, < 0 = red escape ring.
     private float hookProgress = 0f;
+    private bool bobberInsideCircle = false;
     private float activeFillPerSecond = 0f;
     private float activeDrainPerSecond = 0f;
     private float activeFailFillPerSecond = 0f;
@@ -117,13 +119,12 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private IEnumerator HapticLoop()
     {
-            while (true)
+        while (true)
         {
-            HapticManager.Instance.Play(
-                HapticManager.HapticType.FishingRod_Catching,
-                "right"
-            ); // TODO: fix hand
-
+            if (!bobberInsideCircle)
+            {
+                HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Minigame_Failing, "right"); // TODO: fix hand
+            }
             yield return new WaitForSeconds(0.1f);
         }
     }
@@ -237,6 +238,8 @@ public class BaitHookMinigameController : MonoBehaviour
         hookMinigameActive = false;
         StopCoroutine(hapticRoutine);
         hapticRoutine = null;
+        HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Minigame_Won, "both");
+
         if (activeHookTargetCircle != null)
         {
             activeHookTargetCircle.gameObject.SetActive(false);
@@ -299,7 +302,7 @@ public class BaitHookMinigameController : MonoBehaviour
             new Vector2(transform.position.x, transform.position.z),
             new Vector2(hookCirclePosition.x, hookCirclePosition.z));
 
-        bool bobberInsideCircle = horizontalDistance <= GetCircleRadius();
+        bobberInsideCircle = horizontalDistance <= GetCircleRadius();
         lastBobberInsideCircle = bobberInsideCircle;
         if (bobberInsideCircle)
         {
@@ -318,6 +321,7 @@ public class BaitHookMinigameController : MonoBehaviour
         if (hookProgress >= 1f)
         {
             fishWasCaught = true;
+            OneShotAudioManager.instance.PlayClip(audioFishCaught, transform.position);
             CollectionBook.book.UpdateEntry(fish.fishName, fish.transform.localScale);
             Debug.Log($"{fish.fishName} caught!!!");
             Debug.Log($"{CollectionBook.book.GetEntry(fish.fishName)}");

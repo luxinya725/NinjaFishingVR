@@ -18,6 +18,7 @@ public class FishCatch : MonoBehaviour
     [SerializeField] private float velocityExcessBudget = 2.0f;        // seconds worth of budget
 
     public bool HasOwnerBait => ownerBait != null;
+    public Bait OwnerBait => ownerBait;
     private float accumulatedVelocityExcess;
 
     private void Awake()
@@ -34,8 +35,8 @@ public class FishCatch : MonoBehaviour
         accumulatedVelocityExcess += excess * Time.deltaTime;
         accumulatedVelocityExcess = Mathf.Max(0f, accumulatedVelocityExcess);
 
-        if (accumulatedVelocityExcess >= velocityExcessBudget)
-            ownerBait.ReleaseCaughtFish();
+        // if (accumulatedVelocityExcess >= velocityExcessBudget)
+        //     ownerBait.ReleaseCaughtFish();
     }
 
     public void AttachToBobberPhysics(Transform bobberHookPoint, Bait bait)

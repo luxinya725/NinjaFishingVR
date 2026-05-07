@@ -1,8 +1,8 @@
-using UnityEditor.ShortcutManagement;
+// using UnityEditor.ShortcutManagement;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
-[RequireComponent(typeof(Rigidbody))]
 
+[RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(XRGrabInteractable))]
 public class FishCompetitor : MonoBehaviour
 {
@@ -11,13 +11,16 @@ public class FishCompetitor : MonoBehaviour
     // [Tooltip("Higher number = more likely to spawn")]
     [SerializeField] private float spawnWeight = 50f;
     [SerializeField] private float swimSpeed = 3f;
-    [SerializeField] private float biteSpeed = 6f;
+    private float biteSpeed = 1f;
     [SerializeField] private float despawnProbability = 10f;
     // [Tooltip("Chance of biting (0-1)")]
-    [SerializeField] private float biteProbability = 0.2f;
     // [Tooltip("Hook minigame difficulty: 0 = easy, 1 = hard. If <= 0, Bait can infer difficulty from fish stats.")]
     [Range(0f, 1f)]
     [SerializeField] private float minigameDifficulty = 0f;
+    [Range(0f, 1f)]
+    [SerializeField] private float attractionProbability = 0f;
+    [Range(0f, 1f)]
+    [SerializeField] private float biteProbability = 0.2f;
 
     public enum FishState { Idle, Attracted, Biting, BiteFail, Hooked, Caught }
     
@@ -39,6 +42,7 @@ public class FishCompetitor : MonoBehaviour
     private Vector3 swimDirection;
     private Rigidbody fishRigidbody;
     private XRGrabInteractable grabInteractable;
+    private FishCatch fishCatch;
     private Vector3 initialBitePosition;
 
     private float surfaceTopOffset;
@@ -57,32 +61,39 @@ public class FishCompetitor : MonoBehaviour
 
     public string FishName => fishName;
     public float BiteProbability => biteProbability;
+    public float AttractionProbability => attractionProbability;
     public float MinigameDifficulty => minigameDifficulty;
     public float DespawnProbability => despawnProbability;
     public float SwimSpeed => swimSpeed * 0.2f;
     public float SpawnWeight => spawnWeight;
+    public bool IsSliceable => currentState == FishState.Caught;
     public FishState CurrentState => currentState;
+
+    [SerializeField] private float bumpMinSpeed = 0.1f;
+    [SerializeField] private float bumpMaxSpeed = 0.6f;
+    [SerializeField] private SoundDefinition audioBump;
+
+
+    public void Awake()
+    {
+        grabInteractable = GetComponent<XRGrabInteractable>();
+        fishCatch = GetComponent<FishCatch>();
+        fishRigidbody = GetComponent<Rigidbody>();
+        
+        biteSpeed = swimSpeed*1.2f;
+    }
 
     public void InitializeIdle(FishRaceManager fishRaceManager)
     {
-        grabInteractable = GetComponent<XRGrabInteractable>();
         grabInteractable.enabled = false;
-
         this.fishRaceManager = fishRaceManager;
+
         currentState = FishState.Idle;
-
-        // Setup Rigidbody for swimming (no gravity, kinematic movement)
-        fishRigidbody = GetComponent<Rigidbody>();
-        if (fishRigidbody == null)
-        {
-            fishRigidbody = gameObject.AddComponent<Rigidbody>();
-        }
-
         fishRigidbody.useGravity = false;
         fishRigidbody.isKinematic = true;
 
+        biteSpeed = swimSpeed*1.2f;
         RefreshSurfaceTopOffset();
-
         PickNewWanderTarget();
     }
 
@@ -135,7 +146,10 @@ public class FishCompetitor : MonoBehaviour
 
     private void WanderAroundLake()
     {
-        Vector3 toTarget = wanderTarget - transform.position;
+        Vector3 flatWanderTarget = wanderTarget;
+        flatWanderTarget.y = transform.position.y;
+
+        Vector3 toTarget = flatWanderTarget - transform.position;
 
         if (toTarget.sqrMagnitude < 1.0f * 1.0f)
         {
@@ -157,16 +171,12 @@ public class FishCompetitor : MonoBehaviour
         Vector3 toTarget = targetPosition - transform.position;
 
         if (toTarget.sqrMagnitude < 0.001f)
-        {
             return transform.position;
-        }
 
         Vector3 desiredDirection = toTarget.normalized;
 
         if (swimDirection.sqrMagnitude < 0.001f)
-        {
             swimDirection = transform.forward;
-        }
 
         swimDirection = Vector3.RotateTowards(
             swimDirection,
@@ -306,7 +316,6 @@ public class FishCompetitor : MonoBehaviour
 
         if (canAttemptBite)
         {
-            HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Bite, "right"); // TODO: Get the fishing rod hand and play that
             biteAttemptTimer = 0f;
             bool forceHook = (maxFailedBiteAttemptsBeforeAutoHook > 0 && failedBiteAttempts >= maxFailedBiteAttemptsBeforeAutoHook)
                 || (maxBiteTimeBeforeAutoHook > 0f && biteStateElapsed >= maxBiteTimeBeforeAutoHook);
@@ -317,10 +326,12 @@ public class FishCompetitor : MonoBehaviour
                 OnHooked();
                 targetBait.DeclareWinner(this);
                 // Debug.Log("Fish hooked. Starting hook minigame.");
+                HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Hooked, "right"); // TODO: Get the fishing rod hand and play that
                 return;
             }
             else
             {
+                HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Bite, "right"); // TODO: Get the fishing rod hand and play that
                 failedBiteAttempts++;
                 // Debug.Log("failed bite, backing off");
                 currentState = FishState.BiteFail;
@@ -349,6 +360,7 @@ public class FishCompetitor : MonoBehaviour
     {
         if (!HasTargetBait())
         {
+            // OnLoseRace();
             return;
         }
 
@@ -356,6 +368,7 @@ public class FishCompetitor : MonoBehaviour
 
         if (hookMinigame == null || !hookMinigame.IsActive)
         {
+            // OnLoseRace();
             return;
         }
 
@@ -444,11 +457,6 @@ public class FishCompetitor : MonoBehaviour
 
     private void MoveToPosition(Vector3 nextPos)
     {
-        // if (fishRigidbody != null)
-        // {
-        //     fishRigidbody.MovePosition(nextPos);
-        //     return;
-        // }
         transform.position = nextPos;
     }
 
@@ -521,11 +529,6 @@ public class FishCompetitor : MonoBehaviour
     {
         targetBait = null;
         currentState = FishState.Caught;
-
-        if (fishRigidbody == null)
-        {
-            fishRigidbody = GetComponent<Rigidbody>();
-        }
         fishRigidbody.useGravity = true;
         fishRigidbody.isKinematic = false;
     }
@@ -540,14 +543,8 @@ public class FishCompetitor : MonoBehaviour
     {
         targetBait = null;
         currentState = FishState.Idle;
-
-        if (fishRigidbody == null) { fishRigidbody = GetComponent<Rigidbody>(); }
-
-        if (fishRigidbody != null)
-        {
-            fishRigidbody.useGravity = false;
-            fishRigidbody.isKinematic = true;
-        }
+        fishRigidbody.useGravity = false;
+        fishRigidbody.isKinematic = true;
         PickNewWanderTarget();
     }
 
@@ -569,5 +566,40 @@ public class FishCompetitor : MonoBehaviour
     {
         if (!other.CompareTag("Water")) { return; }
         ReactivateInWater();
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        // if (collision.gameObject.layer != 3) return; // 3 = Ground layer
+        // Debug.Log($"[FishCatch] Collision check. Current rigid body speed is: {fishRigidbody.linearVelocity.magnitude}");
+        float volumeFactor = Mathf.InverseLerp(bumpMinSpeed, bumpMaxSpeed, fishRigidbody.linearVelocity.magnitude);
+        OneShotAudioManager.instance.PlayClip(audioBump, transform.position, volumeFactor);
+        // Consider adding a cool down to this audio with an OnCollisionExit...
+    }
+
+    public void Slice()
+    {
+        fishRaceManager?.TryRemoveFish(this);
+        FishCatch fishCatch = GetComponent<FishCatch>();
+        if (fishCatch.HasOwnerBait)
+        {
+            Debug.Log("hasOwnerBait!");
+            fishCatch.OwnerBait.ReleaseCaughtFish();
+        }
+        Destroy(gameObject);
+    }
+
+    public bool CanDetect()
+    {
+        if (currentState != FishState.Caught && currentState != FishState.Hooked) return false;
+        return true;
+    }
+
+    public bool CanCollect()
+    {
+        if (currentState != FishState.Caught && currentState != FishState.Hooked) return false;
+        if (fishCatch.HasOwnerBait) { fishCatch.OwnerBait.ReleaseCaughtFish(); }
+        // if (grabInteractable.isSelected) return false;
+        return true;
     }
 }

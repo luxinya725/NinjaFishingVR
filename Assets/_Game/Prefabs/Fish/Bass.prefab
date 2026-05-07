@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 16.67
+      value: 20.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 16.67
+      value: 20.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 16.67
+      value: 20.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -219,6 +219,18 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Fish
       objectReference: {fileID: 0}
+    - target: {fileID: 373842736304189811, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: hueShiftRange
+      value: 0.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 373842736304189811, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: lengthVariance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2457828859370494204, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: m_Mass
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 2935564725788846587, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -281,23 +293,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: swimSpeed
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: spawnWeight
-      value: 20
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: biteProbability
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
-      propertyPath: despawnProbability
-      value: 12
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: minigameDifficulty
-      value: 0.1
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: biteDetectionRadius
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: attractionProbability
+      value: 0.7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
