@@ -742,7 +742,7 @@ public class WatchHomeCarousel : MonoBehaviour
         // 1. Find the UI element for the preview
         // var previewSlot = root.Q<VisualElement>("equipment-screen");
         var previewSlot = root.Q<VisualElement>("model-preview-slot");
-
+        
         // 2. Set the background to the Render Texture
         // Make sure 'renderTexture' is the one the Camera at -1000 is drawing to
         if (previewSlot != null && renderTexture != null)

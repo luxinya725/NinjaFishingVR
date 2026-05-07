@@ -681,6 +681,7 @@ MonoBehaviour:
   bobberGravityMultiplier: 0.05
   tautVelocityDamping: 0.35
   secondLastPos: {x: 0, y: 0, z: 0}
+  lastPos: {x: 0, y: 0, z: 0}
 --- !u!1001 &856828924239029270
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -754,6 +755,10 @@ PrefabInstance:
       value: Spool
       objectReference: {fileID: 0}
     - target: {fileID: 6732398567079961185, guid: b9e53688669c4b747bb37ed7b2003bda, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -47.4701
+      objectReference: {fileID: 0}
+    - target: {fileID: 6732398567079961185, guid: b9e53688669c4b747bb37ed7b2003bda, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0
       objectReference: {fileID: 0}
@@ -771,7 +776,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6732398567079961185, guid: b9e53688669c4b747bb37ed7b2003bda, type: 3}
       propertyPath: m_ConstrainProportionsScale
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
