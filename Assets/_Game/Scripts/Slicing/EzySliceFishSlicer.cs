@@ -15,6 +15,8 @@ public class EzySliceFishSlicer : MonoBehaviour
   public float explosionForce = 3f;
   public float upwardForce = 1f;
   public float destroyAfterSeconds = 4f;
+  // How long to wait after FishLife object is spawned before it can be sliced in seconds
+  public float sliceCooldown = 0.5f;
 
   private Vector3 lastTipPosition;
   private Vector3 lastBasePosition;
@@ -91,8 +93,13 @@ public class EzySliceFishSlicer : MonoBehaviour
     if (!rootObject.CompareTag("Fish"))
       return;
 
+    // Make sure it's a caught fish
     FishCompetitor fish = rootObject.GetComponent<FishCompetitor>();
-    if (!fish.IsSliceable) { return; }
+    if (fish != null && !fish.IsSliceable) { return; }
+
+    // Make sure cooldown has been reached before enable slicing
+    FishLife lifetime = rootObject.GetComponent<FishLife>();
+    if (lifetime != null && !lifetime.SliceCoolDownReached(sliceCooldown)) { return; }
 
     int rootId = rootObject.GetInstanceID();
     if (slicedRoots.Contains(rootId))
@@ -167,7 +174,15 @@ public class EzySliceFishSlicer : MonoBehaviour
 
     OneShotAudioManager.instance.PlayVariation(splatAudio, transform.position);
     TutorialManager.NotifyFishSliced();
-    fish.Slice();
+    if (fish != null)
+    {
+      fish.Slice();
+    }
+    else
+    {
+      Destroy(rootObject);
+    }
+
     // Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
   }
 
@@ -178,7 +193,7 @@ public class EzySliceFishSlicer : MonoBehaviour
 
     // Prevent freshly sliced halves from being sliced again while they are still
     // overlapping the blade trigger, which was causing recursive fragmentation.
-    hullObject.tag = "Untagged";
+    hullObject.tag = "Fish";
 
     // EzySlice creates a fresh GameObject at root, so re-apply the source mesh's
     // world transform to keep the halves where the fish was cut.
@@ -200,6 +215,7 @@ public class EzySliceFishSlicer : MonoBehaviour
     rb.angularVelocity = Vector3.zero;
     rb.AddForce(forceDirection * explosionForce + Vector3.up * upwardForce, ForceMode.Impulse);
 
-    Destroy(hullObject, destroyAfterSeconds);
+    hullObject.AddComponent<FishLife>();
+    // Destroy(hullObject, destroyAfterSeconds);
   }
 }

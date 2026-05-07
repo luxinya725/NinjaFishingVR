@@ -154,6 +154,7 @@ public class FishSpawnerAir : MonoBehaviour
         CleanupSpawnedColliderCache();
 
         Vector3 spawnPosition = GetRandomPointOnTopFace(airSpawnBox);
+        spawnPosition += airSpawnBox.transform.up * 10f; // TODO: Hotfix
         FishCompetitor newFish = Instantiate(prefab, spawnPosition, UnityEngine.Random.rotation, transform);
 
         // Same component logic as your old spawner.
@@ -175,6 +176,10 @@ public class FishSpawnerAir : MonoBehaviour
             rb.useGravity = true;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
+            rb.WakeUp();
+
+            Physics.SyncTransforms();
+            rb.AddForce(Vector3.up * 0.01f, ForceMode.Impulse);
         }
 
         RegisterNoCollisionWithOtherSpawnedFish(newFish);
