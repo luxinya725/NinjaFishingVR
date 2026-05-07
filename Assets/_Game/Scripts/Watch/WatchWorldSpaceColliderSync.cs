@@ -4,7 +4,6 @@ using UnityEngine.UIElements;
 
 [ExecuteAlways]
 [RequireComponent(typeof(UIDocument))]
-[RequireComponent(typeof(BoxCollider))]
 public class WatchWorldSpaceColliderSync : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDocument;
