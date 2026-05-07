@@ -1,6 +1,8 @@
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.XR.Interaction.Toolkit.Filtering;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 [ExecuteAlways]
 [RequireComponent(typeof(UIDocument))]
@@ -8,6 +10,8 @@ public class WatchWorldSpaceColliderSync : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDocument;
     [SerializeField] private BoxCollider panelCollider;
+    [SerializeField] private XRBaseInteractable panelInteractable;
+    [SerializeField] private XRPokeFilter pokeFilter;
     [SerializeField] private float pixelsPerWorldUnit = 100f;
     [SerializeField] private float colliderDepth = 0.01f;
 
@@ -24,6 +28,16 @@ public class WatchWorldSpaceColliderSync : MonoBehaviour
     }
 
     private void Awake()
+    {
+        SyncNow();
+    }
+
+    private void OnEnable()
+    {
+        SyncNow();
+    }
+
+    public void SyncNow()
     {
         ResolveReferences();
         SyncCollider();
@@ -43,6 +57,16 @@ public class WatchWorldSpaceColliderSync : MonoBehaviour
             {
                 panelCollider = gameObject.AddComponent<BoxCollider>();
             }
+        }
+
+        if (panelInteractable == null)
+        {
+            panelInteractable = GetComponent<XRBaseInteractable>();
+        }
+
+        if (pokeFilter == null)
+        {
+            pokeFilter = GetComponent<XRPokeFilter>();
         }
     }
 
@@ -66,6 +90,8 @@ public class WatchWorldSpaceColliderSync : MonoBehaviour
         );
         panelCollider.center = Vector3.zero;
         AssignWorldSpaceCollider(uiDocument, panelCollider);
+        AssignInteractableCollider(panelInteractable, panelCollider);
+        AssignPokeFilter(pokeFilter, panelInteractable, panelCollider);
     }
 
     private Vector2 ReadWorldSpacePanelSize(UIDocument document)
@@ -105,5 +131,37 @@ public class WatchWorldSpaceColliderSync : MonoBehaviour
 
         FieldInfo field = document.GetType().GetField("m_WorldSpaceCollider", Flags);
         field?.SetValue(document, collider);
+    }
+
+    private void AssignInteractableCollider(XRBaseInteractable interactable, Collider collider)
+    {
+        if (interactable == null || collider == null)
+        {
+            return;
+        }
+
+        interactable.colliders.RemoveAll(existingCollider => existingCollider == null);
+        if (!interactable.colliders.Contains(collider))
+        {
+            interactable.colliders.Add(collider);
+        }
+    }
+
+    private void AssignPokeFilter(XRPokeFilter filter, XRBaseInteractable interactable, Collider collider)
+    {
+        if (filter == null)
+        {
+            return;
+        }
+
+        if (interactable != null && filter.pokeInteractable != interactable)
+        {
+            filter.pokeInteractable = interactable;
+        }
+
+        if (collider != null && filter.pokeCollider != collider)
+        {
+            filter.pokeCollider = collider;
+        }
     }
 }
