@@ -789,6 +789,17 @@ MonoBehaviour:
   orbitSmoothSpeed: 5
   positionSmoothSpeed: 10
   rotationSmoothSpeed: 10
+--- !u!114 &293680938 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8434491558285981277, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
+  m_PrefabInstance: {fileID: 3211711317668559413}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0572cc8050e50448fb738d9c9b9e1ea8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialGlowTarget
 --- !u!1 &314127538
 GameObject:
   m_ObjectHideFlags: 0
@@ -1123,6 +1134,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1876138910}
     - target: {fileID: 7922425109956672347, guid: 06c07be9e1167d6459159bf32d62a2bb, type: 3}
+      propertyPath: rodGlow
+      value: 
+      objectReference: {fileID: 1966627427}
+    - target: {fileID: 7922425109956672347, guid: 06c07be9e1167d6459159bf32d62a2bb, type: 3}
       propertyPath: bodyText
       value: 
       objectReference: {fileID: 266489060}
@@ -1134,6 +1149,14 @@ PrefabInstance:
       propertyPath: titleText
       value: 
       objectReference: {fileID: 266489061}
+    - target: {fileID: 7922425109956672347, guid: 06c07be9e1167d6459159bf32d62a2bb, type: 3}
+      propertyPath: coolerGlow
+      value: 
+      objectReference: {fileID: 293680938}
+    - target: {fileID: 7922425109956672347, guid: 06c07be9e1167d6459159bf32d62a2bb, type: 3}
+      propertyPath: katanaGlow
+      value: 
+      objectReference: {fileID: 1876138912}
     - target: {fileID: 7922425109956672347, guid: 06c07be9e1167d6459159bf32d62a2bb, type: 3}
       propertyPath: showTutorial
       value: 1
@@ -1189,7 +1212,7 @@ PrefabInstance:
       objectReference: {fileID: -8525429354371678379, guid: c348712bda248c246b8c49b3db54643f, type: 3}
     - target: {fileID: 1021425571510510406, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1105484101579435066, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: m_JumpInput.m_InputSourceMode
@@ -3274,6 +3297,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
+--- !u!114 &1876138912 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8499498307737877344, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+  m_PrefabInstance: {fileID: 5741704942127682055}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0572cc8050e50448fb738d9c9b9e1ea8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialGlowTarget
 --- !u!1001 &1884079484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3379,6 +3413,17 @@ MonoBehaviour:
   rodLogic: {fileID: 1966627421}
   rodLine: {fileID: 317094958}
   bobberRotation: {fileID: 1697945871}
+--- !u!114 &1966627427 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1062104957575103450, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+  m_PrefabInstance: {fileID: 1172675890}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966627420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0572cc8050e50448fb738d9c9b9e1ea8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialGlowTarget
 --- !u!4 &2068504419 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8707259750993806945, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
