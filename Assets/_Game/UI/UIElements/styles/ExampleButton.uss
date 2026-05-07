@@ -5,59 +5,59 @@
     color: #eef7ff;
     background-image: url("project://database/Assets/_Game/UI/popup_empty.png?fileID=2800000&guid=02ea866b95a45f54cb2a61aef37a0b23&type=3#popup_empty");
     -unity-background-scale-mode: stretch-to-fill;
-    font-size: 15px;
+    font-size: 30.72px;
 }
 
 .watch-glass {
     flex-grow: 1;
-    margin-top: 18px;
-    margin-right: 20px;
-    margin-bottom: 18px;
-    margin-left: 20px;
-    padding-top: 16px;
-    padding-right: 18px;
-    padding-bottom: 14px;
-    padding-left: 18px;
+    margin-top: 43.52px;
+    margin-right: 48.64px;
+    margin-bottom: 43.52px;
+    margin-left: 48.64px;
+    padding-top: 35.84px;
+    padding-right: 40.96px;
+    padding-bottom: 33.28px;
+    padding-left: 40.96px;
     background-color: rgba(7, 15, 28, 0.82);
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 2px;
-    border-left-width: 1px;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
     border-top-color: rgba(184, 224, 255, 0.42);
     border-right-color: rgba(184, 224, 255, 0.24);
     border-bottom-color: rgba(0, 0, 0, 0.42);
     border-left-color: rgba(184, 224, 255, 0.24);
-    border-radius: 8px;
+    border-radius: 15.36px;
 }
 
 .watch-status-bar {
-    height: 38px;
+    height: 84.48px;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding-left: 10px;
-    padding-right: 10px;
-    border-bottom-width: 1px;
+    padding-left: 23.04px;
+    padding-right: 23.04px;
+    border-bottom-width: 2.56px;
     border-bottom-color: rgba(194, 226, 255, 0.22);
 }
 
 .watch-status-label {
-    width: 86px;
+    width: 168.96px;
     color: rgba(216, 238, 255, 0.82);
-    font-size: 13px;
+    font-size: 25.6px;
     -unity-text-align: middle-center;
 }
 
 .watch-time-label {
     flex-grow: 1;
     color: #ffffff;
-    font-size: 23px;
+    font-size: 48.64px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
 
 .watch-home-header {
-    height: 66px;
+    height: 138.24px;
     align-items: center;
     justify-content: center;
 }
@@ -78,16 +78,16 @@
 }
 
 .watch-os-title {
-    height: 22px;
+    height: 43.52px;
     color: rgba(152, 213, 255, 0.9);
-    font-size: 15px;
+    font-size: 30.72px;
     -unity-text-align: middle-center;
 }
 
 .watch-focused-app {
-    height: 34px;
+    height: 71.68px;
     color: #ffffff;
-    font-size: 27px;
+    font-size: 56.32px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -102,34 +102,34 @@
 
 .app-carousel {
     position: relative;
-    width: 380px;
-    height: 176px;
+    width: 870.4px;
+    height: 396.8px;
     align-items: center;
     justify-content: center;
 }
 
 .app-card {
     position: absolute;
-    width: 120px;
-    height: 148px;
-    top: 14px;
-    left: 130px;
-    padding-top: 13px;
-    padding-right: 8px;
-    padding-bottom: 10px;
-    padding-left: 8px;
+    width: 243.2px;
+    height: 302.08px;
+    top: 46.08px;
+    left: 313.6px;
+    padding-top: 28.16px;
+    padding-right: 17.92px;
+    padding-bottom: 20.48px;
+    padding-left: 17.92px;
     align-items: center;
     justify-content: center;
     background-color: rgba(30, 58, 91, 0.78);
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 3px;
-    border-left-width: 1px;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 6.4px;
+    border-left-width: 2.56px;
     border-top-color: rgba(226, 246, 255, 0.54);
     border-right-color: rgba(226, 246, 255, 0.28);
     border-bottom-color: rgba(0, 0, 0, 0.62);
     border-left-color: rgba(226, 246, 255, 0.28);
-    border-radius: 8px;
+    border-radius: 15.36px;
     transition-duration: 0.24s;
     white-space: normal;
 }
@@ -153,53 +153,53 @@
 }
 
 .app-card-left-one {
-    translate: -116px 10px;
+    translate: -243.2px 23.04px;
     rotate: -8deg;
     scale: 0.82 0.82;
     opacity: 0.68;
 }
 
 .app-card-right-one {
-    translate: 116px 10px;
+    translate: 243.2px 23.04px;
     rotate: 8deg;
     scale: 0.82 0.82;
     opacity: 0.68;
 }
 
 .app-card-left-two {
-    translate: -198px 22px;
+    translate: -409.6px 46.08px;
     rotate: -14deg;
     scale: 0.58 0.58;
     opacity: 0.34;
 }
 
 .app-card-right-two {
-    translate: 198px 22px;
+    translate: 409.6px 46.08px;
     rotate: 14deg;
     scale: 0.58 0.58;
     opacity: 0.34;
 }
 
 .app-card-hidden {
-    translate: 0 42px;
+    translate: 0 92.16px;
     scale: 0.42 0.42;
     opacity: 0;
 }
 
 .app-card-icon {
-    width: 70px;
-    height: 60px;
-    margin-bottom: 8px;
-    border-radius: 7px;
+    width: 143.36px;
+    height: 122.88px;
+    margin-bottom: 17.92px;
+    border-radius: 12.8px;
     color: #ffffff;
-    font-size: 24px;
+    font-size: 48.64px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
 
 .app-card-icon-image {
-    width: 62px;
-    height: 52px;
+    width: 125.44px;
+    height: 104.96px;
 }
 
 .app-card-icon-book {
@@ -224,9 +224,9 @@
 
 .app-card-title {
     width: 100%;
-    min-height: 34px;
+    min-height: 69.12px;
     color: #ffffff;
-    font-size: 14px;
+    font-size: 28.16px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
     white-space: normal;
@@ -234,93 +234,93 @@
 
 .app-card-subtitle {
     width: 100%;
-    height: 22px;
+    height: 43.52px;
     color: rgba(225, 241, 255, 0.72);
-    font-size: 11px;
+    font-size: 23.04px;
     -unity-text-align: middle-center;
 }
 
 .carousel-dots {
-    height: 24px;
+    height: 51.2px;
     flex-direction: row;
     align-items: center;
     justify-content: center;
 }
 
 .carousel-dot {
-    width: 6px;
-    height: 6px;
-    margin-left: 4px;
-    margin-right: 4px;
+    width: 12.8px;
+    height: 12.8px;
+    margin-left: 8.96px;
+    margin-right: 8.96px;
     background-color: rgba(217, 239, 255, 0.32);
-    border-radius: 3px;
+    border-radius: 6.4px;
 }
 
 .carousel-dot-active {
-    width: 20px;
+    width: 43.52px;
     background-color: #ffffff;
 }
 
 .watch-footer {
-    height: 44px;
+    height: 94.72px;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding-left: 10px;
-    padding-right: 10px;
-    border-top-width: 1px;
+    padding-left: 23.04px;
+    padding-right: 23.04px;
+    border-top-width: 2.56px;
     border-top-color: rgba(194, 226, 255, 0.18);
 }
 
 .watch-action-label {
     flex-grow: 1;
     color: rgba(234, 248, 255, 0.86);
-    font-size: 13px;
+    font-size: 28.16px;
 }
 
 .watch-brand-label {
-    width: 132px;
+    width: 268.8px;
     color: rgba(152, 213, 255, 0.84);
-    font-size: 12px;
+    font-size: 24.32px;
     -unity-text-align: middle-right;
 }
 
 .collection-book-screen,
 .generic-app-screen,
 .fish-codex-screen {
-    padding-top: 12px;
-    padding-right: 8px;
+    padding-top: 30.72px;
+    padding-right: 23.04px;
     padding-bottom: 0;
-    padding-left: 8px;
+    padding-left: 23.04px;
 }
 
 .app-page-header {
-    height: 58px;
+    height: 117.76px;
     flex-direction: row;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 23.04px;
 }
 
 .app-back-button {
-    width: 42px;
-    height: 42px;
-    margin-right: 10px;
+    width: 87.04px;
+    height: 87.04px;
+    margin-right: 23.04px;
     padding-top: 0;
     padding-right: 0;
-    padding-bottom: 3px;
+    padding-bottom: 6.4px;
     padding-left: 0;
     color: #ffffff;
     background-color: #214967;
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 2px;
-    border-left-width: 1px;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
     border-top-color: rgba(226, 246, 255, 0.58);
     border-right-color: rgba(226, 246, 255, 0.32);
     border-bottom-color: rgba(0, 0, 0, 0.72);
     border-left-color: rgba(226, 246, 255, 0.32);
-    border-radius: 7px;
-    font-size: 25px;
+    border-radius: 12.8px;
+    font-size: 53.76px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -336,16 +336,16 @@
 }
 
 .app-page-title {
-    height: 32px;
+    height: 64px;
     color: #ffffff;
-    font-size: 24px;
+    font-size: 51.2px;
     -unity-font-style: bold;
 }
 
 .app-page-subtitle {
-    height: 20px;
+    height: 40.96px;
     color: rgba(189, 224, 250, 0.82);
-    font-size: 12px;
+    font-size: 28.16px;
 }
 
 .generic-app-body {
@@ -353,14 +353,14 @@
     min-height: 0;
     align-items: center;
     justify-content: center;
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 46.08px;
+    padding-right: 46.08px;
 }
 
 .generic-app-message {
     width: 100%;
     color: rgba(238, 247, 255, 0.9);
-    font-size: 15px;
+    font-size: 33.28px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
     white-space: normal;
@@ -376,33 +376,33 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-start;
-    padding-top: 2px;
-    padding-bottom: 8px;
+    padding-top: 7.68px;
+    padding-bottom: 20.48px;
 }
 
 .fish-entry-button {
-    width: 88px;
-    height: 106px;
-    margin-left: 5px;
-    margin-right: 5px;
-    margin-top: 4px;
-    margin-bottom: 6px;
-    padding-top: 6px;
-    padding-right: 5px;
-    padding-bottom: 5px;
-    padding-left: 5px;
+    width: 189.44px;
+    height: 222.72px;
+    margin-left: 10.24px;
+    margin-right: 10.24px;
+    margin-top: 10.24px;
+    margin-bottom: 15.36px;
+    padding-top: 15.36px;
+    padding-right: 10.24px;
+    padding-bottom: 10.24px;
+    padding-left: 10.24px;
     align-items: center;
     justify-content: center;
     background-color: #143049;
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 2px;
-    border-left-width: 1px;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
     border-top-color: rgba(226, 246, 255, 0.44);
     border-right-color: rgba(226, 246, 255, 0.22);
     border-bottom-color: rgba(0, 0, 0, 0.72);
     border-left-color: rgba(226, 246, 255, 0.22);
-    border-radius: 7px;
+    border-radius: 12.8px;
 }
 
 .fish-entry-button:hover {
@@ -418,16 +418,16 @@
 }
 
 .fish-entry-image {
-    width: 64px;
-    height: 58px;
-    margin-bottom: 4px;
+    width: 135.68px;
+    height: 122.88px;
+    margin-bottom: 10.24px;
 }
 
 .fish-entry-name {
-    width: 76px;
-    height: 28px;
+    width: 161.28px;
+    height: 58.88px;
     color: #ffffff;
-    font-size: 11px;
+    font-size: 23.04px;
     white-space: normal;
     -unity-text-align: middle-center;
 }
@@ -446,36 +446,36 @@
 }
 
 .dex-info-strip {
-    height: 42px;
-    margin-left: 10px;
-    margin-right: 10px;
+    height: 89.6px;
+    margin-left: 23.04px;
+    margin-right: 23.04px;
     flex-direction: row;
     align-items: center;
-    border-bottom-width: 1px;
+    border-bottom-width: 2.56px;
     border-bottom-color: rgba(194, 226, 255, 0.22);
 }
 
 .dex-back-button {
-    width: 32px;
-    height: 30px;
-    margin-left: 2px;
-    margin-right: 10px;
+    width: 69.12px;
+    height: 64px;
+    margin-left: 5.12px;
+    margin-right: 23.04px;
     padding-top: 0;
     padding-right: 0;
-    padding-bottom: 2px;
+    padding-bottom: 5.12px;
     padding-left: 0;
     color: #ffffff;
     background-color: #214967;
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 2px;
-    border-left-width: 1px;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
     border-top-color: rgba(226, 246, 255, 0.58);
     border-right-color: rgba(226, 246, 255, 0.32);
     border-bottom-color: rgba(0, 0, 0, 0.72);
     border-left-color: rgba(226, 246, 255, 0.32);
-    border-radius: 7px;
-    font-size: 20px;
+    border-radius: 12.8px;
+    font-size: 43.52px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -486,9 +486,9 @@
 
 .dex-info-title {
     flex-grow: 1;
-    height: 38px;
+    height: 79.36px;
     color: #ffffff;
-    font-size: 20px;
+    font-size: 43.52px;
     -unity-font-style: bold;
     -unity-text-align: middle-left;
 }
@@ -496,40 +496,40 @@
 .dex-layout {
     flex-grow: 1;
     min-height: 0;
-    padding-top: 10px;
-    padding-right: 10px;
-    padding-bottom: 8px;
-    padding-left: 10px;
+    padding-top: 28.16px;
+    padding-right: 28.16px;
+    padding-bottom: 23.04px;
+    padding-left: 28.16px;
     overflow: hidden;
 }
 
 .dex-main-row {
-    height: 150px;
+    height: 332.8px;
     flex-direction: row;
     min-height: 0;
 }
 
 .dex-art-slot {
-    width: 142px;
-    height: 150px;
-    margin-right: 10px;
+    width: 320px;
+    height: 332.8px;
+    margin-right: 25.6px;
     align-items: center;
     justify-content: center;
     background-color: rgba(16, 42, 66, 0.56);
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 2px;
-    border-left-width: 1px;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
     border-top-color: rgba(226, 246, 255, 0.38);
     border-right-color: rgba(226, 246, 255, 0.2);
     border-bottom-color: rgba(0, 0, 0, 0.62);
     border-left-color: rgba(226, 246, 255, 0.2);
-    border-radius: 7px;
+    border-radius: 12.8px;
 }
 
 .dex-art-image {
-    width: 130px;
-    height: 132px;
+    width: 289.28px;
+    height: 294.4px;
 }
 
 .dex-info-column {
@@ -539,38 +539,38 @@
 }
 
 .dex-summary-card {
-    height: 62px;
-    margin-bottom: 6px;
+    height: 138.24px;
+    margin-bottom: 15.36px;
     background-color: rgba(16, 42, 66, 0.9);
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 2px;
-    border-left-width: 1px;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
     border-top-color: rgba(226, 246, 255, 0.5);
     border-right-color: rgba(226, 246, 255, 0.28);
     border-bottom-color: rgba(0, 0, 0, 0.72);
     border-left-color: rgba(226, 246, 255, 0.28);
-    border-radius: 7px;
+    border-radius: 12.8px;
 }
 
 .dex-name-strip {
-    height: 32px;
+    height: 71.68px;
     flex-direction: row;
     align-items: center;
     background-color: rgba(43, 111, 153, 0.86);
-    border-bottom-width: 2px;
+    border-bottom-width: 3.84px;
     border-bottom-color: rgba(226, 246, 255, 0.18);
 }
 
 .dex-number-label {
-    width: 44px;
-    height: 24px;
-    margin-left: 6px;
-    margin-right: 6px;
+    width: 92.16px;
+    height: 51.2px;
+    margin-left: 12.8px;
+    margin-right: 12.8px;
     color: #ffffff;
     background-color: rgba(7, 15, 28, 0.72);
-    border-radius: 7px;
-    font-size: 12px;
+    border-radius: 12.8px;
+    font-size: 25.6px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -579,7 +579,7 @@
     flex-grow: 1;
     min-width: 0;
     color: #ffffff;
-    font-size: 18px;
+    font-size: 40.96px;
     -unity-font-style: bold;
     -unity-text-align: middle-left;
     white-space: nowrap;
@@ -588,7 +588,7 @@
 .dex-subtitle-label {
     flex-grow: 1;
     color: rgba(225, 241, 255, 0.72);
-    font-size: 12px;
+    font-size: 25.6px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
     white-space: nowrap;
@@ -598,70 +598,70 @@
     flex-grow: 1;
     min-height: 0;
     justify-content: center;
-    padding-top: 10px;
-    padding-right: 10px;
-    padding-bottom: 10px;
-    padding-left: 12px;
+    padding-top: 23.04px;
+    padding-right: 23.04px;
+    padding-bottom: 23.04px;
+    padding-left: 28.16px;
     background-color: rgba(16, 42, 66, 0.9);
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 2px;
-    border-left-width: 1px;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
     border-top-color: rgba(226, 246, 255, 0.5);
     border-right-color: rgba(226, 246, 255, 0.28);
     border-bottom-color: rgba(0, 0, 0, 0.72);
     border-left-color: rgba(226, 246, 255, 0.28);
-    border-radius: 7px;
+    border-radius: 12.8px;
 }
 
 .dex-stat-row {
-    height: 34px;
+    height: 74.24px;
     flex-direction: row;
     align-items: center;
-    border-bottom-width: 1px;
+    border-bottom-width: 2.56px;
     border-bottom-color: rgba(194, 226, 255, 0.18);
 }
 
 .dex-stat-name {
-    width: 84px;
+    width: 179.2px;
     color: rgba(225, 241, 255, 0.72);
-    font-size: 13px;
+    font-size: 28.16px;
     -unity-font-style: bold;
 }
 
 .dex-stat-value {
     flex-grow: 1;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 28.16px;
     -unity-font-style: bold;
     -unity-text-align: middle-right;
 }
 
 .dex-description-panel {
     flex-grow: 1;
-    min-height: 72px;
-    margin-top: 10px;
-    padding-top: 8px;
-    padding-right: 12px;
-    padding-bottom: 8px;
-    padding-left: 12px;
+    min-height: 192px;
+    margin-top: 25.6px;
+    padding-top: 20.48px;
+    padding-right: 28.16px;
+    padding-bottom: 20.48px;
+    padding-left: 28.16px;
     background-color: rgba(16, 42, 66, 0.9);
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 2px;
-    border-left-width: 1px;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
     border-top-color: rgba(226, 246, 255, 0.5);
     border-right-color: rgba(226, 246, 255, 0.28);
     border-bottom-color: rgba(0, 0, 0, 0.72);
     border-left-color: rgba(226, 246, 255, 0.28);
-    border-radius: 7px;
+    border-radius: 12.8px;
 }
 
 .dex-description-label {
     flex-grow: 1;
     min-height: 0;
     color: rgba(238, 247, 255, 0.9);
-    font-size: 11px;
+    font-size: 25.6px;
     -unity-font-style: bold;
     white-space: normal;
 }
