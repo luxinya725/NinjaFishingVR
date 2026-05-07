@@ -36,8 +36,8 @@ public class EquipmentButtons
             VisualElement btn = new VisualElement();
 
             btn.style.backgroundColor = normalColor;
-            btn.style.height = 30;
-            btn.style.marginBottom = 2;
+            btn.style.flexGrow = 1;
+            btn.style.marginBottom = 5;
 
             btn.style.justifyContent = Justify.Center;
             btn.style.alignItems = Align.Center;
