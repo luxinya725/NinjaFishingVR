@@ -26,7 +26,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 435.66013, y: 28.7, z: 512.5359}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 67527681511913899}
@@ -47,7 +47,6 @@ GameObject:
   - component: {fileID: 8622384590840007134}
   - component: {fileID: 389387014716819942}
   - component: {fileID: 5802317592238438179}
-  - component: {fileID: 1159003598309845097}
   m_Layer: 5
   m_Name: Hologram
   m_TagString: Untagged
@@ -64,7 +63,7 @@ Transform:
   m_GameObject: {fileID: 6156939546549861015}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0.245, z: 0}
+  m_LocalPosition: {x: 0, y: 0.49, z: -0}
   m_LocalScale: {x: 0.08305511, y: 0.08305511, z: 0.111589715}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -92,7 +91,7 @@ MonoBehaviour:
   m_WorldSpaceHeight: 1024
   m_PivotReferenceSize: 0
   m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 1159003598309845097}
+  m_WorldSpaceCollider: {fileID: 0}
 --- !u!114 &7194623276153818064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,15 +134,15 @@ MonoBehaviour:
     kind: 0
   - id: equipment
     title: Equipment
-    subtitle: Loadout
-    actionText: Open loadout
+    subtitle: Upgrade equipment
+    actionText: Upgrade your equipment
     iconText: EQ
     iconClass: app-card-icon-equipment
     iconTexture: {fileID: 0}
     iconSprite: {fileID: 0}
-    screenAsset: {fileID: 9197481963319205126, guid: 67eae83800a24353b80e04b80f0abc41, type: 3}
+    screenAsset: {fileID: 9197481963319205126, guid: 36c917465aa7c4a8593904cd98de20df, type: 3}
     screenRootName: watch-generic-app-screen
-    kind: 0
+    kind: 2
   - id: settings
     title: Settings
     subtitle: System
@@ -195,6 +194,29 @@ MonoBehaviour:
     lockedIcon: {fileID: 2800000, guid: cbbd03ae92df6184cba1873fa5575e66, type: 3}
     lockedSprite: {fileID: 0}
   allowCollectionBookFallbackToCatchLog: 1
+  renderTexture: {fileID: 8400000, guid: bc6aee390bf27450eaf46117cfd7d1c6, type: 2}
+  spawner: {fileID: 0}
+  buyableEquipment:
+  - name: Silver rod
+    price: 5000
+    purchasedBefore: 0
+    fishingRod: {fileID: 4497325014573758251, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+    fishingRodUI: {fileID: 4497325014573758251, guid: f9b36ad5670ce47608b88c590b8c8b50, type: 3}
+  - name: Golden Rod
+    price: 10000
+    purchasedBefore: 0
+    fishingRod: {fileID: 0}
+    fishingRodUI: {fileID: 0}
+  - name: Silver Katana
+    price: 15000
+    purchasedBefore: 0
+    fishingRod: {fileID: 0}
+    fishingRodUI: {fileID: 0}
+  - name: Golden Katana
+    price: 20000
+    purchasedBefore: 0
+    fishingRod: {fileID: 0}
+    fishingRodUI: {fileID: 0}
 --- !u!114 &8622384590840007134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,7 +231,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 1159003598309845097}
+  - {fileID: 0}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -283,7 +305,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Filtering.XRPokeFilter
   m_Interactable: {fileID: 8622384590840007134}
-  m_PokeCollider: {fileID: 1159003598309845097}
+  m_PokeCollider: {fileID: 0}
   m_PokeConfiguration:
     m_UseConstant: 1
     m_ConstantValue:
@@ -305,32 +327,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WatchWorldSpaceColliderSync
   uiDocument: {fileID: 5299019322159501915}
-  panelCollider: {fileID: 1159003598309845097}
+  panelCollider: {fileID: 0}
   panelInteractable: {fileID: 8622384590840007134}
   pokeFilter: {fileID: 389387014716819942}
   pixelsPerWorldUnit: 100
   colliderDepth: 0.01
---- !u!65 &1159003598309845097
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6156939546549861015}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.8, y: 10.24, z: 0.01}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &532921659300552256
 PrefabInstance:
   m_ObjectHideFlags: 0
