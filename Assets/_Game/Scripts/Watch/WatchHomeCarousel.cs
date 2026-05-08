@@ -138,6 +138,7 @@ public class WatchHomeCarousel : MonoBehaviour
     [SerializeField] private ModelPreviewSpawner spawner;
     [SerializeField] private List<Equipment> buyableEquipment;
     private Button priceButton;
+    private Equipment currentSelectedItem;
 
     private readonly Dictionary<string, VisualElement> appScreenRoots = new();
     private readonly List<Button> appCards = new();
@@ -738,6 +739,20 @@ public class WatchHomeCarousel : MonoBehaviour
         priceButton = root.Q<Button>("price-button");
         priceButton.style.display = DisplayStyle.None;
 
+        priceButton.RegisterCallback<ClickEvent>(evt =>
+            {
+                if (Inventory.storage.CheckBalance() >= currentSelectedItem.price)
+                {
+                    Inventory.storage.UpdateBalance(-currentSelectedItem.price);
+
+                    priceButton.text = "Bought!";
+                    priceButton.SetEnabled(false);
+                    currentSelectedItem.purchasedBefore = true;
+                } else
+                {
+                    Debug.LogWarning("[Carousel] Not enough money to purchase the item");
+                }
+            });
         if (stackElement != null)
         {
             // Create the buttons
@@ -750,6 +765,9 @@ public class WatchHomeCarousel : MonoBehaviour
     }
 
     private void OnEquipmentSelected(Equipment equipment){
+        Debug.Log($"[Carousel] Selected equipment {equipment.name}");
+        currentSelectedItem = equipment;
+
         // Find the UI element for the preview
         var previewSlot = root.Q<VisualElement>("model-preview-slot");
 
@@ -773,19 +791,12 @@ public class WatchHomeCarousel : MonoBehaviour
     private void ShowPrice(Equipment equipment)
     {
         priceButton.style.display = DisplayStyle.Flex;
+        priceButton.SetEnabled(false);
 
-        if (!equipment.purchasedBefore)
+        if (!equipment.purchasedBefore && (Inventory.storage.CheckBalance() >= equipment.price))
         {
             priceButton.SetEnabled(true);
         }
-
-        priceButton.RegisterCallback<ClickEvent>(evt =>
-            {
-                // TODO: Check if you have money
-                priceButton.text = "Bought!";
-                priceButton.SetEnabled(false);
-                equipment.purchasedBefore = true;
-            });
 
         if (priceButton != null)
         {

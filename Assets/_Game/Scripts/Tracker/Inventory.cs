@@ -15,6 +15,7 @@ public class Inventory : MonoBehaviour {
         public int amountSushiIngredient;
     }
 
+    [SerializeField] private int money;
     [SerializeField] private List<InventoryEntry> entries = new();
     private Dictionary<string, InventoryEntry> lookup = new();
 
@@ -145,5 +146,16 @@ public class Inventory : MonoBehaviour {
         }
 
         return availableFish;
+    }
+
+    public int CheckBalance()
+    {
+        return money;
+    }
+
+    public void UpdateBalance(int delta)
+    {
+        money += delta;
+        return;
     }
 }
