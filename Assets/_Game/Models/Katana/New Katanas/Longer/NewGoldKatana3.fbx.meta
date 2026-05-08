@@ -1,9 +1,24 @@
 fileFormatVersion: 2
-guid: 6518d4a6671c82d44b17b0bdb058f085
+guid: 75be6b3c2e2789a4bbaf015aa302a918
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BackGoldBlade
+    second: {fileID: 2100000, guid: 8e143e44df90e874d8dc71b4022a1c01, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fabric.002
+    second: {fileID: 2100000, guid: 2fa7d3b5e0788d149b42ad01fb588f9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FrontGoldBlade
+    second: {fileID: 2100000, guid: c57a3ce8b5dbfbe438c23a052c9bf3de, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

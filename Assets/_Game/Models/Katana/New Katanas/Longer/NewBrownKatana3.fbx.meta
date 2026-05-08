@@ -1,9 +1,29 @@
 fileFormatVersion: 2
-guid: 981d79c3333a70a48b927ce730ee348a
+guid: 6d5a41b51af8293498318da464f3f4d9
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BackNormalBlade
+    second: {fileID: 2100000, guid: 14c5435ec9f29364eb66350a14c1035f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fabric.001
+    second: {fileID: 2100000, guid: 2cde4776ff6a5e84290be3ee5a9a2f77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FrontNormalBlade
+    second: {fileID: 2100000, guid: 59792b4379ff5b944986c350bb75b7f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Middle.001
+    second: {fileID: 2100000, guid: c3584eb5b39b7ac45b011613daa46ca4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

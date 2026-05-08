@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5b4e27eac884c6549adf7e89a57a5a00
+guid: 6d4fa8267fac2344c85cca67918d4d06
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -7,28 +7,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Blade.001
-    second: {fileID: 2100000, guid: c57a3ce8b5dbfbe438c23a052c9bf3de, type: 2}
+      name: BackNormalBlade
+    second: {fileID: 2100000, guid: 14c5435ec9f29364eb66350a14c1035f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Blade2.001
-    second: {fileID: 2100000, guid: 8e143e44df90e874d8dc71b4022a1c01, type: 2}
+      name: Fabric.003
+    second: {fileID: 2100000, guid: fc23d0f3a4a34e04a82a3567f3fcd374, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Fabric
-    second: {fileID: 2100000, guid: 2fa7d3b5e0788d149b42ad01fb588f9b, type: 2}
+      name: FrontNormalBlade
+    second: {fileID: 2100000, guid: 59792b4379ff5b944986c350bb75b7f8, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Middle
-    second: {fileID: 2100000, guid: b88b9cacc33c47343a27ad1f678e2a0a, type: 2}
+      name: Middle.004
+    second: {fileID: 2100000, guid: 1a53496a405f90c40ac4f6bdab97f732, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Wood
-    second: {fileID: 2100000, guid: de98139ba41daf14cadcbd4340027e33, type: 2}
+      name: Middle.005
+    second: {fileID: 2100000, guid: 7d883939f3768dc4aa7e55a9af2cd5a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood.002
+    second: {fileID: 2100000, guid: 0c22358df0ed8c54cae304ca6830fe47, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
