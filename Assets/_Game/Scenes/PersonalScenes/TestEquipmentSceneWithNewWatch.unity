@@ -952,6 +952,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 215f2bbd0bee844bcb83e62dfaa0f06b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  money: 0
+  fishingRod: {fileID: 1966627420}
+  katana: {fileID: 1793194564}
   entries:
   - fish: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
     amountRaw: 0
@@ -2662,6 +2665,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FishingRod
       objectReference: {fileID: 0}
+    - target: {fileID: 4497325014573758251, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5501465456863329726, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: bobber
       value: 
@@ -2965,6 +2972,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8625258787966930795, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
   m_PrefabInstance: {fileID: 1397428925}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1453988594
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1453988596}
+  - component: {fileID: 1453988595}
+  m_Layer: 0
+  m_Name: EquipmentSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1453988595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453988594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34a72b9d061d444da255b166e2a36bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSpawner
+  fishingRodSpawnPoint: {fileID: 1966627428}
+  katanaSpawnPoint: {fileID: 1876138913}
+--- !u!4 &1453988596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453988594}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 438.57675, y: 29.64509, z: 506.365}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &1484808944 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 8448189500737546700, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
@@ -3442,6 +3495,11 @@ Transform:
   - {fileID: 917509499}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1793194564 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 330803529072768689, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+  m_PrefabInstance: {fileID: 5741704942127682055}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1812224600
 GameObject:
   m_ObjectHideFlags: 0
@@ -3625,7 +3683,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4907013321194005563, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
   m_PrefabInstance: {fileID: 5741704942127682055}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1793194564}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
@@ -3636,12 +3694,17 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8499498307737877344, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
   m_PrefabInstance: {fileID: 5741704942127682055}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1793194564}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0572cc8050e50448fb738d9c9b9e1ea8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialGlowTarget
+--- !u!4 &1876138913 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+  m_PrefabInstance: {fileID: 5741704942127682055}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1884079484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3867,6 +3930,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0572cc8050e50448fb738d9c9b9e1ea8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialGlowTarget
+--- !u!4 &1966627428 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6294693983805633541, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+  m_PrefabInstance: {fileID: 1172675890}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1969121752
 GameObject:
   m_ObjectHideFlags: 0
@@ -4469,6 +4537,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: KatanaF3
       objectReference: {fileID: 0}
+    - target: {fileID: 330803529072768689, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 437.8113
@@ -4612,3 +4684,4 @@ SceneRoots:
   - {fileID: 910000003}
   - {fileID: 910000007}
   - {fileID: 1612213226}
+  - {fileID: 1453988596}

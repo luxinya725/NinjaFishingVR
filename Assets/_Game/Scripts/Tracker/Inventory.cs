@@ -16,6 +16,9 @@ public class Inventory : MonoBehaviour {
     }
 
     [SerializeField] private int money;
+    public GameObject fishingRod;
+    public GameObject katana;
+
     [SerializeField] private List<InventoryEntry> entries = new();
     private Dictionary<string, InventoryEntry> lookup = new();
 
@@ -37,6 +40,7 @@ public class Inventory : MonoBehaviour {
                 lookup[entry.fish.fishName] = entry;
         }
     }
+
     public void AddFishRaw(FishCompetitor fish)
     {
         if (!lookup.ContainsKey(fish.fishName))
