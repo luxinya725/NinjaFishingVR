@@ -1,4 +1,5 @@
 // using UnityEditor.ShortcutManagement;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
@@ -36,6 +37,13 @@ public class FishCompetitor : MonoBehaviour
     [SerializeField] private float disengageTurnSpeedDegrees = 240f;
     [SerializeField] private float biteTurnSpeedDegrees = 540f;
 
+    [Header("Animation")]
+    [SerializeField] private float animationCrossFadeSeconds = 0.12f;
+    [SerializeField] private float maxAnimatorScaleMultiplier = 3f;
+    [SerializeField] private RuntimeAnimatorController swimAnimatorController;
+    [SerializeField] private RuntimeAnimatorController hookedAnimatorController;
+    [SerializeField] private RuntimeAnimatorController caughtAnimatorController;
+
     private Bait targetBait;
     private FishRaceManager fishRaceManager;
     private Vector3 wanderTarget;
@@ -43,6 +51,9 @@ public class FishCompetitor : MonoBehaviour
     private Rigidbody fishRigidbody;
     private XRGrabInteractable grabInteractable;
     private FishCatch fishCatch;
+    private Animator[] animators;
+    private RuntimeAnimatorController[] defaultAnimatorControllers;
+    private AnimatedTransformScale[] defaultAnimatedTransformScales;
     private Vector3 initialBitePosition;
 
     private float surfaceTopOffset;
@@ -51,6 +62,7 @@ public class FishCompetitor : MonoBehaviour
     private float biteStateElapsed;
     private float biteAttemptTimer;
     private bool canReactivateInWater;
+    private FishState lastAnimatedState = (FishState)(-1);
 
     private readonly float idleSurfaceClearance = 0.25f;
     private readonly float biteSurfaceClearance = 0.15f;
@@ -73,14 +85,36 @@ public class FishCompetitor : MonoBehaviour
     [SerializeField] private float bumpMaxSpeed = 0.6f;
     [SerializeField] private SoundDefinition audioBump;
 
+    private const int BaseAnimationLayer = 0;
+    private const string BaseLayerName = "Base Layer";
+    private static readonly string[] SwimAnimationStates = { "Swim", "Swimming", "Alive", "Idle" };
+    private static readonly string[] BiteAnimationStates = { "Bite", "Biting", "Attack", "Hooked", "Swim", "Swimming", "Alive", "Idle" };
+    private static readonly string[] HookedAnimationStates = { "Hooked", "Caught", "Bite", "Biting", "Flop", "Wobble", "Swim", "Swimming", "Alive" };
+    private static readonly string[] CaughtAnimationStates = { "Caught", "Flop", "Wobble", "Hooked", "Dead", "Swim", "Swimming", "Alive" };
+
+    private struct AnimatedTransformScale
+    {
+        public Transform Transform;
+        public Vector3 LocalScale;
+
+        public AnimatedTransformScale(Transform transform, Vector3 localScale)
+        {
+            Transform = transform;
+            LocalScale = localScale;
+        }
+    }
+
 
     public void Awake()
     {
         grabInteractable = GetComponent<XRGrabInteractable>();
         fishCatch = GetComponent<FishCatch>();
         fishRigidbody = GetComponent<Rigidbody>();
+        animators = GetComponentsInChildren<Animator>(includeInactive: true);
+        CacheDefaultAnimatorControllers();
         
         biteSpeed = swimSpeed*1.2f;
+        UpdateFishAnimationState(force: true);
     }
 
     public void InitializeIdle(FishRaceManager fishRaceManager)
@@ -88,7 +122,7 @@ public class FishCompetitor : MonoBehaviour
         grabInteractable.enabled = false;
         this.fishRaceManager = fishRaceManager;
 
-        currentState = FishState.Idle;
+        SetState(FishState.Idle);
         fishRigidbody.useGravity = false;
         fishRigidbody.isKinematic = true;
 
@@ -105,7 +139,7 @@ public class FishCompetitor : MonoBehaviour
         }
 
         targetBait = bait;
-        currentState = FishState.Attracted;
+        SetState(FishState.Attracted);
         attractedStateElapsed = 0f;
         failedBiteAttempts = 0;
         biteStateElapsed = 0f;
@@ -114,6 +148,8 @@ public class FishCompetitor : MonoBehaviour
 
     void Update()
     {
+        UpdateFishAnimationState();
+
         if (currentState != FishState.Idle && currentState != FishState.Caught && currentState != FishState.Hooked && !HasTargetBait())
         {
             OnLoseRace();
@@ -142,6 +178,11 @@ public class FishCompetitor : MonoBehaviour
             FollowHookMinigameCircle();
         }
         // If state is Caught, do absolutely nothing. Let the bait carry the fish!
+    }
+
+    private void LateUpdate()
+    {
+        RestoreAnimatedModelScales();
     }
 
     private void WanderAroundLake()
@@ -275,7 +316,7 @@ public class FishCompetitor : MonoBehaviour
         if (shouldStartBiting)
         {
             initialBitePosition = transform.position;
-            currentState = FishState.Biting;
+            SetState(FishState.Biting);
             biteStateElapsed = 0f;
             failedBiteAttempts = 0;
             biteAttemptTimer = 0f;
@@ -334,7 +375,7 @@ public class FishCompetitor : MonoBehaviour
                 HapticManager.Instance.Play(HapticManager.HapticType.FishingRod_Bite, "right"); // TODO: Get the fishing rod hand and play that
                 failedBiteAttempts++;
                 // Debug.Log("failed bite, backing off");
-                currentState = FishState.BiteFail;
+                SetState(FishState.BiteFail);
             }
         }
 
@@ -460,6 +501,238 @@ public class FishCompetitor : MonoBehaviour
         transform.position = nextPos;
     }
 
+    private void SetState(FishState nextState)
+    {
+        if (currentState == nextState)
+        {
+            UpdateFishAnimationState();
+            return;
+        }
+
+        currentState = nextState;
+        UpdateFishAnimationState(force: true);
+    }
+
+    private void UpdateFishAnimationState(bool force = false)
+    {
+        if (!force && lastAnimatedState == currentState)
+        {
+            return;
+        }
+
+        lastAnimatedState = currentState;
+
+        if (animators == null || animators.Length == 0)
+        {
+            return;
+        }
+
+        string[] stateNames = GetAnimationStateNames(currentState);
+        for (int i = 0; i < animators.Length; i++)
+        {
+            Animator animator = animators[i];
+            ApplyAnimatorControllerForState(animator, i);
+            TryCrossFadeToAnyState(animator, stateNames);
+        }
+    }
+
+    private void CacheDefaultAnimatorControllers()
+    {
+        if (animators == null)
+        {
+            defaultAnimatorControllers = null;
+            defaultAnimatedTransformScales = null;
+            return;
+        }
+
+        defaultAnimatorControllers = new RuntimeAnimatorController[animators.Length];
+        List<AnimatedTransformScale> transformScales = new List<AnimatedTransformScale>();
+        HashSet<Transform> seenTransforms = new HashSet<Transform>();
+        for (int i = 0; i < animators.Length; i++)
+        {
+            defaultAnimatorControllers[i] = animators[i] != null ? animators[i].runtimeAnimatorController : null;
+            if (animators[i] == null)
+            {
+                continue;
+            }
+
+            Transform[] animatedTransforms = animators[i].GetComponentsInChildren<Transform>(includeInactive: true);
+            for (int j = 0; j < animatedTransforms.Length; j++)
+            {
+                Transform animatedTransform = animatedTransforms[j];
+                if (animatedTransform == null || animatedTransform == transform || !seenTransforms.Add(animatedTransform))
+                {
+                    continue;
+                }
+
+                transformScales.Add(new AnimatedTransformScale(animatedTransform, animatedTransform.localScale));
+            }
+        }
+
+        defaultAnimatedTransformScales = transformScales.ToArray();
+    }
+
+    private void RestoreAnimatedModelScales()
+    {
+        if (defaultAnimatedTransformScales == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < defaultAnimatedTransformScales.Length; i++)
+        {
+            AnimatedTransformScale scaleSnapshot = defaultAnimatedTransformScales[i];
+            if (scaleSnapshot.Transform == null)
+            {
+                continue;
+            }
+
+            Vector3 currentScale = scaleSnapshot.Transform.localScale;
+            if (IsAnimatedScaleOutOfRange(currentScale, scaleSnapshot.LocalScale))
+            {
+                scaleSnapshot.Transform.localScale = scaleSnapshot.LocalScale;
+            }
+        }
+    }
+
+    private bool IsAnimatedScaleOutOfRange(Vector3 currentScale, Vector3 defaultScale)
+    {
+        float scaleLimit = Mathf.Max(1f, maxAnimatorScaleMultiplier);
+        return IsScaleAxisOutOfRange(currentScale.x, defaultScale.x, scaleLimit)
+            || IsScaleAxisOutOfRange(currentScale.y, defaultScale.y, scaleLimit)
+            || IsScaleAxisOutOfRange(currentScale.z, defaultScale.z, scaleLimit);
+    }
+
+    private static bool IsScaleAxisOutOfRange(float currentValue, float defaultValue, float scaleLimit)
+    {
+        if (float.IsNaN(currentValue) || float.IsInfinity(currentValue))
+        {
+            return true;
+        }
+
+        float defaultMagnitude = Mathf.Abs(defaultValue);
+        if (defaultMagnitude < 0.0001f)
+        {
+            return Mathf.Abs(currentValue) > 0.0001f * scaleLimit;
+        }
+
+        float scaleRatio = Mathf.Abs(currentValue) / defaultMagnitude;
+        return scaleRatio > scaleLimit || scaleRatio < 1f / scaleLimit;
+    }
+
+    private static string[] GetAnimationStateNames(FishState state)
+    {
+        switch (state)
+        {
+            case FishState.Biting:
+                return BiteAnimationStates;
+            case FishState.Hooked:
+                return HookedAnimationStates;
+            case FishState.Caught:
+                return CaughtAnimationStates;
+            case FishState.Idle:
+            case FishState.Attracted:
+            case FishState.BiteFail:
+            default:
+                return SwimAnimationStates;
+        }
+    }
+
+    private void TryCrossFadeToAnyState(Animator animator, string[] stateNames)
+    {
+        if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null || animator.layerCount <= BaseAnimationLayer)
+        {
+            return;
+        }
+
+        for (int i = 0; i < stateNames.Length; i++)
+        {
+            if (!TryGetStateHash(animator, stateNames[i], out int stateHash, out int shortNameHash, out int fullPathHash))
+            {
+                continue;
+            }
+
+            AnimatorStateInfo currentStateInfo = animator.GetCurrentAnimatorStateInfo(BaseAnimationLayer);
+            if (currentStateInfo.shortNameHash == shortNameHash || currentStateInfo.fullPathHash == fullPathHash)
+            {
+                return;
+            }
+
+            if (animationCrossFadeSeconds > 0f && animator.isInitialized)
+            {
+                animator.CrossFadeInFixedTime(stateHash, animationCrossFadeSeconds, BaseAnimationLayer, 0f);
+            }
+            else
+            {
+                animator.Play(stateHash, BaseAnimationLayer, 0f);
+            }
+
+            return;
+        }
+    }
+
+    private void ApplyAnimatorControllerForState(Animator animator, int animatorIndex)
+    {
+        if (animator == null)
+        {
+            return;
+        }
+
+        RuntimeAnimatorController stateController = GetAnimatorControllerForState(animatorIndex);
+        if (stateController != null && animator.runtimeAnimatorController != stateController)
+        {
+            animator.runtimeAnimatorController = stateController;
+        }
+    }
+
+    private RuntimeAnimatorController GetAnimatorControllerForState(int animatorIndex)
+    {
+        switch (currentState)
+        {
+            case FishState.Hooked:
+                return hookedAnimatorController != null ? hookedAnimatorController : caughtAnimatorController;
+            case FishState.Caught:
+                return caughtAnimatorController != null ? caughtAnimatorController : hookedAnimatorController;
+            case FishState.Idle:
+            case FishState.Attracted:
+            case FishState.Biting:
+            case FishState.BiteFail:
+            default:
+                return swimAnimatorController != null ? swimAnimatorController : GetDefaultAnimatorController(animatorIndex);
+        }
+    }
+
+    private RuntimeAnimatorController GetDefaultAnimatorController(int animatorIndex)
+    {
+        if (defaultAnimatorControllers == null || animatorIndex < 0 || animatorIndex >= defaultAnimatorControllers.Length)
+        {
+            return null;
+        }
+
+        return defaultAnimatorControllers[animatorIndex];
+    }
+
+    private static bool TryGetStateHash(Animator animator, string stateName, out int stateHash, out int shortNameHash, out int fullPathHash)
+    {
+        shortNameHash = Animator.StringToHash(stateName);
+        fullPathHash = Animator.StringToHash($"{BaseLayerName}.{stateName}");
+
+        if (animator.HasState(BaseAnimationLayer, fullPathHash))
+        {
+            stateHash = fullPathHash;
+            return true;
+        }
+
+        if (animator.HasState(BaseAnimationLayer, shortNameHash))
+        {
+            stateHash = shortNameHash;
+            return true;
+        }
+
+        stateHash = 0;
+        return false;
+    }
+
     private bool HasTargetBait()
     {
         return targetBait != null && targetBait.transform != null;
@@ -495,7 +768,7 @@ public class FishCompetitor : MonoBehaviour
         {
             // TODO: Maybe make this random for when it starts biting again?
             // And/or add that randomly the fish leaves and is uninterested.
-            currentState = FishState.Biting;
+            SetState(FishState.Biting);
             biteStateElapsed = 0f;
             biteAttemptTimer = 0f;
         }
@@ -512,7 +785,7 @@ public class FishCompetitor : MonoBehaviour
     public void OnLoseRace()
     {
         targetBait = null;
-        currentState = FishState.Idle;
+        SetState(FishState.Idle);
         attractedStateElapsed = 0f;
         failedBiteAttempts = 0;
         biteStateElapsed = 0f;
@@ -522,13 +795,13 @@ public class FishCompetitor : MonoBehaviour
 
     public void OnHooked()
     {
-        currentState = FishState.Hooked;
+        SetState(FishState.Hooked);
     }
 
     public void OnCaught()
     {
         targetBait = null;
-        currentState = FishState.Caught;
+        SetState(FishState.Caught);
         fishRigidbody.useGravity = true;
         fishRigidbody.isKinematic = false;
     }
@@ -536,13 +809,13 @@ public class FishCompetitor : MonoBehaviour
     public void OnReleased()
     {
         targetBait = null;
-        currentState = FishState.Caught;
+        SetState(FishState.Caught);
     }
 
     public void OnEnterWater()
     {
         targetBait = null;
-        currentState = FishState.Idle;
+        SetState(FishState.Idle);
         fishRigidbody.useGravity = false;
         fishRigidbody.isKinematic = true;
         PickNewWanderTarget();
