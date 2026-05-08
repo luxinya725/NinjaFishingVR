@@ -120,14 +120,31 @@ PrefabInstance:
       propertyPath: attractionProbability
       value: 0.3
       objectReference: {fileID: 0}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: swimAnimatorController
+      value:
+      objectReference: {fileID: 9100000, guid: c57ec0432b9921a4eb846fcf94fc45de, type: 2}
+    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: caughtAnimatorController
+      value:
+      objectReference: {fileID: 9100000, guid: f6a8d5a82f59a9740aa44d1c5238c4ce, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6692285556455253840, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4050765398825039591}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0d8f510fd22645c4090efef7cf5cbefd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 910010001006}
+
   m_SourcePrefab: {fileID: 100100000, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+--- !u!1 &2927825012446455102 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+  m_PrefabInstance: {fileID: 2926893425712718415}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8377166248612873503 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6692285556455253840, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
@@ -276,3 +293,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0d8f510fd22645c4090efef7cf5cbefd, type: 3}
   m_PrefabInstance: {fileID: 4592982047480713484}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &910010001006
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3710092013485993053}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 0d8f510fd22645c4090efef7cf5cbefd, type: 3}
+  m_Controller: {fileID: 9100000, guid: c57ec0432b9921a4eb846fcf94fc45de, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
