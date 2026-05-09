@@ -156,6 +156,8 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+  fishingRod: {fileID: 0}
+  launchForce: 1.5
 --- !u!114 &3027799241880380512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,19 +188,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BaitHookMinigameController
   hookTargetCircle: {fileID: 0}
   instantiateHookCircleIfAssetReference: 1
-  circleStartRadiusEasy: 0.8
-  circleEndRadiusEasy: 0.3
-  circleStartRadiusHard: 0.6
-  circleEndRadiusHard: 0.15
+  circleStartRadiusEasy: 1
+  circleEndRadiusEasy: 0.2
+  circleStartRadiusHard: 0.4
+  circleEndRadiusHard: 0.05
   progressFillPerSecondEasy: 0.5
-  progressFillPerSecondHard: 0.25
+  progressFillPerSecondHard: 0.3
   progressDrainPerSecondEasy: 0.3
   progressDrainPerSecondHard: 0.65
-  progressFailFillPerSecondEasy: 0.9
-  progressFailFillPerSecondHard: 1.5
+  progressFailFillPerSecondEasy: 1.5
+  progressFailFillPerSecondHard: 2
   circleSpeedEasy: 0.3
   circleSpeedHard: 0.95
-  directionChangeIntervalEasy: 1.6
+  directionChangeIntervalEasy: 1.3
   directionChangeIntervalHard: 0.6
   hookProgressGradient:
     serializedVersion: 2

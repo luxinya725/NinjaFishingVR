@@ -30,10 +30,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 67527681511913899}
-  - {fileID: 536040357979014838}
+  - {fileID: 1653858823788811701}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &6156939546549861015
+--- !u!1 &6801955918305024443
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,12 +41,13 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 536040357979014838}
-  - component: {fileID: 5299019322159501915}
-  - component: {fileID: 7194623276153818064}
-  - component: {fileID: 8622384590840007134}
-  - component: {fileID: 389387014716819942}
-  - component: {fileID: 5802317592238438179}
+  - component: {fileID: 1653858823788811701}
+  - component: {fileID: 123038030938881507}
+  - component: {fileID: 7241562616490585490}
+  - component: {fileID: 2829470366025444320}
+  - component: {fileID: 1766686495153234302}
+  - component: {fileID: 5239272610974953395}
+  - component: {fileID: 8565884293656965266}
   m_Layer: 5
   m_Name: Hologram
   m_TagString: Untagged
@@ -54,13 +55,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!4 &536040357979014838
+--- !u!4 &1653858823788811701
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6156939546549861015}
+  m_GameObject: {fileID: 6801955918305024443}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0.49, z: -0}
@@ -69,13 +70,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6712608607550555561}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
---- !u!114 &5299019322159501915
+--- !u!114 &123038030938881507
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6156939546549861015}
+  m_GameObject: {fileID: 6801955918305024443}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
@@ -91,20 +92,20 @@ MonoBehaviour:
   m_WorldSpaceHeight: 1024
   m_PivotReferenceSize: 0
   m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &7194623276153818064
+  m_WorldSpaceCollider: {fileID: 8565884293656965266}
+--- !u!114 &7241562616490585490
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6156939546549861015}
+  m_GameObject: {fileID: 6801955918305024443}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 42b18d4d13f6434da94f5dd2d38af2f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WatchHomeCarousel
-  uiDocument: {fileID: 5299019322159501915}
+  uiDocument: {fileID: 123038030938881507}
   collectionBook: {fileID: 0}
   inventory: {fileID: 0}
   startFocusedIndex: 0
@@ -199,31 +200,60 @@ MonoBehaviour:
   buyableEquipment:
   - name: Silver rod
     price: 5000
+    type: rod
     purchasedBefore: 0
-    fishingRod: {fileID: 4497325014573758251, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
-    fishingRodUI: {fileID: 4497325014573758251, guid: f9b36ad5670ce47608b88c590b8c8b50, type: 3}
-  - name: Golden Rod
+    inGameModel: {fileID: 0}
+    uiModel: {fileID: 0}
+  - name: Golden rod
     price: 10000
+    type: rod
     purchasedBefore: 0
-    fishingRod: {fileID: 0}
-    fishingRodUI: {fileID: 0}
-  - name: Silver Katana
+    inGameModel: {fileID: 0}
+    uiModel: {fileID: 0}
+  - name: Silver katana
     price: 15000
+    type: katana
     purchasedBefore: 0
-    fishingRod: {fileID: 0}
-    fishingRodUI: {fileID: 0}
-  - name: Golden Katana
+    inGameModel: {fileID: 0}
+    uiModel: {fileID: 0}
+  - name: Golden katana
     price: 20000
+    type: katana
     purchasedBefore: 0
-    fishingRod: {fileID: 0}
-    fishingRodUI: {fileID: 0}
---- !u!114 &8622384590840007134
+    inGameModel: {fileID: 0}
+    uiModel: {fileID: 0}
+  watchStart:
+    clip: {fileID: 8300000, guid: 282423fa7016745dbb69d021d5409b16, type: 3}
+    volume: 0.213
+    loop: 0
+    initialized: 0
+  watchClick:
+    clip: {fileID: 8300000, guid: 153fa42d5e9964b5f9f16a25d70d5cd4, type: 3}
+    volume: 0.489
+    loop: 0
+    initialized: 0
+  watchScroll:
+    clip: {fileID: 8300000, guid: 1e843443a0a864c43b7aa6ecec0cfa64, type: 3}
+    volume: 0.27
+    loop: 0
+    initialized: 0
+  watchBack:
+    clip: {fileID: 8300000, guid: 84d6ce3e3626d4ffeb2f128021bd6ee4, type: 3}
+    volume: 0.322
+    loop: 0
+    initialized: 0
+  watchEnd:
+    clip: {fileID: 8300000, guid: e260301ad9e504bd2b6ea1702f15cf7b, type: 3}
+    volume: 0.328
+    loop: 0
+    initialized: 0
+--- !u!114 &2829470366025444320
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6156939546549861015}
+  m_GameObject: {fileID: 6801955918305024443}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
@@ -231,7 +261,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 0}
+  - {fileID: 8565884293656965266}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -292,20 +322,20 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
---- !u!114 &389387014716819942
+--- !u!114 &1766686495153234302
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6156939546549861015}
+  m_GameObject: {fileID: 6801955918305024443}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 115f1a2a50d85cd4b9d6dad4c95622be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Filtering.XRPokeFilter
-  m_Interactable: {fileID: 8622384590840007134}
-  m_PokeCollider: {fileID: 0}
+  m_Interactable: {fileID: 2829470366025444320}
+  m_PokeCollider: {fileID: 8565884293656965266}
   m_PokeConfiguration:
     m_UseConstant: 1
     m_ConstantValue:
@@ -314,24 +344,45 @@ MonoBehaviour:
       m_EnablePokeAngleThreshold: 1
       m_PokeAngleThreshold: 45
     m_Variable: {fileID: 0}
---- !u!114 &5802317592238438179
+--- !u!114 &5239272610974953395
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6156939546549861015}
+  m_GameObject: {fileID: 6801955918305024443}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e5e4adbde1ba477c91419f5610470e22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WatchWorldSpaceColliderSync
-  uiDocument: {fileID: 5299019322159501915}
-  panelCollider: {fileID: 0}
-  panelInteractable: {fileID: 8622384590840007134}
-  pokeFilter: {fileID: 389387014716819942}
+  uiDocument: {fileID: 123038030938881507}
+  panelCollider: {fileID: 8565884293656965266}
+  panelInteractable: {fileID: 2829470366025444320}
+  pokeFilter: {fileID: 1766686495153234302}
   pixelsPerWorldUnit: 100
   colliderDepth: 0.01
+--- !u!65 &8565884293656965266
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6801955918305024443}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.8, y: 10.24, z: 0.01}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &532921659300552256
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -456,7 +507,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ef55d200c4ba8646b9b4009ec063444, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WatchHologramToggle
-  uiObject: {fileID: 6156939546549861015}
+  uiObject: {fileID: 6801955918305024443}
   ensureXRUIEventSystem: 1
   triggerInteractable: {fileID: 2746290298071694568}
   allowSelectToggle: 0
