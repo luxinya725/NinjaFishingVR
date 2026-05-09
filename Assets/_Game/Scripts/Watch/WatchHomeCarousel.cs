@@ -748,6 +748,12 @@ public class WatchHomeCarousel : MonoBehaviour
                     priceButton.text = "Bought!";
                     priceButton.SetEnabled(false);
                     currentSelectedItem.purchasedBefore = true;
+                    Inventory.storage.fishingRod = currentSelectedItem.inGameModel;
+
+                    if (currentSelectedItem.type == "rod")
+                    {
+                        EquipmentSpawner.instance.SwapRod(currentSelectedItem.inGameModel);
+                    }
                 } else
                 {
                     Debug.LogWarning("[Carousel] Not enough money to purchase the item");
@@ -777,7 +783,7 @@ public class WatchHomeCarousel : MonoBehaviour
             previewSlot.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(renderTexture));
         }
         // 2. Tell preview system which model to show
-        ShowModel(equipment.fishingRodUI);
+        ShowModel(equipment.uiModel);
 
         // Update price display
         ShowPrice(equipment);

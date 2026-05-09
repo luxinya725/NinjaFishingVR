@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class EquipmentSpawner : MonoBehaviour
 {
+    public static EquipmentSpawner instance;
+
     [SerializeField] private Transform fishingRodSpawnPoint;
     [SerializeField] private Transform katanaSpawnPoint;
 
@@ -10,6 +12,11 @@ public class EquipmentSpawner : MonoBehaviour
 
     private void Awake()
     {   
+        if (instance != null && instance != this) {
+            Destroy(gameObject);
+        } 
+        instance = this;
+
         SpawnEquippedItems();
     }
 
@@ -43,5 +50,15 @@ public class EquipmentSpawner : MonoBehaviour
         currentKatana.transform.position = katanaSpawnPoint.position;
         currentKatana.transform.rotation = katanaSpawnPoint.rotation;
         currentKatana.transform.localScale = katanaSpawnPoint.localScale;
+    }
+
+    public void SwapRod(GameObject newRod)
+    {
+        if (currentRod != null)
+        {
+            // Destroy(currentRod);
+            currentRod.SetActive(false);
+        }
+        SpawnFishingRod();
     }
 }
