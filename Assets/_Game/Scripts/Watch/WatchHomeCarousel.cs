@@ -138,6 +138,14 @@ public class WatchHomeCarousel : MonoBehaviour
     [SerializeField] private ModelPreviewSpawner spawner;
     [SerializeField] private List<Equipment> buyableEquipment;
     private Button priceButton;
+    private Equipment currentSelectedItem;
+
+    [Header("Audio")]
+    [SerializeField] private SoundDefinition watchStart;
+    [SerializeField] private SoundDefinition watchClick;
+    [SerializeField] private SoundDefinition watchScroll;
+    [SerializeField] private SoundDefinition watchBack;
+    [SerializeField] private SoundDefinition watchEnd;
 
     private readonly Dictionary<string, VisualElement> appScreenRoots = new();
     private readonly List<Button> appCards = new();
@@ -213,10 +221,13 @@ public class WatchHomeCarousel : MonoBehaviour
         ApplyFocus();
         ShowHomeScreen();
         UpdateClock();
+
+        OneShotAudioManager.instance.PlayClip(watchStart, transform.position);
     }
 
     private void OnDisable()
     {
+        OneShotAudioManager.instance.PlayClip(watchEnd, transform.position);
         Unbind();
     }
 
@@ -507,6 +518,7 @@ public class WatchHomeCarousel : MonoBehaviour
 
         if (clickedButton.name == "fish-codex-back-button")
         {
+            OneShotAudioManager.instance.PlayClip(watchBack, transform.position);
             ShowCollectionBookScreen();
             evt.StopPropagation();
             return;
@@ -515,6 +527,7 @@ public class WatchHomeCarousel : MonoBehaviour
         if (clickedButton.name == "collection-book-back-button" ||
             clickedButton.name == "watch-app-back-button")
         {
+            OneShotAudioManager.instance.PlayClip(watchBack, transform.position);
             ShowModel(null); // Delete the spinning rod if instantiated
             ShowHomeScreen();
             evt.StopPropagation();
@@ -557,8 +570,11 @@ public class WatchHomeCarousel : MonoBehaviour
         {
             focusedIndex = cardIndex;
             ApplyFocus();
+            OneShotAudioManager.instance.PlayClip(watchScroll, transform.position);
             return;
         }
+
+        OneShotAudioManager.instance.PlayClip(watchClick, transform.position);
 
         WatchAppDefinition app = apps[focusedIndex];
         if (app.Kind == WatchAppKind.CollectionBook || app.Id == CollectionBookAppId)
@@ -568,6 +584,7 @@ public class WatchHomeCarousel : MonoBehaviour
         }
         if (app.Kind == WatchAppKind.Equipment || app.Id == EquipmentId)
         {
+            Debug.Log("[Carousel] Showing equipment app...");
             // codexImageSlot.style.backgroundImage = new StyleBackground(renderTexture);
             ShowRotatingModelScreen();
         }
@@ -738,6 +755,33 @@ public class WatchHomeCarousel : MonoBehaviour
         priceButton = root.Q<Button>("price-button");
         priceButton.style.display = DisplayStyle.None;
 
+        priceButton.RegisterCallback<ClickEvent>(evt =>
+            {
+                if (Inventory.storage.CheckBalance() >= currentSelectedItem.price)
+                {
+                    Inventory.storage.UpdateBalance(-currentSelectedItem.price);
+
+                    priceButton.text = "Bought!";
+                    priceButton.SetEnabled(false);
+                    currentSelectedItem.purchasedBefore = true;
+
+                    if (currentSelectedItem.type == "rod")
+                    {
+                        Inventory.storage.fishingRod = currentSelectedItem.inGameModel;
+                        EquipmentSpawner.instance.SwapRod();
+                    } else if (currentSelectedItem.type == "katana")
+                    {
+                        Inventory.storage.katana = currentSelectedItem.inGameModel;
+                        EquipmentSpawner.instance.SwapKatana();
+                    } else
+                    {
+                        Debug.LogWarning($"[Carousel] Unknown equipment type: {currentSelectedItem.type}");
+                    }
+                } else
+                {
+                    Debug.LogWarning("[Carousel] Not enough money to purchase the item");
+                }
+            });
         if (stackElement != null)
         {
             // Create the buttons
@@ -750,6 +794,9 @@ public class WatchHomeCarousel : MonoBehaviour
     }
 
     private void OnEquipmentSelected(Equipment equipment){
+        Debug.Log($"[Carousel] Selected equipment {equipment.name}");
+        currentSelectedItem = equipment;
+
         // Find the UI element for the preview
         var previewSlot = root.Q<VisualElement>("model-preview-slot");
 
@@ -759,33 +806,31 @@ public class WatchHomeCarousel : MonoBehaviour
             previewSlot.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(renderTexture));
         }
         // 2. Tell preview system which model to show
-        ShowModel(equipment.fishingRodUI);
+        ShowModel(equipment);
 
         // Update price display
         ShowPrice(equipment);
     }
 
-    public void ShowModel(GameObject prefab)
+    public void ShowModel(Equipment equipment)
     {
-        spawner.ShowModel(prefab);
+        if (equipment is null)
+        {
+            spawner.ShowModel(null, "Destroy object");
+            return;
+        }
+        spawner.ShowModel(equipment.uiModel, equipment.type);
     }
 
     private void ShowPrice(Equipment equipment)
     {
         priceButton.style.display = DisplayStyle.Flex;
+        priceButton.SetEnabled(false);
 
-        if (!equipment.purchasedBefore)
+        if (!equipment.purchasedBefore && (Inventory.storage.CheckBalance() >= equipment.price))
         {
             priceButton.SetEnabled(true);
         }
-
-        priceButton.RegisterCallback<ClickEvent>(evt =>
-            {
-                // TODO: Check if you have money
-                priceButton.text = "Bought!";
-                priceButton.SetEnabled(false);
-                equipment.purchasedBefore = true;
-            });
 
         if (priceButton != null)
         {

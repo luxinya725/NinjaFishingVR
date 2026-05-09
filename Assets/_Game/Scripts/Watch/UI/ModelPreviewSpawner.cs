@@ -2,17 +2,27 @@ using UnityEngine;
 
 public class ModelPreviewSpawner : MonoBehaviour
 {
-    [SerializeField] private Transform spawnPoint;
+    [SerializeField] private Transform spawnPointRod;
+    [SerializeField] private Transform spawnPointKatana;
 
     private GameObject currentModel;
 
-    public void ShowModel(GameObject prefab)
+    public void ShowModel(GameObject prefab, string type)
     {
         if (currentModel != null)
             Destroy(currentModel);
         if (prefab == null) {return;}
 
-        currentModel = Instantiate(prefab, spawnPoint);
+        if (type == "rod")
+        {    
+            currentModel = Instantiate(prefab, spawnPointRod);
+        } else if (type == "katana")
+        {
+            currentModel = Instantiate(prefab, spawnPointKatana);
+        } else
+        {
+            Debug.LogWarning("[ModelPreview] Unknown equipment type");
+        }
         currentModel.SetActive(true); 
 
         // Apply preview-only setup
