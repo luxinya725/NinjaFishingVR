@@ -748,11 +748,18 @@ public class WatchHomeCarousel : MonoBehaviour
                     priceButton.text = "Bought!";
                     priceButton.SetEnabled(false);
                     currentSelectedItem.purchasedBefore = true;
-                    Inventory.storage.fishingRod = currentSelectedItem.inGameModel;
 
                     if (currentSelectedItem.type == "rod")
                     {
-                        EquipmentSpawner.instance.SwapRod(currentSelectedItem.inGameModel);
+                        Inventory.storage.fishingRod = currentSelectedItem.inGameModel;
+                        EquipmentSpawner.instance.SwapRod();
+                    } else if (currentSelectedItem.type == "katana")
+                    {
+                        Inventory.storage.katana = currentSelectedItem.inGameModel;
+                        EquipmentSpawner.instance.SwapKatana();
+                    } else
+                    {
+                        Debug.LogWarning($"[Carousel] Unknown equipment type: {currentSelectedItem.type}");
                     }
                 } else
                 {

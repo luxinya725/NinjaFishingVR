@@ -60,7 +60,7 @@ public class EquipmentSpawner : MonoBehaviour
         currentKatana.transform.localScale = katanaSpawnPoint.localScale;
     }
 
-    public void SwapRod(GameObject newRod)
+    public void SwapRod()
     {
         if (currentRod != null)
         {
@@ -68,5 +68,15 @@ public class EquipmentSpawner : MonoBehaviour
             currentRod.SetActive(false);
         }
         SpawnFishingRod();
+    }
+
+    public void SwapKatana()
+    {
+        if (currentKatana != null)
+        {
+            // Destroy(currentRod);
+            currentKatana.SetActive(false);
+        }
+        SpawnKatana();
     }
 }
