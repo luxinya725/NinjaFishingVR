@@ -3078,6 +3078,38 @@ PrefabInstance:
       propertyPath: bobberSurfaceMoveSpeed
       value: 1.2
       objectReference: {fileID: 0}
+    - target: {fileID: 1062104957575103450, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: dimGlowColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1062104957575103450, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: dimGlowColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1062104957575103450, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: dimGlowColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1062104957575103450, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: blinkWaitSeconds
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1062104957575103450, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: brightGlowColor.b
+      value: 0.81960785
+      objectReference: {fileID: 0}
+    - target: {fileID: 1062104957575103450, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: brightGlowColor.g
+      value: 0.3904652
+      objectReference: {fileID: 0}
+    - target: {fileID: 1062104957575103450, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: brightGlowColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1062104957575103450, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
+      propertyPath: blinkDurationSeconds
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 4497325014573758251, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
       propertyPath: m_Name
       value: FishingRod
@@ -3157,32 +3189,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
---- !u!1 &1268381784 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6156939546549861015, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
-  m_PrefabInstance: {fileID: 1884079484}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &1268381791
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1268381784}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.8, y: 10.24, z: 0.01}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1329820568 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4838155870857805508, guid: 53a8f920f4ccd8642b97903c1e2427f3, type: 3}
@@ -4224,10 +4230,7 @@ PrefabInstance:
     - {fileID: 323819702933928856, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6156939546549861015, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1268381791}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
 --- !u!4 &1931279342 stripped
 Transform:
