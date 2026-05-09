@@ -9,16 +9,16 @@ public class TutorialGlowTarget : MonoBehaviour
   [SerializeField] private bool blink = true;
 
   [Tooltip("Seconds to wait between blink bursts.")]
-  [SerializeField] private float blinkWaitSeconds = 2f;
+  [SerializeField] private float blinkWaitSeconds = 1.2f;
 
   [Tooltip("How long the bright blink lasts.")]
-  [SerializeField] private float blinkDurationSeconds = 0.5f;
+  [SerializeField] private float blinkDurationSeconds = 0.4f;
 
-  [SerializeField] private Color dimBaseTint = new Color(0.75f, 0.75f, 0.75f, 1f);
+  [SerializeField] private Color dimBaseTint = new Color32(0xBF, 0xBF, 0xBF, 0xFF);
   [SerializeField] private Color brightBaseTint = Color.white;
 
-  [SerializeField] private Color dimGlowColor = new Color(0.75f, 0.75f, 0.75f, 1f);
-  [SerializeField] private Color brightGlowColor = Color.white;
+  [SerializeField] private Color dimGlowColor = Color.black;
+  [SerializeField] private Color brightGlowColor = new Color32(0x00, 0x64, 0xD1, 0xFF);
   [SerializeField] private float dimGlowStrength = 1.5f;
   [SerializeField] private float brightGlowStrength = 10f;
 
@@ -109,7 +109,7 @@ public class TutorialGlowTarget : MonoBehaviour
 
       if (rendererTarget != null)
       {
-        originalMaterials[i] = rendererTarget.sharedMaterials;
+        originalMaterials[i] = (Material[])rendererTarget.sharedMaterials.Clone();
       }
     }
 
@@ -170,7 +170,7 @@ public class TutorialGlowTarget : MonoBehaviour
         }
 
         activeGlowMaterials[i] = glowMaterials;
-        rendererTarget.materials = glowMaterials;
+        rendererTarget.sharedMaterials = glowMaterials;
       }
       else
       {
