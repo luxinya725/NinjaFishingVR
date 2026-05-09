@@ -1,9 +1,11 @@
 // using UnityEditor.ShortcutManagement;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
-
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(XRGrabInteractable))]
+
+[RequireComponent(typeof(FishCatch))]
+[RequireComponent(typeof(FishHologramMode))]
 public class FishCompetitor : MonoBehaviour
 {
     [Header("Fish Data")]
@@ -22,7 +24,7 @@ public class FishCompetitor : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField] private float biteProbability = 0.2f;
 
-    public enum FishState { Idle, Attracted, Biting, BiteFail, Hooked, Caught }
+    public enum FishState { Idle, Attracted, Biting, BiteFail, Hooked, Caught, Preview }
     
     [Header("Bite Tuning")]
     [SerializeField] private FishState currentState = FishState.Idle;
@@ -76,11 +78,49 @@ public class FishCompetitor : MonoBehaviour
 
     public void Awake()
     {
-        grabInteractable = GetComponent<XRGrabInteractable>();
-        fishCatch = GetComponent<FishCatch>();
-        fishRigidbody = GetComponent<Rigidbody>();
-        
+        if (currentState == FishState.Preview)
+        {
+            InitializePreview();
+        }
+        else
+        {
+            Initialize();
+        }
+    }
+
+    private void Initialize()
+    {
+        if (grabInteractable == null) grabInteractable = GetComponent<XRGrabInteractable>();
+        if (fishCatch == null) fishCatch = GetComponent<FishCatch>();
+        if (fishRigidbody == null) fishRigidbody = GetComponent<Rigidbody>();
         biteSpeed = swimSpeed*1.2f;
+    }
+
+    private void SetLayerAndTagRecursive(GameObject obj, int layer, string tagName)
+    {
+        obj.tag = tagName;
+        obj.layer = layer;
+
+        foreach (Transform child in obj.transform)
+        {
+            SetLayerAndTagRecursive(child.gameObject, layer, tagName);
+        }
+    }
+
+    public void InitializePreview()
+    {
+        Initialize();
+        currentState = FishState.Preview;
+        fishRigidbody.isKinematic = true;
+        grabInteractable.enabled = false;
+
+        SetLayerAndTagRecursive(gameObject, LayerMask.NameToLayer("Hologram"), "Untagged");
+
+        RandomFishVariant rand = GetComponent<RandomFishVariant>();
+        rand.enabled = false;
+        
+        FishHologramMode holo = GetComponent<FishHologramMode>();
+        holo.ApplyHologramMode();
     }
 
     public void InitializeIdle(FishRaceManager fishRaceManager)
@@ -114,6 +154,8 @@ public class FishCompetitor : MonoBehaviour
 
     void Update()
     {
+        if (currentState == FishState.Preview) { return; }
+
         if (currentState != FishState.Idle && currentState != FishState.Caught && currentState != FishState.Hooked && !HasTargetBait())
         {
             OnLoseRace();
@@ -142,6 +184,11 @@ public class FishCompetitor : MonoBehaviour
             FollowHookMinigameCircle();
         }
         // If state is Caught, do absolutely nothing. Let the bait carry the fish!
+    }
+
+    private void FollowHoloTarget()
+    {
+        throw new System.NotImplementedException();
     }
 
     private void WanderAroundLake()

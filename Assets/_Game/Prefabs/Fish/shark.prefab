@@ -111,6 +111,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 2.62}
   m_Center: {x: 0, y: 0.39, z: 0.51}
+--- !u!137 &7745374788729992058 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8742617214637601481, guid: d6f2bd25faea8b74fb937defed32621d, type: 3}
+  m_PrefabInstance: {fileID: 1308609448426865075}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5876411966528923326
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -121,7 +126,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_Name
-      value: shark
+      value: Shark
       objectReference: {fileID: 0}
     - target: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_TagString
@@ -199,6 +204,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7184283261165670725, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: bodySkinnedMeshRenderer
+      value: 
+      objectReference: {fileID: 7745374788729992058}
     - target: {fileID: 7690325729666497748, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.216
