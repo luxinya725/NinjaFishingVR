@@ -6,9 +6,12 @@ public class EquipmentSpawner : MonoBehaviour
 
     [SerializeField] private Transform fishingRodSpawnPoint;
     [SerializeField] private Transform katanaSpawnPoint;
+    [SerializeField] private Rigidbody bobber;
 
     private GameObject currentRod;
     private GameObject currentKatana;
+
+    private Bait bobberBait;
 
     private void Awake()
     {   
@@ -16,6 +19,8 @@ public class EquipmentSpawner : MonoBehaviour
             Destroy(gameObject);
         } 
         instance = this;
+
+        bobberBait = bobber != null ? bobber.GetComponent<Bait>() : null;
 
         SpawnEquippedItems();
     }
@@ -31,6 +36,9 @@ public class EquipmentSpawner : MonoBehaviour
         currentRod = Inventory.storage.fishingRod;
         if (currentRod == null)
             return;
+
+        Debug.Log("Setting bobber to correct fishing rod");
+        bobberBait.UpdateFishingRod(currentRod);
 
         Debug.Log("Setting base rod to active!");
         currentRod.SetActive(true);
