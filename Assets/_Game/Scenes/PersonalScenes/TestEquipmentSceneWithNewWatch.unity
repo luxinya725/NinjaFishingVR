@@ -1083,7 +1083,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   money: 15000
-  fishingRod: {fileID: 1343890389}
+  fishingRod: {fileID: 1966627420}
   katana: {fileID: 1793194564}
   entries:
   - fish: {fileID: 5874649724838184373, guid: d46a17f707b46f045aaa70055dc422d3, type: 3}
