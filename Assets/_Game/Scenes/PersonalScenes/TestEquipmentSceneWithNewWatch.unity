@@ -213,32 +213,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1453988596}
   m_LocalEulerAnglesHint: {x: 38.715, y: -88.307, z: -360.216}
---- !u!1 &80338205 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6156939546549861015, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
-  m_PrefabInstance: {fileID: 1884079484}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &80338219
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 80338205}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.8, y: 10.24, z: 0.01}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &91625369 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 967011304439009213, guid: 0bec2ea96150fa046961c572d3129805, type: 3}
@@ -6240,6 +6214,46 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8400000, guid: bc6aee390bf27450eaf46117cfd7d1c6, type: 2}
     - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchEnd.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: e260301ad9e504bd2b6ea1702f15cf7b, type: 3}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchBack.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 84d6ce3e3626d4ffeb2f128021bd6ee4, type: 3}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchClick.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 153fa42d5e9964b5f9f16a25d70d5cd4, type: 3}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchEnd.volume
+      value: 0.328
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchStart.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 282423fa7016745dbb69d021d5409b16, type: 3}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchBack.volume
+      value: 0.322
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchScroll.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 1e843443a0a864c43b7aa6ecec0cfa64, type: 3}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchClick.volume
+      value: 0.489
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchStart.volume
+      value: 0.213
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: watchScroll.volume
+      value: 0.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194623276153818064, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
       propertyPath: apps.Array.data[2].kind
       value: 2
       objectReference: {fileID: 0}
@@ -6372,10 +6386,7 @@ PrefabInstance:
     - {fileID: 323819702933928856, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6156939546549861015, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 80338219}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
 --- !u!4 &1894141804 stripped
 Transform:

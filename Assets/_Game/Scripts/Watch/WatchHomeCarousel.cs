@@ -140,6 +140,13 @@ public class WatchHomeCarousel : MonoBehaviour
     private Button priceButton;
     private Equipment currentSelectedItem;
 
+    [Header("Audio")]
+    [SerializeField] private SoundDefinition watchStart;
+    [SerializeField] private SoundDefinition watchClick;
+    [SerializeField] private SoundDefinition watchScroll;
+    [SerializeField] private SoundDefinition watchBack;
+    [SerializeField] private SoundDefinition watchEnd;
+
     private readonly Dictionary<string, VisualElement> appScreenRoots = new();
     private readonly List<Button> appCards = new();
     private readonly List<VisualElement> dots = new();
@@ -214,10 +221,13 @@ public class WatchHomeCarousel : MonoBehaviour
         ApplyFocus();
         ShowHomeScreen();
         UpdateClock();
+
+        OneShotAudioManager.instance.PlayClip(watchStart, transform.position);
     }
 
     private void OnDisable()
     {
+        OneShotAudioManager.instance.PlayClip(watchEnd, transform.position);
         Unbind();
     }
 
@@ -508,6 +518,7 @@ public class WatchHomeCarousel : MonoBehaviour
 
         if (clickedButton.name == "fish-codex-back-button")
         {
+            OneShotAudioManager.instance.PlayClip(watchBack, transform.position);
             ShowCollectionBookScreen();
             evt.StopPropagation();
             return;
@@ -516,6 +527,7 @@ public class WatchHomeCarousel : MonoBehaviour
         if (clickedButton.name == "collection-book-back-button" ||
             clickedButton.name == "watch-app-back-button")
         {
+            OneShotAudioManager.instance.PlayClip(watchBack, transform.position);
             ShowModel(null); // Delete the spinning rod if instantiated
             ShowHomeScreen();
             evt.StopPropagation();
@@ -558,8 +570,11 @@ public class WatchHomeCarousel : MonoBehaviour
         {
             focusedIndex = cardIndex;
             ApplyFocus();
+            OneShotAudioManager.instance.PlayClip(watchScroll, transform.position);
             return;
         }
+
+        OneShotAudioManager.instance.PlayClip(watchClick, transform.position);
 
         WatchAppDefinition app = apps[focusedIndex];
         if (app.Kind == WatchAppKind.CollectionBook || app.Id == CollectionBookAppId)
@@ -569,6 +584,7 @@ public class WatchHomeCarousel : MonoBehaviour
         }
         if (app.Kind == WatchAppKind.Equipment || app.Id == EquipmentId)
         {
+            Debug.Log("[Carousel] Showing equipment app...");
             // codexImageSlot.style.backgroundImage = new StyleBackground(renderTexture);
             ShowRotatingModelScreen();
         }
@@ -798,6 +814,11 @@ public class WatchHomeCarousel : MonoBehaviour
 
     public void ShowModel(Equipment equipment)
     {
+        if (equipment is null)
+        {
+            spawner.ShowModel(null, "Destroy object");
+            return;
+        }
         spawner.ShowModel(equipment.uiModel, equipment.type);
     }
 
