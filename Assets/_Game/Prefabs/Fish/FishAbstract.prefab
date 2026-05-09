@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6702486904264278084}
   - component: {fileID: 2935564725788846587}
   - component: {fileID: 373842736304189811}
+  - component: {fileID: 7184283261165670725}
   m_Layer: 0
   m_Name: FishAbstract
   m_TagString: Untagged
@@ -61,7 +62,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -84,7 +85,7 @@ MonoBehaviour:
   minigameDifficulty: 0
   attractionProbability: 1
   biteProbability: 0.3
-  currentState: 0
+  currentState: 5
   biteDetectionRadius: 0.45
   maxFailedBiteAttemptsBeforeAutoHook: 4
   maxBiteTimeBeforeAutoHook: 6
@@ -262,6 +263,23 @@ MonoBehaviour:
   hueShiftRange: 0.05
   thickVariance: 0.2
   lengthVariance: 0.2
+--- !u!114 &7184283261165670725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17965221408114545}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44b4ac584e39d3f4ba447471ef5a63ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  hologramMaterial: {fileID: -876546973899608171, guid: 2639c2dbe27693c469e88b86fcbc1741, type: 3}
+  rotate: 1
+  rotationSpeed: 15
+  normalizationStrength: 0.8
+  bodySkinnedMeshRenderer: {fileID: 0}
 --- !u!1 &6962245616164724814
 GameObject:
   m_ObjectHideFlags: 0

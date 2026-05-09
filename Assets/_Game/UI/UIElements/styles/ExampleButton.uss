@@ -405,8 +405,25 @@
     border-radius: 12.8px;
 }
 
+.fish-entry-button.fish-entry-new {
+    background-color: #6f5310;
+    border-top-color: #fff3bf;
+    border-right-color: #ffd76a;
+    border-bottom-color: #5b3d00;
+    border-left-color: #ffd76a;
+}
+
 .fish-entry-button:hover {
     background-color: #225579;
+}
+
+.fish-entry-button.fish-entry-new:hover {
+    background-color: #8b6916;
+}
+
+.fish-entry-button.fish-entry-new .fish-entry-name {
+    color: #fff4cc;
+    -unity-font-style: bold;
 }
 
 .fish-entry-locked {

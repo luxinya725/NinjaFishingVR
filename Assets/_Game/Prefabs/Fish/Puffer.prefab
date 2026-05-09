@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7184283261165670725, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: bodySkinnedMeshRenderer
+      value: 
+      objectReference: {fileID: 4536553782897006479}
     - target: {fileID: 7690325729666497748, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
@@ -197,6 +201,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 92499127317972611, guid: 0d8f510fd22645c4090efef7cf5cbefd, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: -0.006107743
+      objectReference: {fileID: 0}
+    - target: {fileID: 92499127317972611, guid: 0d8f510fd22645c4090efef7cf5cbefd, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.01892203
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0d8f510fd22645c4090efef7cf5cbefd, type: 3}
       propertyPath: m_Name
       value: SwimmingPufferFish
@@ -274,5 +286,10 @@ BoxCollider:
 --- !u!4 &4050765398825039591 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0d8f510fd22645c4090efef7cf5cbefd, type: 3}
+  m_PrefabInstance: {fileID: 4592982047480713484}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &4536553782897006479 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 92499127317972611, guid: 0d8f510fd22645c4090efef7cf5cbefd, type: 3}
   m_PrefabInstance: {fileID: 4592982047480713484}
   m_PrefabAsset: {fileID: 0}

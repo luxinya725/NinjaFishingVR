@@ -806,6 +806,11 @@ public class WatchHomeCarousel : MonoBehaviour
 
     private void ShowFishCodex(CollectionBook.EntrySnapshot entry)
     {
+        if (collectionBook != null)
+        {
+            collectionBook.MarkEntryViewedInCollectionBook(entry.Name);
+        }
+
         int entryNumber = GetEntryNumber(entry.Name);
         IconGraphic icon = GetFishIcon(entry.Name, true);
 
@@ -950,6 +955,7 @@ public class WatchHomeCarousel : MonoBehaviour
         };
         button.AddToClassList("fish-entry-button");
         button.EnableInClassList("fish-entry-locked", !discovered);
+        button.EnableInClassList("fish-entry-new", discovered && entry.ShouldHighlightInCollectionBook);
 
         IconGraphic icon = GetFishIcon(entry.Name, discovered);
         if (icon.HasValue)
@@ -970,7 +976,11 @@ public class WatchHomeCarousel : MonoBehaviour
         if (discovered)
         {
             CollectionBook.EntrySnapshot selectedEntry = entry;
-            button.clicked += () => ShowFishCodex(selectedEntry);
+            button.clicked += () =>
+            {
+                ShowFishCodex(selectedEntry);
+                RefreshCollectionBook();
+            };
         }
 
         return button;

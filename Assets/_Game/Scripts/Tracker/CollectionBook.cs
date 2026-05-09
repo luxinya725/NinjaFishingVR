@@ -13,6 +13,7 @@ public class CollectionBook : MonoBehaviour {
         public float sizeAverage;
         public float biggestCaught = 0;
         public string lore;
+        public bool hasBeenViewedInCollectionBook = false;
 
         public SingleEntry() {} 
 
@@ -32,7 +33,8 @@ public class CollectionBook : MonoBehaviour {
             int rarity,
             float sizeAverage,
             float biggestCaught,
-            string lore
+            string lore,
+            bool hasBeenViewedInCollectionBook
         ) {
             Name = name;
             TotalNumberReeledIn = totalNumberReeledIn;
@@ -40,6 +42,7 @@ public class CollectionBook : MonoBehaviour {
             SizeAverage = sizeAverage;
             BiggestCaught = biggestCaught;
             Lore = lore;
+            HasBeenViewedInCollectionBook = hasBeenViewedInCollectionBook;
         }
 
         public string Name { get; }
@@ -48,7 +51,9 @@ public class CollectionBook : MonoBehaviour {
         public float SizeAverage { get; }
         public float BiggestCaught { get; }
         public string Lore { get; }
+        public bool HasBeenViewedInCollectionBook { get; }
         public bool IsCaught => TotalNumberReeledIn > 0;
+        public bool ShouldHighlightInCollectionBook => IsCaught && !HasBeenViewedInCollectionBook;
     }
 
     // Wrapper class to read the JSON file
@@ -80,6 +85,7 @@ public class CollectionBook : MonoBehaviour {
         // Populate a dictionary for the data for easy lookup
         foreach (var entry in entries.fishList)
         {
+            entry.hasBeenViewedInCollectionBook = false;
             lookup[entry.name] = entry;
         }
     }
@@ -151,6 +157,23 @@ public class CollectionBook : MonoBehaviour {
         return true;
     }
 
+    public bool MarkEntryViewedInCollectionBook(string name)
+    {
+        if (!lookup.TryGetValue(name, out var storedEntry))
+        {
+            Debug.LogWarning($"The fish {name} could not be found in the database. \n Check Resources/fishdata for info on registered fishes");
+            return false;
+        }
+
+        if (storedEntry.hasBeenViewedInCollectionBook)
+        {
+            return false;
+        }
+
+        storedEntry.hasBeenViewedInCollectionBook = true;
+        return true;
+    }
+
     private EntrySnapshot CreateSnapshot(SingleEntry entry)
     {
         return new EntrySnapshot(
@@ -159,7 +182,8 @@ public class CollectionBook : MonoBehaviour {
             entry?.rarity ?? 0,
             entry?.sizeAverage ?? 0f,
             entry?.biggestCaught ?? 0f,
-            entry?.lore ?? string.Empty
+            entry?.lore ?? string.Empty,
+            entry?.hasBeenViewedInCollectionBook ?? false
         );
     }
 }
