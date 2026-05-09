@@ -790,15 +790,15 @@ public class WatchHomeCarousel : MonoBehaviour
             previewSlot.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(renderTexture));
         }
         // 2. Tell preview system which model to show
-        ShowModel(equipment.uiModel);
+        ShowModel(equipment);
 
         // Update price display
         ShowPrice(equipment);
     }
 
-    public void ShowModel(GameObject prefab)
+    public void ShowModel(Equipment equipment)
     {
-        spawner.ShowModel(prefab);
+        spawner.ShowModel(equipment.uiModel, equipment.type);
     }
 
     private void ShowPrice(Equipment equipment)
