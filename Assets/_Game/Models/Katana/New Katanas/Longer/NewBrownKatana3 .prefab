@@ -48,9 +48,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6202879518150334369, guid: 6d5a41b51af8293498318da464f3f4d9, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6d5a41b51af8293498318da464f3f4d9, type: 3}
       propertyPath: m_Name
       value: 'NewBrownKatana3 '
+      objectReference: {fileID: 0}
+    - target: {fileID: 4923180305784855208, guid: 6d5a41b51af8293498318da464f3f4d9, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5756429171255814824, guid: 6d5a41b51af8293498318da464f3f4d9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
