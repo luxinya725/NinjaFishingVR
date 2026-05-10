@@ -1,53 +1,85 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class HelperManager : MonoBehaviour
 {
-    [SerializeField] private Transform boat;
-    [SerializeField] private Rigidbody fishingRod;
-    [SerializeField] private Rigidbody bobber;
-    [SerializeField] private Rigidbody katana;
-
-    private Vector3 rodStartPos;
-    private Quaternion rodStartRot;
-
-    private Vector3 katanaStartPos;
-    private Quaternion katanaStartRot;
-
-    [SerializeField] private float resetDistance = 5f;
-
-    [SerializeField] private float checkInterval = 4f;
-    private float timer;
-
-    void Start()
+    [System.Serializable]
+    public class ResettableObject
     {
-        rodStartPos = fishingRod.position;
-        rodStartRot = fishingRod.rotation;
+        public Rigidbody body;
 
-        katanaStartPos = katana.position;
-        katanaStartRot = katana.rotation;
+        [HideInInspector] public Vector3 startPosition;
+        [HideInInspector] public Quaternion startRotation;
     }
 
-    void Update()
+    [SerializeField] private Collider boatCollider;
+    [SerializeField] private List<ResettableObject> objects = new();
+
+    [SerializeField] private float resetDistance = 5f;
+    [SerializeField] private float checkInterval = 4f;
+
+    private float timer;
+
+    private void Start()
+    {
+        foreach (ResettableObject obj in objects)
+        {
+            if (obj.body == null)
+                continue;
+
+            obj.startPosition = obj.body.position;
+            obj.startRotation = obj.body.rotation;
+        }
+    }
+
+    private void Update()
     {
         timer += Time.deltaTime;
-        if (timer >= checkInterval)
+
+        if (timer < checkInterval)
+            return;
+
+        timer = 0f;
+
+        foreach (ResettableObject obj in objects)
         {
-            timer = 0f;
-            if (Vector3.Distance(boat.position, fishingRod.position) > resetDistance)
+            if (obj.body == null)
+                continue;
+
+            Vector3 closestPoint =
+                boatCollider.ClosestPoint(obj.body.position);
+
+            float distance =
+                Vector3.Distance(obj.body.position, closestPoint);
+
+            if (distance > resetDistance)
             {
-                fishingRod.position = rodStartPos;
-                fishingRod.rotation = rodStartRot;
-                fishingRod.linearVelocity = Vector3.zero;
-                fishingRod.angularVelocity = Vector3.zero;
-                bobber.position = fishingRod.transform.Find("RodTip").position;
+                ResetObject(obj);
             }
-            if (Vector3.Distance(boat.position, katana.position) > resetDistance)
-            {
-                katana.position = katanaStartPos;
-                katana.rotation = katanaStartRot;
-                katana.linearVelocity = Vector3.zero;
-                katana.angularVelocity = Vector3.zero;
-            }
+        }
+    }
+
+    private void ResetObject(ResettableObject obj)
+    {
+        obj.body.position = obj.startPosition;
+        obj.body.rotation = obj.startRotation;
+
+        obj.body.linearVelocity = Vector3.zero;
+        obj.body.angularVelocity = Vector3.zero;
+    }
+
+    public void SetObjectBody(int index, Rigidbody newBody)
+    {
+        // 0 = fishing rod, 1 = katana, 2 = hologram
+        if (index < 0 || index >= objects.Count)
+            return;
+
+        objects[index].body = newBody;
+
+        if (newBody != null)
+        {
+            objects[index].startPosition = newBody.position;
+            objects[index].startRotation = newBody.rotation;
         }
     }
 }

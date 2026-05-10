@@ -1547,20 +1547,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b5fa0bd8c6679747aef831d41dccbbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  xrOrigin: {fileID: 9145610355808660507}
-  spawnPoint: {fileID: 8748015981010857369}
-  matchHeight: 1
---- !u!114 &9145610355808660507 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1820897918385990095, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
-  m_PrefabInstance: {fileID: 7471081642509911508}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8748015981010857370}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0cb9aa70a22847b5925ee5f067c10a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &7992622443357256480
 PrefabInstance:
   m_ObjectHideFlags: 0

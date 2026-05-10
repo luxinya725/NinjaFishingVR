@@ -91,6 +91,14 @@ public class Bait : MonoBehaviour
         RefreshAttractionIfReady();
     }
 
+    public void UpdateFishingRod(GameObject newRod)
+    {
+        if (fishingRod != null)
+        {
+            fishingRod = newRod.GetComponent<RodLogic>();
+        }
+    }
+
     public void AttractNearbyFish() { raceController?.AttractNearbyFish(); }
 
     public void DeclareWinner(FishCompetitor winner) { raceController?.DeclareWinner(winner); }

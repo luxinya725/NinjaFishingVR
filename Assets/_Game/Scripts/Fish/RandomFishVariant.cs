@@ -9,7 +9,7 @@ public class RandomFishVariant : MonoBehaviour
 
     private static Shader HueShiftShader;
 
-    private void Awake()
+    private void Start()
     {
         if (!applyShader) return;
 

@@ -83,6 +83,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 910010001005}
   m_SourcePrefab: {fileID: 100100000, guid: 983372b5cb255e44198b5fd075a36211, type: 3}
+--- !u!137 &987480008297612718 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5888557157152367476, guid: 983372b5cb255e44198b5fd075a36211, type: 3}
+  m_PrefabInstance: {fileID: 2590589733184231714}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2628174594544320201 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 983372b5cb255e44198b5fd075a36211, type: 3}
@@ -218,6 +223,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7184283261165670725, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: bodySkinnedMeshRenderer
+      value: 
+      objectReference: {fileID: 987480008297612718}
     - target: {fileID: 7690325729666497748, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.0124

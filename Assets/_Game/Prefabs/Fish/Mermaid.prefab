@@ -76,6 +76,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7184283261165670725, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: bodySkinnedMeshRenderer
+      value: 
+      objectReference: {fileID: 7637586174773693235}
     - target: {fileID: 7690325729666497748, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.072
@@ -222,6 +226,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5405899080536206948}
   m_SourcePrefab: {fileID: 100100000, guid: 251757b1c936df448b0eb6f163a04263, type: 3}
+--- !u!137 &7637586174773693235 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7774368268220133273, guid: 251757b1c936df448b0eb6f163a04263, type: 3}
+  m_PrefabInstance: {fileID: 9071882875589729108}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8152822339779995141 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 251757b1c936df448b0eb6f163a04263, type: 3}

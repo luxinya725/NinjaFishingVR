@@ -9,6 +9,7 @@ TagManager:
   - Fish
   - Water
   - TriggerWater
+  - Boat
   layers:
   - Default
   - TransparentFX
@@ -19,10 +20,10 @@ TagManager:
   - Bobber
   - Block
   - TriggerWater
-  - 
-  - 
-  - 
-  - 
+  - UIPreview
+  - Hologram
+  - Radar
+  - RadarDots
   - 
   - 
   - 
@@ -45,6 +46,9 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Radar
+    uniqueID: 577705653
     locked: 0
   m_RenderingLayers:
   - Default

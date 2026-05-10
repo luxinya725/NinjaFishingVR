@@ -1,117 +1,15 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
-
 [RequireComponent(typeof(UIDocument))]
-public class WatchHomeCarousel : MonoBehaviour
+public partial class WatchHomeCarousel : MonoBehaviour
 {
-    private const string CollectionBookAppId = "collection-book";
-    private const string DynamicScreenInstanceClass = "watch-dynamic-screen-instance";
-
-    private enum WatchAppKind
-    {
-        Generic,
-        CollectionBook
-    }
-
-    [Serializable]
-    private class WatchAppDefinition
-    {
-        [SerializeField] private string id = string.Empty;
-        [SerializeField] private string title = string.Empty;
-        [SerializeField] private string subtitle = string.Empty;
-        [SerializeField] private string actionText = string.Empty;
-        [SerializeField] private string iconText = string.Empty;
-        [SerializeField] private string iconClass = string.Empty;
-        [SerializeField] private Texture2D iconTexture = null;
-        [SerializeField] private Sprite iconSprite = null;
-        [SerializeField] private VisualTreeAsset screenAsset = null;
-        [SerializeField] private string screenRootName = string.Empty;
-        [SerializeField] private WatchAppKind kind = WatchAppKind.Generic;
-
-        public WatchAppDefinition()
-        {
-        }
-
-        public WatchAppDefinition(
-            string id,
-            string title,
-            string subtitle,
-            string actionText,
-            string iconText,
-            string iconClass,
-            VisualTreeAsset screenAsset,
-            string screenRootName,
-            WatchAppKind kind
-        )
-        {
-            this.id = id;
-            this.title = title;
-            this.subtitle = subtitle;
-            this.actionText = actionText;
-            this.iconText = iconText;
-            this.iconClass = iconClass;
-            this.screenAsset = screenAsset;
-            this.screenRootName = screenRootName;
-            this.kind = kind;
-        }
-
-        public string Id => string.IsNullOrWhiteSpace(id) ? MakeIdFromTitle(Title) : id;
-        public string Title => string.IsNullOrWhiteSpace(title) ? "Unnamed App" : title;
-        public string Subtitle => subtitle;
-        public string ActionText => string.IsNullOrWhiteSpace(actionText) ? $"Open {Title}" : actionText;
-        public string IconText => iconText;
-        public string IconClass => iconClass;
-        public Texture2D IconTexture => iconTexture;
-        public Sprite IconSprite => iconSprite;
-        public VisualTreeAsset ScreenAsset => screenAsset;
-        public string ScreenRootName => screenRootName;
-        public WatchAppKind Kind => kind;
-    }
-
-    [Serializable]
-    private class FishIconSet
-    {
-        [SerializeField] private string fishName = string.Empty;
-        [SerializeField] private Texture2D caughtIcon = null;
-        [SerializeField] private Sprite caughtSprite = null;
-        [SerializeField] private Texture2D lockedIcon = null;
-        [SerializeField] private Sprite lockedSprite = null;
-
-        public string FishName => fishName;
-        public Texture2D GetTexture(bool discovered) => discovered ? caughtIcon : lockedIcon;
-        public Sprite GetSprite(bool discovered) => discovered ? caughtSprite : lockedSprite;
-    }
-
-    private readonly struct IconGraphic
-    {
-        public IconGraphic(Texture2D texture, Sprite sprite)
-        {
-            Texture = texture;
-            Sprite = sprite;
-        }
-
-        public Texture2D Texture { get; }
-        public Sprite Sprite { get; }
-        public bool HasValue => Texture != null || Sprite != null;
-    }
-
-#if UNITY_EDITOR
-    private static readonly Dictionary<string, (string caught, string locked)> DefaultFishIconPaths = new()
-    {
-        { "Bass", ("Assets/_Game/UI/UIElements/FishIcons/IconFish2 1.png", "Assets/_Game/UI/UIElements/FishIcons/BlackBass2 1.png") },
-        { "Neon Tetra", ("Assets/_Game/UI/UIElements/FishIcons/iconNeonTetra 1.png", "Assets/_Game/UI/UIElements/FishIcons/BlackNeonTetra2 1.png") },
-        { "Pufferfish", ("Assets/_Game/UI/UIElements/FishIcons/Iconpufferfishlastlastlastlast3 1.png", "Assets/_Game/UI/UIElements/FishIcons/Blackpufferfishlastlastlast3.png") },
-        { "Shark", ("Assets/_Game/UI/UIElements/FishIcons/Iconshark2 1.png", "Assets/_Game/UI/UIElements/FishIcons/blackshark2 1.png") },
-        { "Whale", ("Assets/_Game/UI/UIElements/FishIcons/IconWhale2 1.png", "Assets/_Game/UI/UIElements/FishIcons/BlackIconWhale2 1.png") },
-    };
-#endif
+    internal const string CollectionBookAppId = "collection-book";
+    internal const string EquipmentId = "equipment";
+    internal const string CreditsAppId = "credits";
+    internal const string BrowserAppId = "browser";
 
     [Header("References")]
     [SerializeField] private UIDocument uiDocument;
@@ -131,39 +29,31 @@ public class WatchHomeCarousel : MonoBehaviour
     [SerializeField] private List<FishIconSet> fishIcons = new();
     [SerializeField] private bool allowCollectionBookFallbackToCatchLog = true;
 
-    private readonly Dictionary<string, VisualElement> appScreenRoots = new();
-    private readonly List<Button> appCards = new();
-    private readonly List<VisualElement> dots = new();
+    [Header("Equipment")]
+    [SerializeField] private RenderTexture renderTexture;
+    [SerializeField] private ModelPreviewSpawner spawner;
+    [SerializeField] private List<Equipment> buyableEquipment;
+
+    [Header("Audio")]
+    [SerializeField] private SoundDefinition watchStart;
+    [SerializeField] private SoundDefinition watchClick;
+    [SerializeField] private SoundDefinition watchScroll;
+    [SerializeField] private SoundDefinition watchBack;
+    [SerializeField] private SoundDefinition watchEnd;
+
+    private readonly Dictionary<string, IWatchAppController> appControllers = new();
     private Label focusedAppLabel;
     private Label actionLabel;
     private Label timeLabel;
-    private Label collectionProgressLabel;
-    private Label codexTitleLabel;
-    private Label codexNumberLabel;
-    private Label codexSubtitleLabel;
-    private Label codexAverageSizeLabel;
-    private Label codexBiggestSizeLabel;
-    private Label codexDescriptionLabel;
     private VisualElement root;
     private VisualElement screenStack;
     private VisualElement homeScreen;
     private VisualElement appCarousel;
     private VisualElement dotContainer;
-    private VisualElement collectionBookScreen;
-    private VisualElement fishCodexScreen;
-    private VisualElement fishGrid;
-    private VisualElement codexImageSlot;
-    private int focusedIndex;
-
-    private static readonly string[] PositionClasses =
-    {
-        "app-card-focus",
-        "app-card-left-one",
-        "app-card-right-one",
-        "app-card-left-two",
-        "app-card-right-two",
-        "app-card-hidden",
-    };
+    private WatchCarouselView carouselView;
+    private WatchScreenRouter screenRouter;
+    private EquipmentWatchAppController equipmentAppController;
+    private IWatchAppController activeApp;
 
     private void Reset()
     {
@@ -191,24 +81,23 @@ public class WatchHomeCarousel : MonoBehaviour
             uiDocument = GetComponent<UIDocument>();
         }
 
-        Unbind();
+        DisposeRuntimeControllers();
         EnsureDefaultApps();
         CacheShellReferences();
-        BuildHomeCarousel();
-        BuildAppScreens();
-        CacheAppReferences();
-        Bind();
+        BuildRuntimeControllers();
+        BindShellCallbacks();
         ResolveDataSources();
 
-        focusedIndex = Mathf.Clamp(startFocusedIndex, 0, Mathf.Max(0, appCards.Count - 1));
-        ApplyFocus();
+        carouselView?.SetFocusedIndex(startFocusedIndex);
         ShowHomeScreen();
         UpdateClock();
+        PlayClip(watchStart);
     }
 
     private void OnDisable()
     {
-        Unbind();
+        PlayClip(watchEnd);
+        DisposeRuntimeControllers();
     }
 
     private void Update()
@@ -223,7 +112,8 @@ public class WatchHomeCarousel : MonoBehaviour
         screenStack = documentRoot.Q<VisualElement>("watch-screen-stack");
         homeScreen = documentRoot.Q<VisualElement>("home-screen");
         appCarousel = documentRoot.Q<VisualElement>("app-carousel");
-        dotContainer = documentRoot.Q<VisualElement>("carousel-dots");
+        dotContainer = documentRoot.Q<VisualElement>("carousel-dots")
+            ?? documentRoot.Q<VisualElement>(className: "carousel-dots");
         focusedAppLabel = documentRoot.Q<Label>("watch-focused-app-label");
         actionLabel = documentRoot.Q<Label>("watch-action-label");
         timeLabel = documentRoot.Q<Label>("watch-time-label");
@@ -234,229 +124,101 @@ public class WatchHomeCarousel : MonoBehaviour
         }
     }
 
-    private void BuildHomeCarousel()
+    private void BuildRuntimeControllers()
     {
-        appCards.Clear();
-        dots.Clear();
-        appCarousel?.Clear();
-        dotContainer?.Clear();
+        carouselView = new WatchCarouselView(
+            apps,
+            appCarousel,
+            dotContainer,
+            focusedAppLabel,
+            actionLabel,
+            wrapNavigation
+        );
+        carouselView.CardClicked += HandleAppCardClicked;
 
-        if (apps == null)
-        {
-            return;
-        }
+        screenRouter = new WatchScreenRouter(
+            screenStack,
+            homeScreen,
+            collectionFishCodexScreenAsset,
+            collectionFishCodexScreenRootName
+        );
+        screenRouter.BuildScreens(apps);
 
-        for (int i = 0; i < apps.Count; i++)
-        {
-            WatchAppDefinition app = apps[i];
-            Button card = BuildAppCard(app, i);
-            appCards.Add(card);
-            appCarousel?.Add(card);
-
-            VisualElement dot = new()
-            {
-                name = $"carousel-dot-{i}"
-            };
-            dot.AddToClassList("carousel-dot");
-            dots.Add(dot);
-            dotContainer?.Add(dot);
-        }
+        BuildAppControllers();
     }
 
-    private Button BuildAppCard(WatchAppDefinition app, int appIndex)
+    private void BuildAppControllers()
     {
-        Button card = new()
-        {
-            name = $"app-card-{MakeIdFromTitle(app.Id)}",
-            text = string.Empty,
-            tooltip = app.Title,
-            userData = appIndex
-        };
-        card.AddToClassList("app-card");
+        appControllers.Clear();
+        equipmentAppController = null;
 
-        VisualElement icon = BuildAppIcon(app);
-        card.Add(icon);
-
-        Label title = new(app.Title);
-        title.AddToClassList("app-card-title");
-        card.Add(title);
-
-        Label subtitle = new(app.Subtitle);
-        subtitle.AddToClassList("app-card-subtitle");
-        card.Add(subtitle);
-
-        return card;
-    }
-
-    private VisualElement BuildAppIcon(WatchAppDefinition app)
-    {
-        bool hasImageIcon = app.IconTexture != null || app.IconSprite != null;
-        if (hasImageIcon)
-        {
-            VisualElement frame = new();
-            frame.AddToClassList("app-card-icon");
-            AddOptionalClass(frame, app.IconClass);
-
-            Image image = new()
-            {
-                scaleMode = ScaleMode.ScaleToFit
-            };
-            ApplyGraphic(image, app.IconTexture, app.IconSprite);
-            image.AddToClassList("app-card-icon-image");
-            frame.Add(image);
-            return frame;
-        }
-
-        Label icon = new(string.IsNullOrWhiteSpace(app.IconText) ? MakeInitials(app.Title) : app.IconText);
-        icon.AddToClassList("app-card-icon");
-        AddOptionalClass(icon, app.IconClass);
-        return icon;
-    }
-
-    private void BuildAppScreens()
-    {
-        appScreenRoots.Clear();
-        collectionBookScreen = null;
-        fishCodexScreen = null;
-        fishGrid = null;
-        RemoveDynamicScreenInstances();
-
-        if (screenStack == null || apps == null)
+        if (apps == null || screenRouter == null)
         {
             return;
         }
 
         foreach (WatchAppDefinition app in apps)
         {
-            if (app.ScreenAsset == null)
+            VisualElement appScreen = screenRouter.GetAppScreen(app.Id);
+            if (appScreen == null)
             {
                 continue;
             }
 
-            TemplateContainer instance = app.ScreenAsset.Instantiate();
-            instance.AddToClassList(DynamicScreenInstanceClass);
-            screenStack.Add(instance);
-
-            VisualElement screenRoot = ResolveScreenRoot(instance, app.ScreenRootName);
-            if (screenRoot == null)
-            {
-                continue;
-            }
-
-            screenRoot.AddToClassList("watch-screen");
-            SetVisible(instance, false);
-            appScreenRoots[app.Id] = instance;
-
-            if (app.Kind == WatchAppKind.CollectionBook)
-            {
-                collectionBookScreen = instance;
-            }
-
-            ApplyGenericAppCopy(instance, app);
+            IWatchAppController controller = CreateAppController(app, appScreen);
+            controller.Bind();
+            appControllers[app.Id] = controller;
         }
-
-        BuildCollectionDetailScreen();
     }
 
-    private void BuildCollectionDetailScreen()
+    private IWatchAppController CreateAppController(WatchAppDefinition app, VisualElement appScreen)
     {
-        if (screenStack == null || collectionFishCodexScreenAsset == null)
+        if (app.Kind == WatchAppKind.CollectionBook || app.Id == CollectionBookAppId)
         {
-            return;
+            return new CollectionBookWatchAppController(
+                app.Id,
+                screenRouter,
+                appScreen,
+                screenRouter.CollectionDetailScreen,
+                ResolveCollectionBook,
+                ResolveInventory,
+                fishIcons,
+                allowCollectionBookFallbackToCatchLog
+            );
         }
 
-        TemplateContainer instance = collectionFishCodexScreenAsset.Instantiate();
-        instance.AddToClassList(DynamicScreenInstanceClass);
-        screenStack.Add(instance);
-
-        VisualElement screenRoot = ResolveScreenRoot(instance, collectionFishCodexScreenRootName);
-        if (screenRoot == null)
+        if (app.Kind == WatchAppKind.Equipment || app.Id == EquipmentId)
         {
-            return;
+            equipmentAppController = new EquipmentWatchAppController(
+                app.Id,
+                screenRouter,
+                appScreen,
+                ResolveInventory,
+                renderTexture,
+                spawner,
+                buyableEquipment
+            );
+            return equipmentAppController;
         }
 
-        screenRoot.AddToClassList("watch-screen");
-        fishCodexScreen = instance;
-        SetVisible(fishCodexScreen, false);
+        if (app.Kind == WatchAppKind.Credits || app.Id == CreditsAppId)
+        {
+            return new CreditsWatchAppController(app.Id, screenRouter, appScreen);
+        }
+
+        if (app.Kind == WatchAppKind.Browser || app.Id == BrowserAppId)
+        {
+            return new BrowserWatchAppController(app.Id, screenRouter, appScreen);
+        }
+
+        return new GenericWatchAppController(app, screenRouter, appScreen);
     }
 
-    private void RemoveDynamicScreenInstances()
-    {
-        if (screenStack == null)
-        {
-            return;
-        }
-
-        List<VisualElement> dynamicInstances = new();
-        screenStack.Query<VisualElement>(className: DynamicScreenInstanceClass).ForEach(dynamicInstances.Add);
-        foreach (VisualElement dynamicInstance in dynamicInstances)
-        {
-            dynamicInstance.RemoveFromHierarchy();
-        }
-    }
-
-    private VisualElement ResolveScreenRoot(VisualElement instance, string screenRootName)
-    {
-        if (!string.IsNullOrWhiteSpace(screenRootName))
-        {
-            VisualElement namedRoot = instance.Q<VisualElement>(screenRootName);
-            if (namedRoot != null)
-            {
-                return namedRoot;
-            }
-        }
-
-        return instance.Q<VisualElement>(className: "watch-screen");
-    }
-
-    private void ApplyGenericAppCopy(VisualElement instance, WatchAppDefinition app)
-    {
-        Label title = instance.Q<Label>("watch-generic-app-title");
-        if (title != null)
-        {
-            title.text = app.Title;
-        }
-
-        Label subtitle = instance.Q<Label>("watch-generic-app-subtitle");
-        if (subtitle != null)
-        {
-            subtitle.text = app.Subtitle;
-        }
-
-        Label action = instance.Q<Label>("watch-generic-app-action");
-        if (action != null)
-        {
-            action.text = app.ActionText;
-        }
-    }
-
-    private void CacheAppReferences()
-    {
-        VisualElement documentRoot = uiDocument.rootVisualElement;
-        collectionProgressLabel = documentRoot.Q<Label>("collection-book-progress-label");
-        codexTitleLabel = documentRoot.Q<Label>("fish-codex-title");
-        codexNumberLabel = documentRoot.Q<Label>("fish-codex-number");
-        codexSubtitleLabel = documentRoot.Q<Label>("fish-codex-subtitle");
-        codexAverageSizeLabel = documentRoot.Q<Label>("fish-codex-average-size");
-        codexBiggestSizeLabel = documentRoot.Q<Label>("fish-codex-biggest-size");
-        codexDescriptionLabel = documentRoot.Q<Label>("fish-codex-description");
-        codexImageSlot = documentRoot.Q<VisualElement>("fish-codex-image-slot");
-
-        ScrollView fishScroll = documentRoot.Q<ScrollView>("fish-icon-scroll");
-        fishGrid = fishScroll?.contentContainer;
-        fishGrid?.AddToClassList("fish-icon-grid");
-    }
-
-    private void Bind()
+    private void BindShellCallbacks()
     {
         if (screenStack != null)
         {
             screenStack.RegisterCallback<ClickEvent>(HandleScreenStackClick);
-        }
-
-        for (int i = 0; i < appCards.Count; i++)
-        {
-            appCards[i].RegisterCallback<ClickEvent>(HandleAppCardClick);
         }
 
         if (root != null)
@@ -465,7 +227,7 @@ public class WatchHomeCarousel : MonoBehaviour
         }
     }
 
-    private void Unbind()
+    private void UnbindShellCallbacks()
     {
         if (screenStack != null)
         {
@@ -477,10 +239,32 @@ public class WatchHomeCarousel : MonoBehaviour
             root.UnregisterCallback<KeyDownEvent>(HandleKeyDown);
         }
 
-        for (int i = 0; i < appCards.Count; i++)
+        if (carouselView != null)
         {
-            appCards[i].UnregisterCallback<ClickEvent>(HandleAppCardClick);
+            carouselView.CardClicked -= HandleAppCardClicked;
         }
+    }
+
+    private void DisposeRuntimeControllers()
+    {
+        activeApp?.Close();
+        activeApp = null;
+
+        UnbindShellCallbacks();
+
+        foreach (IWatchAppController controller in appControllers.Values)
+        {
+            controller.Dispose();
+        }
+
+        appControllers.Clear();
+        equipmentAppController = null;
+
+        carouselView?.Dispose();
+        carouselView = null;
+
+        screenRouter?.Dispose();
+        screenRouter = null;
     }
 
     private void HandleScreenStackClick(ClickEvent evt)
@@ -496,22 +280,123 @@ public class WatchHomeCarousel : MonoBehaviour
             return;
         }
 
-        if (clickedButton.name == "fish-codex-back-button")
-        {
-            ShowCollectionBookScreen();
-            evt.StopPropagation();
-            return;
-        }
-
-        if (clickedButton.name == "collection-book-back-button" ||
+        if (clickedButton.name == "fish-codex-back-button" ||
+            clickedButton.name == "collection-book-back-button" ||
             clickedButton.name == "watch-app-back-button")
         {
-            ShowHomeScreen();
+            HandleBack();
             evt.StopPropagation();
         }
     }
 
-    private void ResolveDataSources()
+    private void HandleAppCardClicked(int cardIndex)
+    {
+        if (carouselView == null)
+        {
+            return;
+        }
+
+        if (!carouselView.SelectCard(cardIndex))
+        {
+            PlayClip(watchScroll);
+            return;
+        }
+
+        OpenFocusedApp();
+    }
+
+    private void HandleKeyDown(KeyDownEvent evt)
+    {
+        if (evt.keyCode == KeyCode.Escape || evt.keyCode == KeyCode.Backspace)
+        {
+            HandleBack();
+            evt.StopPropagation();
+            return;
+        }
+
+        if (evt.keyCode == KeyCode.LeftArrow || evt.keyCode == KeyCode.A)
+        {
+            carouselView?.FocusPrevious();
+            evt.StopPropagation();
+        }
+        else if (evt.keyCode == KeyCode.RightArrow || evt.keyCode == KeyCode.D)
+        {
+            carouselView?.FocusNext();
+            evt.StopPropagation();
+        }
+        else if (evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.Space)
+        {
+            OpenFocusedApp();
+            evt.StopPropagation();
+        }
+    }
+
+    private void OpenFocusedApp()
+    {
+        WatchAppDefinition app = carouselView?.FocusedApp;
+        if (app == null)
+        {
+            return;
+        }
+
+        PlayClip(watchClick);
+
+        if (!appControllers.TryGetValue(app.Id, out IWatchAppController controller))
+        {
+            if (actionLabel != null)
+            {
+                actionLabel.text = $"{app.Title} has no screen UXML assigned.";
+            }
+
+            Debug.Log($"Watch app selected without screen UXML: {app.Id}");
+            return;
+        }
+
+        activeApp?.Close();
+        activeApp = controller;
+        activeApp.Open();
+    }
+
+    private void HandleBack()
+    {
+        if (activeApp == null && screenRouter?.AnyAppScreenVisible() != true)
+        {
+            return;
+        }
+
+        if (activeApp != null && activeApp.HandleBack())
+        {
+            PlayClip(watchBack);
+            return;
+        }
+
+        PlayClip(watchBack);
+        ShowHomeScreen();
+    }
+
+    private void ShowHomeScreen()
+    {
+        activeApp?.Close();
+        activeApp = null;
+        screenRouter?.ShowHome();
+        carouselView?.ApplyFocus();
+    }
+
+    public void ShowModel(Equipment equipment)
+    {
+        if (equipmentAppController != null)
+        {
+            equipmentAppController.ShowModel(equipment);
+            return;
+        }
+
+        if (spawner != null)
+        {
+            spawner.ShowModel(equipment?.uiModel, equipment?.type ?? string.Empty);
+        }
+    }
+
+    private CollectionBook ResolveCollectionBook()
     {
         if (collectionBook == null)
         {
@@ -520,459 +405,25 @@ public class WatchHomeCarousel : MonoBehaviour
                 : FindAnyObjectByType<CollectionBook>();
         }
 
+        return collectionBook;
+    }
+
+    private Inventory ResolveInventory()
+    {
         if (inventory == null)
         {
             inventory = Inventory.storage != null
                 ? Inventory.storage
                 : FindAnyObjectByType<Inventory>();
         }
+
+        return inventory;
     }
 
-    private void HandleAppCardClick(ClickEvent evt)
+    private void ResolveDataSources()
     {
-        if (evt.currentTarget is VisualElement element && element.userData is int cardIndex)
-        {
-            HandleCardClicked(cardIndex);
-        }
-    }
-
-    private void HandleCardClicked(int cardIndex)
-    {
-        if (cardIndex < 0 || apps == null || cardIndex >= apps.Count)
-        {
-            return;
-        }
-
-        if (cardIndex != focusedIndex)
-        {
-            focusedIndex = cardIndex;
-            ApplyFocus();
-            return;
-        }
-
-        WatchAppDefinition app = apps[focusedIndex];
-        if (app.Kind == WatchAppKind.CollectionBook || app.Id == CollectionBookAppId)
-        {
-            ShowCollectionBookScreen();
-            return;
-        }
-
-        ShowConfiguredApp(app);
-    }
-
-    private void ShowConfiguredApp(WatchAppDefinition app)
-    {
-        if (appScreenRoots.TryGetValue(app.Id, out VisualElement appScreen))
-        {
-            SetVisible(homeScreen, false);
-            HideAppScreens();
-            SetVisible(appScreen, true);
-            return;
-        }
-
-        if (actionLabel != null)
-        {
-            actionLabel.text = $"{app.Title} has no screen UXML assigned.";
-        }
-
-        Debug.Log($"Watch app selected without screen UXML: {app.Id}");
-    }
-
-    private void HandleKeyDown(KeyDownEvent evt)
-    {
-        if (evt.keyCode == KeyCode.Escape || evt.keyCode == KeyCode.Backspace)
-        {
-            if (IsVisible(fishCodexScreen))
-            {
-                ShowCollectionBookScreen();
-            }
-            else if (AnyAppScreenVisible())
-            {
-                ShowHomeScreen();
-            }
-
-            evt.StopPropagation();
-            return;
-        }
-
-        if (evt.keyCode == KeyCode.LeftArrow || evt.keyCode == KeyCode.A)
-        {
-            FocusPrevious();
-            evt.StopPropagation();
-        }
-        else if (evt.keyCode == KeyCode.RightArrow || evt.keyCode == KeyCode.D)
-        {
-            FocusNext();
-            evt.StopPropagation();
-        }
-        else if (evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.Space)
-        {
-            HandleCardClicked(focusedIndex);
-            evt.StopPropagation();
-        }
-    }
-
-    private void FocusPrevious()
-    {
-        focusedIndex = GetWrappedIndex(focusedIndex - 1);
-        ApplyFocus();
-    }
-
-    private void FocusNext()
-    {
-        focusedIndex = GetWrappedIndex(focusedIndex + 1);
-        ApplyFocus();
-    }
-
-    private int GetWrappedIndex(int index)
-    {
-        if (appCards.Count == 0)
-        {
-            return 0;
-        }
-
-        if (wrapNavigation)
-        {
-            return (index % appCards.Count + appCards.Count) % appCards.Count;
-        }
-
-        return Mathf.Clamp(index, 0, appCards.Count - 1);
-    }
-
-    private void ApplyFocus()
-    {
-        if (appCards.Count == 0 || apps == null || apps.Count == 0)
-        {
-            return;
-        }
-
-        for (int i = 0; i < appCards.Count; i++)
-        {
-            foreach (string className in PositionClasses)
-            {
-                appCards[i].RemoveFromClassList(className);
-            }
-
-            appCards[i].AddToClassList(GetPositionClass(i));
-        }
-
-        for (int i = 0; i < dots.Count; i++)
-        {
-            dots[i].EnableInClassList("carousel-dot-active", i == focusedIndex);
-        }
-
-        WatchAppDefinition focusedApp = apps[Mathf.Clamp(focusedIndex, 0, apps.Count - 1)];
-        if (focusedAppLabel != null)
-        {
-            focusedAppLabel.text = focusedApp.Title;
-        }
-
-        if (actionLabel != null)
-        {
-            actionLabel.text = focusedApp.ActionText;
-        }
-    }
-
-    private string GetPositionClass(int cardIndex)
-    {
-        int offset = cardIndex - focusedIndex;
-
-        if (wrapNavigation && appCards.Count > 0)
-        {
-            int half = appCards.Count / 2;
-            if (offset > half)
-            {
-                offset -= appCards.Count;
-            }
-            else if (offset < -half)
-            {
-                offset += appCards.Count;
-            }
-        }
-
-        return offset switch
-        {
-            0 => "app-card-focus",
-            -1 => "app-card-left-one",
-            1 => "app-card-right-one",
-            -2 => "app-card-left-two",
-            2 => "app-card-right-two",
-            _ => "app-card-hidden",
-        };
-    }
-
-    private void ShowHomeScreen()
-    {
-        SetVisible(homeScreen, true);
-        HideAppScreens();
-        ApplyFocus();
-    }
-
-    private void ShowCollectionBookScreen()
-    {
-        ResolveDataSources();
-        RefreshCollectionBook();
-        SetVisible(homeScreen, false);
-        HideAppScreens();
-        SetVisible(collectionBookScreen, true);
-    }
-
-    private void ShowFishCodex(CollectionBook.EntrySnapshot entry)
-    {
-        int entryNumber = GetEntryNumber(entry.Name);
-        IconGraphic icon = GetFishIcon(entry.Name, true);
-
-        if (codexNumberLabel != null)
-        {
-            codexNumberLabel.text = entryNumber > 0 ? entryNumber.ToString("000") : "---";
-        }
-
-        if (codexTitleLabel != null)
-        {
-            codexTitleLabel.text = entry.Name;
-        }
-
-        if (codexSubtitleLabel != null)
-        {
-            codexSubtitleLabel.text = "CollectionBook record";
-        }
-
-        if (codexAverageSizeLabel != null)
-        {
-            codexAverageSizeLabel.text = FormatFishSize(entry.SizeAverage);
-        }
-
-        if (codexBiggestSizeLabel != null)
-        {
-            codexBiggestSizeLabel.text = FormatFishSize(entry.BiggestCaught);
-        }
-
-        if (codexDescriptionLabel != null)
-        {
-            codexDescriptionLabel.text = string.IsNullOrWhiteSpace(entry.Lore)
-                ? "No collection notes recorded yet."
-                : entry.Lore;
-        }
-
-        if (codexImageSlot != null)
-        {
-            codexImageSlot.Clear();
-            if (icon.HasValue)
-            {
-                Image image = new()
-                {
-                    scaleMode = ScaleMode.ScaleToFit
-                };
-                ApplyGraphic(image, icon.Texture, icon.Sprite);
-                image.AddToClassList("dex-art-image");
-                codexImageSlot.Add(image);
-            }
-        }
-
-        SetVisible(homeScreen, false);
-        HideAppScreens();
-        SetVisible(fishCodexScreen, true);
-    }
-
-    private void HideAppScreens()
-    {
-        foreach (VisualElement screenRoot in appScreenRoots.Values)
-        {
-            SetVisible(screenRoot, false);
-        }
-
-        SetVisible(fishCodexScreen, false);
-    }
-
-    private bool AnyAppScreenVisible()
-    {
-        if (IsVisible(fishCodexScreen))
-        {
-            return true;
-        }
-
-        foreach (VisualElement screenRoot in appScreenRoots.Values)
-        {
-            if (IsVisible(screenRoot))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private bool IsVisible(VisualElement element)
-    {
-        return element != null && element.resolvedStyle.display != DisplayStyle.None;
-    }
-
-    private void SetVisible(VisualElement element, bool visible)
-    {
-        if (element != null)
-        {
-            element.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
-        }
-    }
-
-    private void RefreshCollectionBook()
-    {
-        if (fishGrid == null)
-        {
-            return;
-        }
-
-        fishGrid.Clear();
-
-        if (collectionBook == null)
-        {
-            if (collectionProgressLabel != null)
-            {
-                collectionProgressLabel.text = "CollectionBook missing";
-            }
-
-            return;
-        }
-
-        IReadOnlyList<CollectionBook.EntrySnapshot> entries = collectionBook.GetEntries();
-        int discoveredCount = 0;
-
-        foreach (CollectionBook.EntrySnapshot entry in entries)
-        {
-            bool discovered = IsFishDiscovered(entry);
-            if (discovered)
-            {
-                discoveredCount++;
-            }
-
-            fishGrid.Add(BuildFishButton(entry, discovered));
-        }
-
-        if (collectionProgressLabel != null)
-        {
-            collectionProgressLabel.text = $"{discoveredCount} / {entries.Count} discovered";
-        }
-    }
-
-    private Button BuildFishButton(CollectionBook.EntrySnapshot entry, bool discovered)
-    {
-        Button button = new()
-        {
-            text = string.Empty,
-            tooltip = discovered ? entry.Name : "Unknown fish"
-        };
-        button.AddToClassList("fish-entry-button");
-        button.EnableInClassList("fish-entry-locked", !discovered);
-
-        IconGraphic icon = GetFishIcon(entry.Name, discovered);
-        if (icon.HasValue)
-        {
-            Image iconImage = new()
-            {
-                scaleMode = ScaleMode.ScaleToFit
-            };
-            ApplyGraphic(iconImage, icon.Texture, icon.Sprite);
-            iconImage.AddToClassList("fish-entry-image");
-            button.Add(iconImage);
-        }
-
-        Label nameLabel = new(discovered ? entry.Name : "????");
-        nameLabel.AddToClassList("fish-entry-name");
-        button.Add(nameLabel);
-
-        if (discovered)
-        {
-            CollectionBook.EntrySnapshot selectedEntry = entry;
-            button.clicked += () => ShowFishCodex(selectedEntry);
-        }
-
-        return button;
-    }
-
-    private bool IsFishDiscovered(CollectionBook.EntrySnapshot entry)
-    {
-        bool hasInventoryCount = GetRawCount(entry.Name) > 0 || GetIngredientCount(entry.Name) > 0;
-        return hasInventoryCount || (allowCollectionBookFallbackToCatchLog && entry.IsCaught);
-    }
-
-    private int GetRawCount(string fishName)
-    {
-        return inventory != null ? inventory.GetAmountRaw(fishName) : 0;
-    }
-
-    private int GetIngredientCount(string fishName)
-    {
-        return inventory != null ? inventory.GetAmountSushiIngredient(fishName) : 0;
-    }
-
-    private int GetEntryNumber(string fishName)
-    {
-        if (collectionBook == null)
-        {
-            return 0;
-        }
-
-        IReadOnlyList<CollectionBook.EntrySnapshot> entries = collectionBook.GetEntries();
-        for (int i = 0; i < entries.Count; i++)
-        {
-            if (string.Equals(entries[i].Name, fishName, StringComparison.OrdinalIgnoreCase))
-            {
-                return i + 1;
-            }
-        }
-
-        return 0;
-    }
-
-    private string FormatFishSize(float size)
-    {
-        return size > 0f ? $"{size:0.00} m" : "--";
-    }
-
-    private IconGraphic GetFishIcon(string fishName, bool discovered)
-    {
-        foreach (FishIconSet iconSet in fishIcons)
-        {
-            if (iconSet == null || !string.Equals(iconSet.FishName, fishName, StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-
-            Texture2D texture = iconSet.GetTexture(discovered);
-            Sprite sprite = iconSet.GetSprite(discovered);
-            if (texture != null || sprite != null)
-            {
-                return new IconGraphic(texture, sprite);
-            }
-        }
-
-#if UNITY_EDITOR
-        if (DefaultFishIconPaths.TryGetValue(fishName, out var paths))
-        {
-            string assetPath = discovered ? paths.caught : paths.locked;
-            Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
-            Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
-            return new IconGraphic(texture, sprite);
-        }
-#endif
-
-        return default;
-    }
-
-    private void ApplyGraphic(Image image, Texture2D texture, Sprite sprite)
-    {
-        if (image == null)
-        {
-            return;
-        }
-
-        if (sprite != null)
-        {
-            image.sprite = sprite;
-            return;
-        }
-
-        image.image = texture;
+        ResolveCollectionBook();
+        ResolveInventory();
     }
 
     private void UpdateClock()
@@ -983,133 +434,12 @@ public class WatchHomeCarousel : MonoBehaviour
         }
     }
 
-    private void AddOptionalClass(VisualElement element, string className)
+    private void PlayClip(SoundDefinition sound)
     {
-        if (element != null && !string.IsNullOrWhiteSpace(className))
+        if (sound?.clip != null && OneShotAudioManager.instance != null)
         {
-            element.AddToClassList(className);
+            OneShotAudioManager.instance.PlayClip(sound, transform.position);
         }
     }
 
-    private static string MakeInitials(string value)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return "??";
-        }
-
-        string[] words = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (words.Length == 1)
-        {
-            return words[0].Length <= 2 ? words[0].ToUpperInvariant() : words[0][..2].ToUpperInvariant();
-        }
-
-        return $"{words[0][0]}{words[1][0]}".ToUpperInvariant();
-    }
-
-    private static string MakeIdFromTitle(string value)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return "app";
-        }
-
-        StringBuilder builder = new();
-        foreach (char character in value.ToLowerInvariant())
-        {
-            if (char.IsLetterOrDigit(character))
-            {
-                builder.Append(character);
-            }
-            else if (builder.Length > 0 && builder[^1] != '-')
-            {
-                builder.Append('-');
-            }
-        }
-
-        return builder.ToString().Trim('-');
-    }
-
-    private void EnsureDefaultApps()
-    {
-        if (apps == null)
-        {
-            apps = new List<WatchAppDefinition>();
-        }
-
-#if UNITY_EDITOR
-        if (collectionFishCodexScreenAsset == null)
-        {
-            collectionFishCodexScreenAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-                "Assets/_Game/UI/UIElements/FishCodexScreen.uxml"
-            );
-        }
-
-        if (apps.Count == 0)
-        {
-            VisualTreeAsset collectionScreen = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-                "Assets/_Game/UI/UIElements/CollectionBookScreen.uxml"
-            );
-            VisualTreeAsset genericScreen = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-                "Assets/_Game/UI/UIElements/WatchGenericAppScreen.uxml"
-            );
-
-            apps.Add(new WatchAppDefinition(
-                CollectionBookAppId,
-                "Collection Book",
-                "Fish codex",
-                "Open the fish codex",
-                "CB",
-                "app-card-icon-book",
-                collectionScreen,
-                "collection-book-screen",
-                WatchAppKind.CollectionBook
-            ));
-            apps.Add(new WatchAppDefinition(
-                "sushi-recipes",
-                "Sushi Recipes",
-                "Kitchen log",
-                "Open the kitchen log",
-                "SR",
-                "app-card-icon-sushi",
-                genericScreen,
-                "watch-generic-app-screen",
-                WatchAppKind.Generic
-            ));
-            apps.Add(new WatchAppDefinition(
-                "equipment",
-                "Equipment",
-                "Loadout",
-                "Open loadout",
-                "EQ",
-                "app-card-icon-equipment",
-                genericScreen,
-                "watch-generic-app-screen",
-                WatchAppKind.Generic
-            ));
-            apps.Add(new WatchAppDefinition(
-                "settings",
-                "Settings",
-                "System",
-                "Open system settings",
-                "ST",
-                "app-card-icon-settings",
-                genericScreen,
-                "watch-generic-app-screen",
-                WatchAppKind.Generic
-            ));
-            apps.Add(new WatchAppDefinition(
-                "map",
-                "Map",
-                "Waters",
-                "Open fishing waters",
-                "MP",
-                "app-card-icon-map",
-                genericScreen,
-                "watch-generic-app-screen",
-                WatchAppKind.Generic
-            ));
-        }
-#endif
-    }
 }

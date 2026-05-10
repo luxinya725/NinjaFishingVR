@@ -117,28 +117,8 @@ PrefabInstance:
       value: Fish
       objectReference: {fileID: 0}
     - target: {fileID: 4362722162596537755, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
-      propertyPath: m_AABB.m_Center.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4362722162596537755, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
       propertyPath: m_AABB.m_Center.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4362722162596537755, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
-      propertyPath: m_AABB.m_Center.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4362722162596537755, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
-      propertyPath: m_AABB.m_Extent.x
-      value: 0.005
-      objectReference: {fileID: 0}
-    - target: {fileID: 4362722162596537755, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
-      propertyPath: m_AABB.m_Extent.y
-      value: 0.005
-      objectReference: {fileID: 0}
-    - target: {fileID: 4362722162596537755, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
-      propertyPath: m_AABB.m_Extent.z
-      value: 0.005
+      value: 0.003509177
       objectReference: {fileID: 0}
     - target: {fileID: 8879528566716807029, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
       propertyPath: m_LocalScale.x
@@ -200,6 +180,11 @@ BoxCollider:
 --- !u!4 &1933847316354750635 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
+  m_PrefabInstance: {fileID: 2115810695606419264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &2438521279886514907 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4362722162596537755, guid: 5ba1373abf8fbd340b79f04c14c1ab4f, type: 3}
   m_PrefabInstance: {fileID: 2115810695606419264}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3129110495973075003
@@ -286,6 +271,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7184283261165670725, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: bodySkinnedMeshRenderer
+      value: 
+      objectReference: {fileID: 2438521279886514907}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: fishName
       value: Bass
