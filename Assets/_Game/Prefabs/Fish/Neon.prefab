@@ -79,9 +79,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 983372b5cb255e44198b5fd075a36211, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8364768164268693023}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 983372b5cb255e44198b5fd075a36211, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 910010001005}
   m_SourcePrefab: {fileID: 100100000, guid: 983372b5cb255e44198b5fd075a36211, type: 3}
 --- !u!137 &987480008297612718 stripped
 SkinnedMeshRenderer:
@@ -271,14 +268,6 @@ PrefabInstance:
       propertyPath: attractionProbability
       value: 0.7
       objectReference: {fileID: 0}
-    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
-      propertyPath: swimAnimatorController
-      value:
-      objectReference: {fileID: 9100000, guid: 8697b583029c12948a0d54fef329c3b5, type: 2}
-    - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
-      propertyPath: caughtAnimatorController
-      value:
-      objectReference: {fileID: 9100000, guid: 3b529bc3f996b83479ea08b38c4e93c5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -292,30 +281,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6692285556455253840, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
   m_PrefabInstance: {fileID: 8061204296499852272}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &8061713670766228609 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
-  m_PrefabInstance: {fileID: 8061204296499852272}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &910010001005
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3401051641883223155}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 983372b5cb255e44198b5fd075a36211, type: 3}
-  m_Controller: {fileID: 9100000, guid: 8697b583029c12948a0d54fef329c3b5, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage:
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
