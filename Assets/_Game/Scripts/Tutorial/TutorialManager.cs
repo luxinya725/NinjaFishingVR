@@ -71,6 +71,7 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private float fadeDuration = 0.4f;
     [SerializeField] private float successLingerDuration = 1.8f;
     [SerializeField] private float welcomeDuration = 2.5f;
+    [SerializeField] private float collectionBookLingerDuration = 20f;
     [SerializeField] private float autoAdvanceDelay = 0.35f;
     [SerializeField] private float reelCompleteDistance = 1.25f;
 
@@ -84,11 +85,11 @@ public class TutorialManager : MonoBehaviour
     private Coroutine imageFlashCoroutine;
     private Coroutine textTransitionCoroutine;
     private Coroutine delayedAdvanceCoroutine;
+    private Coroutine collectionBookLingerCoroutine;
 
     private bool tutorialFinished;
     private bool stepComplete;
     private bool fishDroppedInCooler;
-    private bool collectionBookChecked;
     private bool slicingStarted;
     private bool fishSliced;
     private bool fishingComplete;
@@ -188,9 +189,6 @@ public class TutorialManager : MonoBehaviour
             case Step.StoreFish when fishDroppedInCooler:
                 CompleteAndAdvance(Step.CheckCollectionBook);
                 break;
-            case Step.CheckCollectionBook when collectionBookChecked:
-                CompleteFishingBranch();
-                break;
             case Step.StartSlicing when slicingStarted || (fishSpawner != null && fishSpawner.IsRunning):
                 CompleteAndAdvance(Step.SliceFish);
                 break;
@@ -240,13 +238,7 @@ public class TutorialManager : MonoBehaviour
     public void OnSlicingStarted() => slicingStarted = true;
     public void OnFishSliced() => fishSliced = true;
 
-    public void OnCollectionBookOpened()
-    {
-        if (!tutorialFinished && !fishingComplete && currentStep == Step.CheckCollectionBook)
-        {
-            collectionBookChecked = true;
-        }
-    }
+    public void OnCollectionBookOpened() { }
 
     public static void NotifyFishDroppedInCooler() => activeTutorial?.OnFishDroppedInCooler();
     public static void NotifySlicingStarted() => activeTutorial?.OnSlicingStarted();
@@ -255,7 +247,9 @@ public class TutorialManager : MonoBehaviour
 
     private bool CanRouteAwayFromCurrentStep()
     {
-        return !tutorialFinished && !(stepComplete && (fishingComplete || katanaComplete));
+        return !tutorialFinished &&
+            currentStep != Step.CheckCollectionBook &&
+            !(stepComplete && (fishingComplete || katanaComplete));
     }
 
     private void SaveCurrentBranchProgress()
@@ -395,6 +389,22 @@ public class TutorialManager : MonoBehaviour
 
         ApplyStepImage(view.Sprite, view.FlashImage);
         textTransitionCoroutine = StartCoroutine(TransitionText(view.Title, view.Body, step == Step.Welcome));
+
+        if (step == Step.CheckCollectionBook)
+        {
+            collectionBookLingerCoroutine = StartCoroutine(CompleteFishingAfterCollectionBookDelay());
+        }
+    }
+
+    private IEnumerator CompleteFishingAfterCollectionBookDelay()
+    {
+        yield return new WaitForSeconds(Mathf.Max(0f, collectionBookLingerDuration));
+        collectionBookLingerCoroutine = null;
+
+        if (!tutorialFinished && !fishingComplete && currentStep == Step.CheckCollectionBook)
+        {
+            CompleteFishingBranch(delay: 0f);
+        }
     }
 
     private StepView GetStepView(Step step)
@@ -444,8 +454,8 @@ public class TutorialManager : MonoBehaviour
         if (fishingComplete)
         {
             return new StepView(
-                "Try the Katana",
-                "Fishing is done. Pick up the katana to learn slicing.",
+                "Pick Up the Katana",
+                "Fishing is done. Grab the katana to learn slicing.",
                 grabRodSprite,
                 flashImage: true);
         }
@@ -508,6 +518,12 @@ public class TutorialManager : MonoBehaviour
 
     private void StopPendingTransitions()
     {
+        if (collectionBookLingerCoroutine != null)
+        {
+            StopCoroutine(collectionBookLingerCoroutine);
+            collectionBookLingerCoroutine = null;
+        }
+
         if (delayedAdvanceCoroutine != null)
         {
             StopCoroutine(delayedAdvanceCoroutine);

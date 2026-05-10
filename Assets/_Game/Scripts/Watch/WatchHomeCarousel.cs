@@ -40,6 +40,7 @@ public partial class WatchHomeCarousel : MonoBehaviour
     [SerializeField] private SoundDefinition watchScroll;
     [SerializeField] private SoundDefinition watchBack;
     [SerializeField] private SoundDefinition watchEnd;
+    [SerializeField] private SoundDefinition watchMoney;
 
     private readonly Dictionary<string, IWatchAppController> appControllers = new();
     private Label focusedAppLabel;
@@ -198,7 +199,8 @@ public partial class WatchHomeCarousel : MonoBehaviour
                 ResolveInventory,
                 renderTexture,
                 spawner,
-                buyableEquipment
+                buyableEquipment,
+                PlayMoneySound
             );
             return equipmentAppController;
         }
@@ -464,6 +466,11 @@ public partial class WatchHomeCarousel : MonoBehaviour
         {
             OneShotAudioManager.instance.PlayClip(sound, transform.position);
         }
+    }
+
+    private void PlayMoneySound()
+    {
+        PlayClip(watchMoney?.clip != null ? watchMoney : watchClick);
     }
 
 }

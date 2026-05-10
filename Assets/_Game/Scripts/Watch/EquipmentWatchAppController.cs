@@ -15,6 +15,7 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
     private readonly RenderTexture renderTexture;
     private readonly ModelPreviewSpawner spawner;
     private readonly List<Equipment> buyableEquipment;
+    private readonly Action playPurchaseSound;
 
     private VisualElement buttonStack;
     private VisualElement previewSlot;
@@ -28,7 +29,8 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
         Func<Inventory> inventoryProvider,
         RenderTexture renderTexture,
         ModelPreviewSpawner spawner,
-        List<Equipment> buyableEquipment
+        List<Equipment> buyableEquipment,
+        Action playPurchaseSound
     )
     {
         this.appId = appId;
@@ -38,6 +40,7 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
         this.renderTexture = renderTexture;
         this.spawner = spawner;
         this.buyableEquipment = buyableEquipment;
+        this.playPurchaseSound = playPurchaseSound;
     }
 
     public string AppId => appId;
@@ -164,6 +167,7 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
         }
 
         inventory.UpdateBalance(-currentSelectedItem.price);
+        playPurchaseSound?.Invoke();
         currentSelectedItem.purchasedBefore = true;
         EquipPurchasedItem(inventory, currentSelectedItem);
         ShowPrice(currentSelectedItem);
