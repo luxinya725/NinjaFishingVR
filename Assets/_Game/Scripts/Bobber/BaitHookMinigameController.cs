@@ -419,7 +419,7 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private float GetFishDifficulty(FishCompetitor fish)
     {
-        return fish.MinigameDifficulty;
+        return fish.MinigameDifficulty / Inventory.storage.fishingRod.minigameEnhancer;
         // float speedT = Mathf.InverseLerp(0f, Mathf.Max(0.01f, maxFishSwimSpeedForDifficulty), fish.SwimSpeed);
         // float biteT = 1f - Mathf.Clamp01(fish.BiteProbability);
         // return Mathf.Clamp01((speedT + biteT) * 0.5f);

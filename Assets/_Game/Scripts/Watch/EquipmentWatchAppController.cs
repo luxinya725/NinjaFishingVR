@@ -173,7 +173,7 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
     {
         if (equipment.type == RodType)
         {
-            inventory.fishingRod = equipment.inGameModel;
+            inventory.fishingRod = equipment;
             if (EquipmentSpawner.instance != null)
             {
                 EquipmentSpawner.instance.SwapRod();
@@ -183,7 +183,7 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
 
         if (equipment.type == KatanaType)
         {
-            inventory.katana = equipment.inGameModel;
+            inventory.katana = equipment;
             if (EquipmentSpawner.instance != null)
             {
                 EquipmentSpawner.instance.SwapKatana();
