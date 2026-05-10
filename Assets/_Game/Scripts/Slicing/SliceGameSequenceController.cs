@@ -39,6 +39,7 @@ public class SwordSequenceController : MonoBehaviour
     [Header("Spawnpoint")]
     [SerializeField] private FishSpawnerAir fishSpawnPoint;
     [SerializeField] private FishSpawner fishSpawnPoint2;
+    [SerializeField] private FishSpawnerAll fishSpawnPoint3;
     public bool ThrowDetected = false;
 
     // other random stuff
@@ -146,16 +147,23 @@ public class SwordSequenceController : MonoBehaviour
         // Step 3: start the air-spawn point and wait until all fish are spawned and destroyed.
         // fishSpawnPoint2.StartSpawning();
         // yield return new WaitUntil(() => false);
-        if (fishSpawnPoint != null)
-        {
-            if (!fishSpawnPoint.StartSpawning())
-            {
-                running = false;
-                yield break;
-            }
+        // if (fishSpawnPoint != null)
+        // {
+        //     if (!fishSpawnPoint.StartSpawning())
+        //     {
+        //         running = false;
+        //         yield break;
+        //     }
 
-            yield return new WaitUntil(() => fishSpawnPoint.hasReachedHeight);
-            fishSpawnPoint.StopSpawning();
+        //     yield return new WaitUntil(() => fishSpawnPoint.hasReachedHeight);
+        //     // fishSpawnPoint.StopSpawning();
+        // }
+        if (fishSpawnPoint3 != null)
+        {
+            fishSpawnPoint3.StartSpawning();
+
+            yield return new WaitUntil(() => fishSpawnPoint3.isSlowingDown);
+            // fishSpawnPoint.StopSpawning();
         }
 
         // Darken the world and slow time together.
