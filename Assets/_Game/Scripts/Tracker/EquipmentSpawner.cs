@@ -7,6 +7,7 @@ public class EquipmentSpawner : MonoBehaviour
     [SerializeField] private Transform fishingRodSpawnPoint;
     [SerializeField] private Transform katanaSpawnPoint;
     [SerializeField] private Rigidbody bobber;
+    [SerializeField] private HelperManager helper;
 
     private GameObject currentRod;
     private GameObject currentKatana;
@@ -33,31 +34,33 @@ public class EquipmentSpawner : MonoBehaviour
 
     private void SpawnFishingRod()
     {
-        currentRod = Inventory.storage.fishingRod;
+        currentRod = Inventory.storage.fishingRod.inGameModel;
         if (currentRod == null)
             return;
 
         Debug.Log("Setting bobber to correct fishing rod");
         bobberBait.UpdateFishingRod(currentRod);
+        helper.SetObjectBody(0, currentRod.GetComponent<Rigidbody>());
 
-        Debug.Log("Setting base rod to active!");
+        Debug.Log("Setting rod to active!");
         currentRod.SetActive(true);
         currentRod.transform.position = fishingRodSpawnPoint.position;
         currentRod.transform.rotation = fishingRodSpawnPoint.rotation;
-        currentRod.transform.localScale = fishingRodSpawnPoint.localScale;
+        // currentRod.transform.localScale = fishingRodSpawnPoint.localScale;
     }
 
     private void SpawnKatana()
     {
-        currentKatana = Inventory.storage.katana;
+        currentKatana = Inventory.storage.katana.inGameModel;
         if (currentKatana == null)
             return;
+        helper.SetObjectBody(1, currentKatana.GetComponent<Rigidbody>());
 
-        Debug.Log("Setting base katana to active!");
+        Debug.Log("Setting katana to active!");
         currentKatana.SetActive(true);
         currentKatana.transform.position = katanaSpawnPoint.position;
         currentKatana.transform.rotation = katanaSpawnPoint.rotation;
-        currentKatana.transform.localScale = katanaSpawnPoint.localScale;
+        // currentKatana.transform.localScale = katanaSpawnPoint.localScale;
     }
 
     public void SwapRod()

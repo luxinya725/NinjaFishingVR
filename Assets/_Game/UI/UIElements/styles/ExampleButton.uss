@@ -49,11 +49,20 @@
 }
 
 .watch-time-label {
-    flex-grow: 1;
+    width: 50%;
     color: #ffffff;
-    font-size: 48.64px;
+    font-size: 40.96px;
     -unity-font-style: bold;
-    -unity-text-align: middle-center;
+    -unity-text-align: middle-right;
+}
+
+.watch-money-label {
+    width: 50%;
+    color: #ffd76a;
+    font-size: 40.96px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
 }
 
 .watch-home-header {
@@ -198,42 +207,43 @@
     margin-bottom: 17.92px;
     border-radius: 12.8px;
     color: #ffffff;
+    background-color: transparent;
     font-size: 48.64px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
 
 .app-card-icon-image {
-    width: 125.44px;
-    height: 104.96px;
+    width: 143.36px;
+    height: 122.88px;
 }
 
 .app-card-icon-book {
-    background-color: #158ca0;
+    background-color: transparent;
 }
 
 .app-card-icon-sushi {
-    background-color: #8f4160;
+    background-color: transparent;
 }
 
 .app-card-icon-equipment {
-    background-color: #7865c8;
+    background-color: transparent;
 }
 
 .app-card-icon-credits {
-    background-color: #9c6d34;
+    background-color: transparent;
 }
 
 .app-card-icon-browser {
-    background-color: #2d8292;
+    background-color: transparent;
 }
 
 .app-card-icon-settings {
-    background-color: #5c6978;
+    background-color: transparent;
 }
 
 .app-card-icon-map {
-    background-color: #4f8f5d;
+    background-color: transparent;
 }
 
 .app-card-title {

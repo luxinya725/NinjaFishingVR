@@ -16,8 +16,8 @@ public class Inventory : MonoBehaviour {
     }
 
     [SerializeField] private int money;
-    public GameObject fishingRod;
-    public GameObject katana;
+    public Equipment fishingRod;
+    public Equipment katana;
 
     [SerializeField] private List<InventoryEntry> entries = new();
     private Dictionary<string, InventoryEntry> lookup = new();

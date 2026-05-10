@@ -44,6 +44,7 @@ public partial class WatchHomeCarousel : MonoBehaviour
     private readonly Dictionary<string, IWatchAppController> appControllers = new();
     private Label focusedAppLabel;
     private Label actionLabel;
+    private Label moneyLabel;
     private Label timeLabel;
     private VisualElement root;
     private VisualElement screenStack;
@@ -90,7 +91,7 @@ public partial class WatchHomeCarousel : MonoBehaviour
 
         carouselView?.SetFocusedIndex(startFocusedIndex);
         ShowHomeScreen();
-        UpdateClock();
+        UpdateStatusBar();
         PlayClip(watchStart);
     }
 
@@ -102,7 +103,7 @@ public partial class WatchHomeCarousel : MonoBehaviour
 
     private void Update()
     {
-        UpdateClock();
+        UpdateStatusBar();
     }
 
     private void CacheShellReferences()
@@ -116,6 +117,7 @@ public partial class WatchHomeCarousel : MonoBehaviour
             ?? documentRoot.Q<VisualElement>(className: "carousel-dots");
         focusedAppLabel = documentRoot.Q<Label>("watch-focused-app-label");
         actionLabel = documentRoot.Q<Label>("watch-action-label");
+        moneyLabel = documentRoot.Q<Label>("watch-money-label");
         timeLabel = documentRoot.Q<Label>("watch-time-label");
 
         if (root != null)
@@ -426,12 +428,34 @@ public partial class WatchHomeCarousel : MonoBehaviour
         ResolveInventory();
     }
 
+    private void UpdateStatusBar()
+    {
+        UpdateMoney();
+        UpdateClock();
+    }
+
+    private void UpdateMoney()
+    {
+        if (moneyLabel == null)
+        {
+            return;
+        }
+
+        Inventory currentInventory = ResolveInventory();
+        moneyLabel.text = currentInventory != null ? FormatMoney(currentInventory.CheckBalance()) : "$0";
+    }
+
     private void UpdateClock()
     {
         if (timeLabel != null)
         {
             timeLabel.text = DateTime.Now.ToString("HH:mm");
         }
+    }
+
+    private static string FormatMoney(int amount)
+    {
+        return $"${amount:N0}";
     }
 
     private void PlayClip(SoundDefinition sound)

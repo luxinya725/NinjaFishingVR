@@ -114,6 +114,11 @@ public class FishCompetitor : MonoBehaviour
         fishRigidbody.isKinematic = true;
         grabInteractable.enabled = false;
 
+        foreach (Collider col in GetComponentsInChildren<Collider>())
+        {
+            col.enabled = false;
+        }
+
         SetLayerAndTagRecursive(gameObject, LayerMask.NameToLayer("Hologram"), "Untagged");
 
         RandomFishVariant rand = GetComponent<RandomFishVariant>();

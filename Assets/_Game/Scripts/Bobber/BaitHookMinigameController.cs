@@ -322,7 +322,9 @@ public class BaitHookMinigameController : MonoBehaviour
         {
             fishWasCaught = true;
             OneShotAudioManager.instance.PlayClip(audioFishCaught, transform.position);
-            CollectionBook.book.UpdateEntry(fish.fishName, fish.transform.localScale);
+            RandomFishVariant fishVariant = fish.GetComponentInChildren<RandomFishVariant>();
+            float lengthMultiplier = fishVariant != null ? fishVariant.LengthFactor : 1f;
+            CollectionBook.book.UpdateEntry(fish.fishName, lengthMultiplier);
             Debug.Log($"{fish.fishName} caught!!!");
             Debug.Log($"{CollectionBook.book.GetEntry(fish.fishName)}");
             // Debug.Log("Fish caught! Hook minigame complete.");
@@ -419,7 +421,7 @@ public class BaitHookMinigameController : MonoBehaviour
 
     private float GetFishDifficulty(FishCompetitor fish)
     {
-        return fish.MinigameDifficulty;
+        return fish.MinigameDifficulty / Inventory.storage.fishingRod.minigameEnhancer;
         // float speedT = Mathf.InverseLerp(0f, Mathf.Max(0.01f, maxFishSwimSpeedForDifficulty), fish.SwimSpeed);
         // float biteT = 1f - Mathf.Clamp01(fish.BiteProbability);
         // return Mathf.Clamp01((speedT + biteT) * 0.5f);

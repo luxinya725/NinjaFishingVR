@@ -194,18 +194,15 @@ internal sealed class WatchCarouselView
         bool hasImageIcon = app.IconTexture != null || app.IconSprite != null;
         if (hasImageIcon)
         {
-            VisualElement frame = new();
-            frame.AddToClassList("app-card-icon");
-            WatchUiUtility.AddOptionalClass(frame, app.IconClass);
-
             Image image = new()
             {
                 scaleMode = ScaleMode.ScaleToFit
             };
             WatchUiUtility.ApplyGraphic(image, app.IconTexture, app.IconSprite);
+            image.AddToClassList("app-card-icon");
             image.AddToClassList("app-card-icon-image");
-            frame.Add(image);
-            return frame;
+            WatchUiUtility.AddOptionalClass(image, app.IconClass);
+            return image;
         }
 
         Label icon = new(string.IsNullOrWhiteSpace(app.IconText)

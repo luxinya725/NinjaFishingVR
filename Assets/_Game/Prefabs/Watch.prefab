@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 2829470366025444320}
   - component: {fileID: 1766686495153234302}
   - component: {fileID: 5239272610974953395}
-  - component: {fileID: 8565884293656965266}
+  - component: {fileID: 3709867991247734004}
   m_Layer: 5
   m_Name: Hologram
   m_TagString: Untagged
@@ -92,7 +92,7 @@ MonoBehaviour:
   m_WorldSpaceHeight: 1024
   m_PivotReferenceSize: 0
   m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 8565884293656965266}
+  m_WorldSpaceCollider: {fileID: 3709867991247734004}
 --- !u!114 &7241562616490585490
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238,24 +238,28 @@ MonoBehaviour:
   - name: Silver rod
     price: 5000
     type: rod
+    minigameEnhancer: 1.5
     purchasedBefore: 0
     inGameModel: {fileID: 0}
     uiModel: {fileID: 0}
   - name: Golden rod
-    price: 10000
+    price: 20000
     type: rod
+    minigameEnhancer: 4
     purchasedBefore: 0
     inGameModel: {fileID: 0}
     uiModel: {fileID: 0}
   - name: Silver katana
     price: 15000
     type: katana
+    minigameEnhancer: 1.5
     purchasedBefore: 0
     inGameModel: {fileID: 0}
     uiModel: {fileID: 0}
   - name: Golden katana
-    price: 20000
+    price: 50000
     type: katana
+    minigameEnhancer: 4
     purchasedBefore: 0
     inGameModel: {fileID: 0}
     uiModel: {fileID: 0}
@@ -298,7 +302,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 8565884293656965266}
+  - {fileID: 3709867991247734004}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -372,7 +376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Filtering.XRPokeFilter
   m_Interactable: {fileID: 2829470366025444320}
-  m_PokeCollider: {fileID: 8565884293656965266}
+  m_PokeCollider: {fileID: 3709867991247734004}
   m_PokeConfiguration:
     m_UseConstant: 1
     m_ConstantValue:
@@ -394,12 +398,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WatchWorldSpaceColliderSync
   uiDocument: {fileID: 123038030938881507}
-  panelCollider: {fileID: 8565884293656965266}
+  panelCollider: {fileID: 3709867991247734004}
   panelInteractable: {fileID: 2829470366025444320}
   pokeFilter: {fileID: 1766686495153234302}
   pixelsPerWorldUnit: 100
   colliderDepth: 0.01
---- !u!65 &8565884293656965266
+--- !u!65 &3709867991247734004
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -548,6 +552,7 @@ MonoBehaviour:
   ensureXRUIEventSystem: 1
   triggerInteractable: {fileID: 2746290298071694568}
   allowSelectToggle: 0
+  toggleOnSelectEntered: 1
 --- !u!114 &2746290298071694568
 MonoBehaviour:
   m_ObjectHideFlags: 0

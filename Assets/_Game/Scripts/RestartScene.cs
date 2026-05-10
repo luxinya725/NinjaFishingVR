@@ -12,6 +12,7 @@ public class RestartScene : MonoBehaviour
     private void Awake()
     {
         xrOrigin = FindAnyObjectByType<XROrigin>();
+        ResetPosition();
     }
 
     private void OnEnable()
@@ -28,7 +29,16 @@ public class RestartScene : MonoBehaviour
 
     private void OnRestart(InputAction.CallbackContext ctx)
     {
+        Restart();
+    }
+
+    private void Restart()
+    {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        ResetPosition();
+    }
+    private void ResetPosition()
+    {
         xrOrigin.MoveCameraToWorldLocation(respawnPoint.position);
         xrOrigin.MatchOriginUpCameraForward(respawnPoint.up, respawnPoint.forward);
     }
