@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 4084141152296186825}
   serializedVersion: 2
   m_LocalRotation: {x: -0.10109027, y: 0.66213477, z: -0.14031084, w: 0.7291579}
-  m_LocalPosition: {x: -0.052986756, y: 0.53799415, z: 0.16400146}
+  m_LocalPosition: {x: 0.029, y: 0.496, z: 0.071}
   m_LocalScale: {x: 0.0047200006, y: 1.3938701, z: 0.00945}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -81,7 +81,7 @@ TrailRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Time: 0.5
+  m_Time: 0.2
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
@@ -99,8 +99,8 @@ TrailRenderer:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.81655383
-        value: 0.16039139
+        time: 0.48422757
+        value: 0.15354207
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -593,8 +593,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SwordTrailController
   trail: {fileID: 8043609741685909303}
   swordTip: {fileID: 5194769226868358111}
-  speedThreshold: 2
+  speedThreshold: 1
   keepAliveTime: 0.15
+  directionChangeDotThreshold: -0.15
+  clearOnStopDelay: 0.04
+  stopSpeedMultiplier: 0.45
   currentSpeed: 0
   smoothSpeed: 0
   maxSpeedRecorded: 0
