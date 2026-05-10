@@ -46,7 +46,7 @@ public class EquipmentSpawner : MonoBehaviour
         currentRod.SetActive(true);
         currentRod.transform.position = fishingRodSpawnPoint.position;
         currentRod.transform.rotation = fishingRodSpawnPoint.rotation;
-        currentRod.transform.localScale = fishingRodSpawnPoint.localScale;
+        // currentRod.transform.localScale = fishingRodSpawnPoint.localScale;
     }
 
     private void SpawnKatana()
@@ -60,7 +60,7 @@ public class EquipmentSpawner : MonoBehaviour
         currentKatana.SetActive(true);
         currentKatana.transform.position = katanaSpawnPoint.position;
         currentKatana.transform.rotation = katanaSpawnPoint.rotation;
-        currentKatana.transform.localScale = katanaSpawnPoint.localScale;
+        // currentKatana.transform.localScale = katanaSpawnPoint.localScale;
     }
 
     public void SwapRod()
