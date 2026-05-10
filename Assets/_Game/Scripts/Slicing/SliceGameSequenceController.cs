@@ -142,6 +142,21 @@ public class SwordSequenceController : MonoBehaviour
 
         // Release the held objects once the throw is detected.
         ReleaseHeldObjects();
+        yield return new WaitForSeconds(1f);
+        // Step 3: start the air-spawn point and wait until all fish are spawned and destroyed.
+        // fishSpawnPoint2.StartSpawning();
+        // yield return new WaitUntil(() => false);
+        if (fishSpawnPoint != null)
+        {
+            if (!fishSpawnPoint.StartSpawning())
+            {
+                running = false;
+                yield break;
+            }
+
+            yield return new WaitUntil(() => fishSpawnPoint.hasReachedHeight);
+            fishSpawnPoint.StopSpawning();
+        }
 
         // Darken the world and slow time together.
         float elapsed = 0f;
@@ -166,20 +181,7 @@ public class SwordSequenceController : MonoBehaviour
         SetBehaviours(enableAtMaxDarkness, true);
         SetBehaviours(moveAndTurnLocomotion, false);
 
-        // Step 3: start the air-spawn point and wait until all fish are spawned and destroyed.
-        // fishSpawnPoint2.StartSpawning();
-        // yield return new WaitUntil(() => false);
-        if (fishSpawnPoint != null)
-        {
-            if (!fishSpawnPoint.StartSpawning())
-            {
-                running = false;
-                yield break;
-            }
-
-            yield return new WaitUntil(() => fishSpawnPoint.IsFinished);
-            fishSpawnPoint.StopSpawning();
-        }
+        yield return new WaitUntil(() => false);
 
         // Restore back to normal.
         elapsed = 0f;
