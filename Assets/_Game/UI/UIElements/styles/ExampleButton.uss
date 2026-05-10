@@ -141,11 +141,55 @@
 }
 
 .app-card-focus {
+    z-index: 30;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.12 1.12;
+    opacity: 1;
     background-color: #2b6f99;
     border-top-color: #c5efff;
     border-right-color: #8ed6ff;
     border-bottom-color: #082233;
     border-left-color: #8ed6ff;
+}
+
+.app-card-left-one {
+    z-index: 20;
+    translate: -243.2px 23.04px;
+    rotate: -8deg;
+    scale: 0.82 0.82;
+    opacity: 0.68;
+}
+
+.app-card-right-one {
+    z-index: 20;
+    translate: 243.2px 23.04px;
+    rotate: 8deg;
+    scale: 0.82 0.82;
+    opacity: 0.68;
+}
+
+.app-card-left-two {
+    z-index: 10;
+    translate: -409.6px 46.08px;
+    rotate: -14deg;
+    scale: 0.58 0.58;
+    opacity: 0.34;
+}
+
+.app-card-right-two {
+    z-index: 10;
+    translate: 409.6px 46.08px;
+    rotate: 14deg;
+    scale: 0.58 0.58;
+    opacity: 0.34;
+}
+
+.app-card-hidden {
+    z-index: 0;
+    translate: 0 92.16px;
+    scale: 0.42 0.42;
+    opacity: 0;
 }
 
 .app-card-icon {

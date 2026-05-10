@@ -5,9 +5,6 @@ using UnityEngine.UIElements;
 
 internal sealed class WatchCarouselView
 {
-    private const float CardLeft = 313.6f;
-    private const float CardTop = 46.08f;
-
     private static readonly string[] PositionClasses =
     {
         "app-card-focus",
@@ -104,7 +101,6 @@ internal sealed class WatchCarouselView
             }
 
             appCards[i].AddToClassList(GetPositionClass(i));
-            ApplyCardPlacement(appCards[i], GetFocusedOffset(i));
         }
 
         UpdateRenderOrder();
@@ -278,35 +274,6 @@ internal sealed class WatchCarouselView
         return offset;
     }
 
-    private static void ApplyCardPlacement(VisualElement card, int offset)
-    {
-        if (card == null)
-        {
-            return;
-        }
-
-        CardPlacement placement = GetCardPlacement(offset);
-        card.style.left = CardLeft;
-        card.style.top = CardTop;
-        card.style.translate = new Translate(placement.X, placement.Y);
-        card.style.rotate = new Rotate(new Angle(placement.RotationDegrees, AngleUnit.Degree));
-        card.style.scale = new Scale(new Vector3(placement.Scale, placement.Scale, 1f));
-        card.style.opacity = placement.Opacity;
-    }
-
-    private static CardPlacement GetCardPlacement(int offset)
-    {
-        return offset switch
-        {
-            0 => new CardPlacement(0f, 0f, 0f, 1.12f, 1f),
-            -1 => new CardPlacement(-243.2f, 23.04f, -8f, 0.82f, 0.68f),
-            1 => new CardPlacement(243.2f, 23.04f, 8f, 0.82f, 0.68f),
-            -2 => new CardPlacement(-409.6f, 46.08f, -14f, 0.58f, 0.34f),
-            2 => new CardPlacement(409.6f, 46.08f, 14f, 0.58f, 0.34f),
-            _ => new CardPlacement(0f, 92.16f, 0f, 0.42f, 0f),
-        };
-    }
-
     private void UpdateRenderOrder()
     {
         for (int distance = Count; distance >= 0; distance--)
@@ -319,23 +286,5 @@ internal sealed class WatchCarouselView
                 }
             }
         }
-    }
-
-    private readonly struct CardPlacement
-    {
-        public CardPlacement(float x, float y, float rotationDegrees, float scale, float opacity)
-        {
-            X = x;
-            Y = y;
-            RotationDegrees = rotationDegrees;
-            Scale = scale;
-            Opacity = opacity;
-        }
-
-        public float X { get; }
-        public float Y { get; }
-        public float RotationDegrees { get; }
-        public float Scale { get; }
-        public float Opacity { get; }
     }
 }
