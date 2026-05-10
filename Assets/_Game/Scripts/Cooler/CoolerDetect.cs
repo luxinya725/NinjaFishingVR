@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class CoolerDetect : MonoBehaviour
 {
+    [SerializeField] private GameObject blackholePlane;
     private CoolerAnimation coolerAnimation;
     private bool lidIsOpen = false;
     private bool sawCollectableFishThisPhysicsStep;
@@ -48,8 +49,14 @@ public class CoolerDetect : MonoBehaviour
         lidIsOpen = shouldOpen;
 
         if (lidIsOpen)
+        {
+            blackholePlane.SetActive(true);
             coolerAnimation.Hide();
+        }
         else
+        {
+            blackholePlane.SetActive(false);
             coolerAnimation.Show();
+        }
     }
 }

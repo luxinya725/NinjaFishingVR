@@ -8,6 +8,7 @@ public class FishHologramMode : MonoBehaviour
     [SerializeField] private float rotationSpeed = 30f;
     [SerializeField] private float normalizationStrength = 1f;
     [SerializeField] private SkinnedMeshRenderer bodySkinnedMeshRenderer;
+    [SerializeField] private float hologramSize = 0.5f;
 
     public void ApplyHologramMode()
     {
@@ -20,7 +21,7 @@ public class FishHologramMode : MonoBehaviour
         }
         enabled = true;
 
-        NormalizeToSize(1f);
+        NormalizeToSize(hologramSize);
     }
 
     public void NormalizeToSize(float targetSize)
