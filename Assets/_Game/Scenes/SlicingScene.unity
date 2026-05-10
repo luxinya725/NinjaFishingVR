@@ -500,6 +500,7 @@ MonoBehaviour:
   RightHand: {fileID: 756584067}
   fishThrowDetector: {fileID: 1399816468}
   fishSpawnPoint: {fileID: 1628813310}
+  fishSpawnPoint2: {fileID: 954106564}
   ThrowDetected: 0
   test: 0
 --- !u!4 &407840365
@@ -2470,11 +2471,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6150965638078477580, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 437.292
+      value: 437.053
       objectReference: {fileID: 0}
     - target: {fileID: 6150965638078477580, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 30.144
+      value: 29.777
       objectReference: {fileID: 0}
     - target: {fileID: 6150965638078477580, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3873,6 +3874,10 @@ PrefabInstance:
     - target: {fileID: 1142947430944451595, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 26.867
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949669741407641431, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
+      propertyPath: m_Time
+      value: 0.15
       objectReference: {fileID: 0}
     - target: {fileID: 4754804661063587426, guid: 027dcf86d597d1e488f64eae4191d43e, type: 3}
       propertyPath: fishSpawner

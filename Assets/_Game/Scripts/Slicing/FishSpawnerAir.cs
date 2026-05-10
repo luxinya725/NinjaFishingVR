@@ -19,10 +19,10 @@ public class FishSpawnerAir : MonoBehaviour
     [SerializeField] private float spawnedFishLifetime = 7.5f;
 
     public bool IsRunning => isRunning;
-    public bool IsFinished => !isRunning && activeSpawnedFishCount == 0 && !HasAnyRawFishAvailable();
+    public bool IsFinished => (!isRunning && activeSpawnedFishCount == 0 && !HasAnyRawFishAvailable()) || ForceFinished();
 
     private bool isRunning;
-    private float timer;
+    public float timer;
     private float nextSpawnTime;
     private int activeSpawnedFishCount;
 
@@ -41,10 +41,9 @@ public class FishSpawnerAir : MonoBehaviour
 
     private void Update()
     {
+        timer += Time.unscaledDeltaTime;
         if (!isRunning)
             return;
-
-        timer += Time.deltaTime;
 
         if (timer >= nextSpawnTime)
         {
@@ -52,6 +51,16 @@ public class FishSpawnerAir : MonoBehaviour
             timer = 0f;
             SetNextSpawnTime();
         }
+    }
+
+    private bool ForceFinished()
+    {
+        // Force finish if there has gone too long time between the last fish
+        if (!HasAnyRawFishAvailable() && timer > 15f)
+        {
+            return true;
+        }
+        return false;
     }
 
     public bool StartSpawning()
@@ -78,6 +87,7 @@ public class FishSpawnerAir : MonoBehaviour
     public void StopSpawning()
     {
         isRunning = false;
+        Debug.LogWarning("STOPPED");
     }
 
     public bool HasAnyRawFishAvailable()

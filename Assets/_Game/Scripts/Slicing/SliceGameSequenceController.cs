@@ -38,6 +38,7 @@ public class SwordSequenceController : MonoBehaviour
 
     [Header("Spawnpoint")]
     [SerializeField] private FishSpawnerAir fishSpawnPoint;
+    [SerializeField] private FishSpawner fishSpawnPoint2;
     public bool ThrowDetected = false;
 
     // other random stuff
@@ -166,6 +167,8 @@ public class SwordSequenceController : MonoBehaviour
         SetBehaviours(moveAndTurnLocomotion, false);
 
         // Step 3: start the air-spawn point and wait until all fish are spawned and destroyed.
+        // fishSpawnPoint2.StartSpawning();
+        // yield return new WaitUntil(() => false);
         if (fishSpawnPoint != null)
         {
             if (!fishSpawnPoint.StartSpawning())
