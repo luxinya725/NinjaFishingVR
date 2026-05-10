@@ -175,7 +175,8 @@ public class SwordSequenceController : MonoBehaviour
         SetBehaviours(enableAtMaxDarkness, true);
         SetBehaviours(moveAndTurnLocomotion, false);
 
-        yield return new WaitForSeconds(10f);
+        // TODO: Change to sync with audio
+        yield return new WaitForSecondsRealtime(10f);
 
         // Restore back to normal.
         elapsed = 0f;
