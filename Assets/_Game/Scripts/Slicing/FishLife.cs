@@ -6,7 +6,7 @@ public class FishLife : MonoBehaviour
 
     private void Awake()
     {
-        createdTime = Time.time;
+        createdTime = Time.unscaledTime;
     }
     private void OnCollisionEnter(Collision collision)
     {
@@ -17,7 +17,7 @@ public class FishLife : MonoBehaviour
     }
     public bool SliceCoolDownReached(float cooldown)
     {
-        return Time.time - createdTime >= cooldown;
+        return Time.unscaledTime - createdTime >= cooldown;
     }
 
     private void Update()

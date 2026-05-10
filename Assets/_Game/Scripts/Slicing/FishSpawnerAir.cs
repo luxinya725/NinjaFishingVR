@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,26 +8,27 @@ public class FishSpawnerAir : MonoBehaviour
     [Header("Spawn Volume")]
     [SerializeField] private BoxCollider airSpawnBox;
 
-    [Header("Spawn Timing")]
-    [SerializeField] private float minInterval = 0.85f;
-    [SerializeField] private float maxInterval = 1.35f;
-    [SerializeField] private int minSpawnCount = 1;
-    [SerializeField] private int maxSpawnCount = 2;
-    [SerializeField] private bool spawnImmediatelyOnStart = true;
-
     [Header("Slicing Fish")]
     [SerializeField] private Vector3 slicingTargetScale = new Vector3(0.5f, 0.5f, 0.5f);
     [SerializeField] private float spawnedFishLifetime = 7.5f;
+    [SerializeField] private Transform targetHeight;
+
+    [Header("Height Slowdown")]
+    [SerializeField, Min(0f)] private float slowdownDuration = 1.5f;
 
     public bool IsRunning => isRunning;
-    public bool IsFinished => (!isRunning && activeSpawnedFishCount == 0 && !HasAnyRawFishAvailable()) || ForceFinished();
+    public bool IsFinished => hasSpawnedAllFish && activeSpawnedFishCount == 0;
+
+    public bool hasReachedHeight = false;
+    public float averageHeight = 0f;
 
     private bool isRunning;
-    public float timer;
-    private float nextSpawnTime;
+    private bool hasSpawnedAllFish;
     private int activeSpawnedFishCount;
+    private Coroutine slowdownRoutine;
 
     private readonly List<Collider> spawnedFishColliders = new List<Collider>();
+    private readonly List<Transform> spawnedFishTransforms = new List<Transform>();
 
     private void Awake()
     {
@@ -34,39 +36,23 @@ public class FishSpawnerAir : MonoBehaviour
             airSpawnBox = GetComponent<BoxCollider>();
     }
 
-    private void Start()
-    {
-        SetNextSpawnTime();
-    }
-
     private void Update()
     {
-        timer += Time.unscaledDeltaTime;
-        if (!isRunning)
-            return;
-
-        if (timer >= nextSpawnTime)
+        if (!hasReachedHeight && spawnedFishTransforms.Count > 0 && AreFishAverageHeightBelowTarget())
         {
-            SpawnBatch();
-            timer = 0f;
-            SetNextSpawnTime();
-        }
-    }
+            hasReachedHeight = true;
 
-    private bool ForceFinished()
-    {
-        // Force finish if there has gone too long time between the last fish
-        if (!HasAnyRawFishAvailable() && timer > 15f)
-        {
-            return true;
+            if (slowdownRoutine != null)
+                StopCoroutine(slowdownRoutine);
+
+            slowdownRoutine = StartCoroutine(SlowDownSpawnedFish());
         }
-        return false;
     }
 
     public bool StartSpawning()
     {
-        if (isRunning)
-            return true;
+        hasReachedHeight = false;
+        hasSpawnedAllFish = false;
 
         if (!HasAnyRawFishAvailable())
         {
@@ -74,12 +60,10 @@ public class FishSpawnerAir : MonoBehaviour
             return false;
         }
 
-        timer = 0f;
-        SetNextSpawnTime();
         isRunning = true;
-
-        if (spawnImmediatelyOnStart)
-            SpawnBatch();
+        SpawnAllFish();
+        isRunning = false;
+        hasSpawnedAllFish = true;
 
         return true;
     }
@@ -87,7 +71,6 @@ public class FishSpawnerAir : MonoBehaviour
     public void StopSpawning()
     {
         isRunning = false;
-        Debug.LogWarning("STOPPED");
     }
 
     public bool HasAnyRawFishAvailable()
@@ -95,46 +78,22 @@ public class FishSpawnerAir : MonoBehaviour
         return Inventory.storage != null && Inventory.storage.GetAvailableRawFish().Count > 0;
     }
 
-    void SetNextSpawnTime()
+    private void SpawnAllFish()
     {
-        float low = Mathf.Min(minInterval, maxInterval);
-        float high = Mathf.Max(minInterval, maxInterval);
-        nextSpawnTime = UnityEngine.Random.Range(Mathf.Max(0.05f, low), Mathf.Max(0.05f, high));
-    }
-
-    void SpawnBatch()
-    {
-        if (!HasAnyRawFishAvailable())
+        while (HasAnyRawFishAvailable())
         {
-            StopSpawning();
-            return;
-        }
-
-        int minCount = Mathf.Max(1, Mathf.Min(minSpawnCount, maxSpawnCount));
-        int maxCount = Mathf.Max(minCount, Mathf.Max(minSpawnCount, maxSpawnCount));
-        int count = UnityEngine.Random.Range(minCount, maxCount + 1);
-
-        for (int i = 0; i < count; i++)
-        {
-            if (!HasAnyRawFishAvailable())
-            {
-                StopSpawning();
-                return;
-            }
-
             FishCompetitor prefab = ChooseSpawnPrefab();
             if (prefab == null)
             {
-                Debug.LogWarning("[FishCutsceneSpawnPoint] No fish prefab available to spawn.", this);
-                StopSpawning();
-                return;
+                Debug.LogWarning("[FishCutsceneSpawnPoint] No valid fish prefab available to spawn.", this);
+                break;
             }
 
             SpawnSingleFish(prefab);
         }
     }
 
-    FishCompetitor ChooseSpawnPrefab()
+    private FishCompetitor ChooseSpawnPrefab()
     {
         if (Inventory.storage == null)
             return null;
@@ -142,7 +101,7 @@ public class FishSpawnerAir : MonoBehaviour
         return ChooseRandomPrefabFromFishData(Inventory.storage.GetAvailableRawFish());
     }
 
-    FishCompetitor ChooseRandomPrefabFromFishData(List<FishCompetitor> fishDataList)
+    private FishCompetitor ChooseRandomPrefabFromFishData(List<FishCompetitor> fishDataList)
     {
         List<FishCompetitor> validPrefabs = new List<FishCompetitor>();
 
@@ -159,15 +118,113 @@ public class FishSpawnerAir : MonoBehaviour
         return validPrefabs[UnityEngine.Random.Range(0, validPrefabs.Count)];
     }
 
-    void SpawnSingleFish(FishCompetitor prefab)
+    public bool AreFishAverageHeightBelowTarget()
+    {
+        CleanupSpawnedTransformCache();
+
+        if (spawnedFishTransforms.Count == 0 || targetHeight == null)
+            return false;
+
+        float totalHeight = 0f;
+
+        for (int i = 0; i < spawnedFishTransforms.Count; i++)
+        {
+            Transform child = spawnedFishTransforms[i];
+            totalHeight += child.position.y;
+        }
+
+        averageHeight = totalHeight / spawnedFishTransforms.Count;
+        return averageHeight < targetHeight.position.y;
+    }
+
+    private IEnumerator SlowDownSpawnedFish()
+    {
+        if (slowdownDuration <= 0f)
+        {
+            ForceStopAllSpawnedFish();
+            yield break;
+        }
+
+        List<Rigidbody> rigidbodies = GetActiveSpawnedRigidbodies();
+        if (rigidbodies.Count == 0)
+            yield break;
+
+        // Stop gravity from continuing to accelerate them while we blend to zero.
+        for (int i = 0; i < rigidbodies.Count; i++)
+        {
+            if (rigidbodies[i] != null)
+                rigidbodies[i].useGravity = false;
+        }
+
+        float elapsed = 0f;
+
+        while (elapsed < slowdownDuration)
+        {
+            float t = Mathf.Clamp01(elapsed / slowdownDuration);
+            float damp = Mathf.Lerp(1f, 0f, t);
+
+            for (int i = 0; i < rigidbodies.Count; i++)
+            {
+                Rigidbody rb = rigidbodies[i];
+                if (rb == null)
+                    continue;
+
+                rb.linearVelocity *= damp;
+                rb.angularVelocity *= damp;
+            }
+
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        ForceStopAllSpawnedFish();
+    }
+
+    private void ForceStopAllSpawnedFish()
+    {
+        List<Rigidbody> rigidbodies = GetActiveSpawnedRigidbodies();
+
+        for (int i = 0; i < rigidbodies.Count; i++)
+        {
+            Rigidbody rb = rigidbodies[i];
+            if (rb == null)
+                continue;
+
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.useGravity = false;
+        }
+    }
+
+    private List<Rigidbody> GetActiveSpawnedRigidbodies()
+    {
+        CleanupSpawnedTransformCache();
+
+        List<Rigidbody> result = new List<Rigidbody>(spawnedFishTransforms.Count);
+
+        for (int i = 0; i < spawnedFishTransforms.Count; i++)
+        {
+            Transform t = spawnedFishTransforms[i];
+            if (t == null)
+                continue;
+
+            Rigidbody rb = t.GetComponent<Rigidbody>();
+            if (rb != null)
+                result.Add(rb);
+        }
+
+        return result;
+    }
+
+    private void SpawnSingleFish(FishCompetitor prefab)
     {
         CleanupSpawnedColliderCache();
 
         Vector3 spawnPosition = GetRandomPointOnTopFace(airSpawnBox);
         spawnPosition += airSpawnBox.transform.up * 10f; // TODO: Hotfix
+
         FishCompetitor newFish = Instantiate(prefab, spawnPosition, UnityEngine.Random.rotation, transform);
 
-        // Same component logic as your old spawner.
         SlicingFishMarker.EnsureOn(newFish.gameObject, prefab, spawnedFishLifetime);
 
         if (Inventory.storage != null)
@@ -196,13 +253,12 @@ public class FishSpawnerAir : MonoBehaviour
         TrackSpawnedFishForCompletion(newFish.gameObject);
     }
 
-    Vector3 GetRandomPointOnTopFace(BoxCollider box)
+    private Vector3 GetRandomPointOnTopFace(BoxCollider box)
     {
         if (box == null)
             return transform.position;
 
         Vector3 local = box.center;
-
         local.x += UnityEngine.Random.Range(-box.size.x * 0.5f, box.size.x * 0.5f);
         local.z += UnityEngine.Random.Range(-box.size.z * 0.5f, box.size.z * 0.5f);
         local.y += box.size.y * 0.5f;
@@ -210,21 +266,23 @@ public class FishSpawnerAir : MonoBehaviour
         return box.transform.TransformPoint(local);
     }
 
-    void TrackSpawnedFishForCompletion(GameObject obj)
+    private void TrackSpawnedFishForCompletion(GameObject obj)
     {
         if (obj == null)
             return;
 
         activeSpawnedFishCount++;
+        spawnedFishTransforms.Add(obj.transform);
 
         var tracker = obj.AddComponent<SpawnedFishDestroyTracker>();
         tracker.Init(() =>
         {
             activeSpawnedFishCount = Mathf.Max(0, activeSpawnedFishCount - 1);
+            spawnedFishTransforms.Remove(obj.transform);
         });
     }
 
-    void RegisterNoCollisionWithOtherSpawnedFish(FishCompetitor newFish)
+    private void RegisterNoCollisionWithOtherSpawnedFish(FishCompetitor newFish)
     {
         Collider[] newFishColliders = newFish.GetComponentsInChildren<Collider>(includeInactive: false);
         if (newFishColliders == null || newFishColliders.Length == 0)
@@ -253,12 +311,21 @@ public class FishSpawnerAir : MonoBehaviour
         }
     }
 
-    void CleanupSpawnedColliderCache()
+    private void CleanupSpawnedColliderCache()
     {
         for (int i = spawnedFishColliders.Count - 1; i >= 0; i--)
         {
             if (spawnedFishColliders[i] == null)
                 spawnedFishColliders.RemoveAt(i);
+        }
+    }
+
+    private void CleanupSpawnedTransformCache()
+    {
+        for (int i = spawnedFishTransforms.Count - 1; i >= 0; i--)
+        {
+            if (spawnedFishTransforms[i] == null)
+                spawnedFishTransforms.RemoveAt(i);
         }
     }
 }
