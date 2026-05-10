@@ -288,6 +288,11 @@ MonoBehaviour:
     volume: 0.328
     loop: 0
     initialized: 0
+  watchMoney:
+    clip: {fileID: 8300000, guid: f496b32cf95ff4249a06529ed11830c7, type: 3}
+    volume: 0.489
+    loop: 0
+    initialized: 0
 --- !u!114 &2829470366025444320
 MonoBehaviour:
   m_ObjectHideFlags: 0
