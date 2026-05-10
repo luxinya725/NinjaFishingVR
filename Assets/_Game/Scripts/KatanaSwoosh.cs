@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 [RequireComponent(typeof(AudioSource))]
 public class KatanaSwoosh : MonoBehaviour
@@ -23,6 +24,7 @@ public class KatanaSwoosh : MonoBehaviour
     public float pitchSmooth = 8f;
 
     private AudioSource audioSource;
+    private XRGrabInteractable grabInteractable;
 
     private Vector3 lastPosition;
     private Quaternion lastRotation;
@@ -32,6 +34,8 @@ public class KatanaSwoosh : MonoBehaviour
 
     void Awake()
     {
+        grabInteractable = GetComponent<XRGrabInteractable>();
+
         audioSource = GetComponent<AudioSource>();
         audioSource.loop = true;
         audioSource.playOnAwake = false;
@@ -44,6 +48,8 @@ public class KatanaSwoosh : MonoBehaviour
 
     void Update()
     {
+        if (!grabInteractable.isSelected) return;
+
         float dt = Time.deltaTime;
         if (dt <= 0f)
             return;

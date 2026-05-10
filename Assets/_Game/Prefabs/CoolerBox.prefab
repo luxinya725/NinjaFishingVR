@@ -78,7 +78,7 @@ GameObject:
   - component: {fileID: 8148693554345177632}
   - component: {fileID: 6802292895746716673}
   - component: {fileID: 2501522666731039273}
-  - component: {fileID: 6895089759889361621}
+  - component: {fileID: 765006246133921223}
   m_Layer: 3
   m_Name: CoolerBox
   m_TagString: Untagged
@@ -186,7 +186,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
---- !u!114 &6895089759889361621
+--- !u!114 &765006246133921223
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -207,12 +207,12 @@ MonoBehaviour:
   - {fileID: 5813703832837766437}
   glowMaterial: {fileID: 2100000, guid: 1317307f165db477ca2bff7053cdfc12, type: 2}
   blink: 1
-  blinkWaitSeconds: 2
-  blinkDurationSeconds: 0.5
-  dimBaseTint: {r: 0.75, g: 0.75, b: 0.75, a: 1}
+  blinkWaitSeconds: 1.2
+  blinkDurationSeconds: 0.4
+  dimBaseTint: {r: 0.7490196, g: 0.7490196, b: 0.7490196, a: 1}
   brightBaseTint: {r: 1, g: 1, b: 1, a: 1}
-  dimGlowColor: {r: 0.5188679, g: 0.5164204, b: 0.5164204, a: 1}
-  brightGlowColor: {r: 1, g: 1, b: 1, a: 1}
+  dimGlowColor: {r: 0, g: 0, b: 0, a: 1}
+  brightGlowColor: {r: 0, g: 0.39215687, b: 0.81960785, a: 1}
   dimGlowStrength: 1.5
   brightGlowStrength: 10
 --- !u!1 &8567490090329212873
@@ -281,6 +281,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a28a5618e009e284f84d7feec1686153, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  blackholePlane: {fileID: 0}
 --- !u!1001 &4065507283792193704
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -11,6 +11,8 @@ public class BaitHookMinigameController : MonoBehaviour
     [Header("Hook Minigame")]
     [Tooltip("Visual target the player tries to keep the bobber inside (Dimitra's glowing circle model).")]
     [SerializeField] private Transform hookTargetCircle;
+    [SerializeField] private HologramProjector hologramProjector;
+
     [Tooltip("If the assigned hook target circle is a prefab/asset, spawn a runtime instance so it can be shown in scene.")]
     [SerializeField] private bool instantiateHookCircleIfAssetReference = true;
     [Tooltip("Radius around the moving circle that counts as inside.")]
@@ -211,12 +213,12 @@ public class BaitHookMinigameController : MonoBehaviour
 
             if (!hasVisibleRenderer)
             {
-                Debug.LogWarning("Hook target circle is assigned but has no visible Renderer at runtime. Showing fallback line ring.");
+                // Debug.LogWarning("Hook target circle is assigned but has no visible Renderer at runtime. Showing fallback line ring.");
             }
         }
         else
         {
-            Debug.LogWarning("Hook minigame started without a visible ring model. Assign hookTargetCircle or place a ring renderer as a child of Bait.");
+            // Debug.LogWarning("Hook minigame started without a visible ring model. Assign hookTargetCircle or place a ring renderer as a child of Bait.");
             ActivateFallbackLineRing(enable: useFallbackLineRingIfMissing);
         }
 
@@ -325,8 +327,16 @@ public class BaitHookMinigameController : MonoBehaviour
             RandomFishVariant fishVariant = fish.GetComponentInChildren<RandomFishVariant>();
             float lengthMultiplier = fishVariant != null ? fishVariant.LengthFactor : 1f;
             CollectionBook.book.UpdateEntry(fish.fishName, lengthMultiplier);
-            Debug.Log($"{fish.fishName} caught!!!");
-            Debug.Log($"{CollectionBook.book.GetEntry(fish.fishName)}");
+
+            // Last Caught Fish set:
+            if (hologramProjector != null)
+            {
+                HologramProjector.FishType parsed_fish = (HologramProjector.FishType)Enum.Parse(typeof(HologramProjector.FishType), fish.fishName);
+                hologramProjector.activeFish = parsed_fish;
+            }
+
+            // Debug.Log($"{fish.fishName} caught!!!");
+            // Debug.Log($"{CollectionBook.book.GetEntry(fish.fishName)}");
             // Debug.Log("Fish caught! Hook minigame complete.");
             EndHookMinigame();
             owner.HandleHookMinigameFinished(fishCaught: true);

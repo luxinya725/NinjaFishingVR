@@ -126,7 +126,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_Name
-      value: Neon
+      value: NeonTetra
       objectReference: {fileID: 0}
     - target: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_TagString
@@ -238,7 +238,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: fishName
-      value: Neon Tetra
+      value: NeonTetra
       objectReference: {fileID: 0}
     - target: {fileID: 8856935213171240334, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: biteSpeed

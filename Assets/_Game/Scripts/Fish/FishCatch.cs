@@ -7,36 +7,20 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class FishCatch : MonoBehaviour
 {
+    [SerializeField] private Transform hookPoint;
+    
     private Rigidbody body;
     private XRGrabInteractable grabInteractable;
-    [SerializeField] private Transform hookPoint;
     private ConfigurableJoint hookJoint;
     private Bait ownerBait;
-    
-    [Header("Velocity Release")]
-    [SerializeField] private float releaseVelocityThreshold = 4f;
-    [SerializeField] private float velocityExcessBudget = 2.0f;        // seconds worth of budget
 
     public bool HasOwnerBait => ownerBait != null;
     public Bait OwnerBait => ownerBait;
-    private float accumulatedVelocityExcess;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
         grabInteractable = GetComponent<XRGrabInteractable>();
-    }
-
-    private void Update()
-    {
-        if (ownerBait == null || !ownerBait.HasCaughtFishAttached) return;
-
-        float excess = body.linearVelocity.magnitude - releaseVelocityThreshold;
-        accumulatedVelocityExcess += excess * Time.deltaTime;
-        accumulatedVelocityExcess = Mathf.Max(0f, accumulatedVelocityExcess);
-
-        // if (accumulatedVelocityExcess >= velocityExcessBudget)
-        //     ownerBait.ReleaseCaughtFish();
     }
 
     public void AttachToBobberPhysics(Transform bobberHookPoint, Bait bait)
@@ -65,7 +49,6 @@ public class FishCatch : MonoBehaviour
         body.mass = 0f;
 
         grabInteractable.selectEntered.AddListener(OnGrabbed);
-        accumulatedVelocityExcess = 0f;
     }
 
     public void Deattach(Transform releaseParent)
@@ -83,8 +66,6 @@ public class FishCatch : MonoBehaviour
         
         FishCompetitor fish = GetComponent<FishCompetitor>();
         fish.MarkReleased();
-
-        accumulatedVelocityExcess = 0f;
     }
 
     private void OnGrabbed(SelectEnterEventArgs args) { ownerBait.ReleaseCaughtFish(); }

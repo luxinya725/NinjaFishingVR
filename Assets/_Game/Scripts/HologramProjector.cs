@@ -5,18 +5,19 @@ public class HologramProjector : MonoBehaviour
 {
     public enum FishType
     {
+        None,
         Angelfish,
         Bass,
         Goldfish,
         Mermaid,
-        Neon,
-        Puffer,
+        NeonTetra,
+        Pufferfish,
         Shark,
         Whale
     }
 
     [Header("Fish")]
-    [SerializeField] private FishType activeFish;
+    [SerializeField] public FishType activeFish;
     [SerializeField] private Transform fishHolder;
 
     [Header("Projection")]
@@ -131,6 +132,8 @@ public class HologramProjector : MonoBehaviour
         {
             currentFishObject.SetActive(false);
         }
+
+        if (type == FishType.None) return;
 
         Transform selected = fishHolder.Find(type.ToString());
 

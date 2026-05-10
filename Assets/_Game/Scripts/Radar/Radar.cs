@@ -12,7 +12,6 @@ public class RadarSystem : MonoBehaviour
     [SerializeField] private Vector3 dotScale = Vector3.one;
 
     [SerializeField] private float rotationSpeed = 60f;
-    [SerializeField] private float radarScale = 0.15f;
     [SerializeField] private float radarRange = 50f;
 
     [SerializeField] private float radarRadius = 120f;

@@ -38,11 +38,11 @@ public class EquipmentSpawner : MonoBehaviour
         if (currentRod == null)
             return;
 
-        Debug.Log("Setting bobber to correct fishing rod");
+        // Debug.Log("Setting bobber to correct fishing rod");
         bobberBait.UpdateFishingRod(currentRod);
         helper.SetObjectBody(0, currentRod.GetComponent<Rigidbody>());
 
-        Debug.Log("Setting rod to active!");
+        // Debug.Log("Setting rod to active!");
         currentRod.SetActive(true);
         currentRod.transform.position = fishingRodSpawnPoint.position;
         currentRod.transform.rotation = fishingRodSpawnPoint.rotation;
@@ -56,7 +56,7 @@ public class EquipmentSpawner : MonoBehaviour
             return;
         helper.SetObjectBody(1, currentKatana.GetComponent<Rigidbody>());
 
-        Debug.Log("Setting katana to active!");
+        // Debug.Log("Setting katana to active!");
         currentKatana.SetActive(true);
         currentKatana.transform.position = katanaSpawnPoint.position;
         currentKatana.transform.rotation = katanaSpawnPoint.rotation;

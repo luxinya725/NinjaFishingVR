@@ -71,7 +71,7 @@ public class CoolerCollector : MonoBehaviour
         Inventory.storage.AddFishRaw(comp);
         TutorialManager.NotifyFishDroppedInCooler();
         // Debug.Log($"[Cooler] Collecting {comp.fishName}");
-        Debug.Log($"[Cooler] inventory data stored for {comp.fishName}: {Inventory.storage.GetAmountRaw(comp)}");
+        // Debug.Log($"[Cooler] inventory data stored for {comp.fishName}: {Inventory.storage.GetAmountRaw(comp)}");
         collectingFish.Remove(fish);
         Destroy(fish);
     }
