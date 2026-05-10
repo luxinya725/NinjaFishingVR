@@ -67,16 +67,10 @@ public class EquipmentButtons
                 currentlySelectedButton = btn;
                 btn.style.backgroundColor = pressedColor;
 
-                OnButtonClick(index);
                 onEquipmentSelected?.Invoke(equipment[index]);
             });
 
             container.Add(btn);
         }
-    }
-
-    private void OnButtonClick(int id)
-    {
-        Debug.Log($"Button {id} clicked on the watch!");
     }
 }
