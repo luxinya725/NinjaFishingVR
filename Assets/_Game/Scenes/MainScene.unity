@@ -3522,6 +3522,346 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: df05503a116c6624ca62e8edc0765861, type: 3}
+--- !u!1001 &1630653678
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 123038030938881507, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_WorldSpaceCollider
+      value: 
+      objectReference: {fileID: 1630653680}
+    - target: {fileID: 466071353837143344, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_Name
+      value: Watch (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766686495153234302, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_PokeCollider
+      value: 
+      objectReference: {fileID: 1630653680}
+    - target: {fileID: 2829470366025444320, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: 'm_Colliders.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1630653680}
+    - target: {fileID: 5239272610974953395, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: panelCollider
+      value: 
+      objectReference: {fileID: 1630653680}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.20000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.15679717
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.20000005
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 438.465
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 30.039
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 507.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712608607550555561, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: spawner
+      value: 
+      objectReference: {fileID: 566473651}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].id
+      value: equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].id
+      value: credits
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].id
+      value: browser
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].id
+      value: browser
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].kind
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].kind
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].kind
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].kind
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].title
+      value: Equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].title
+      value: Credits
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].title
+      value: Browser
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].title
+      value: Browser
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].iconText
+      value: EQ
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].subtitle
+      value: Upgrade equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].iconText
+      value: CR
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].subtitle
+      value: Crew
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].iconText
+      value: WB
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].subtitle
+      value: Bookmarks
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].iconText
+      value: WB
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].subtitle
+      value: Bookmarks
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].iconClass
+      value: app-card-icon-equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].iconClass
+      value: app-card-icon-credits
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].iconClass
+      value: app-card-icon-browser
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].iconClass
+      value: app-card-icon-browser
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].actionText
+      value: Upgrade your equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].actionText
+      value: Open credits
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].actionText
+      value: Open bookmarks
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].actionText
+      value: Open bookmarks
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[0].iconTexture
+      value: 
+      objectReference: {fileID: 2800000, guid: eacea5ce29c910e4bab07eab6694376f, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].iconTexture
+      value: 
+      objectReference: {fileID: 2800000, guid: ba70f3f63df04d94797da0943cb3d43f, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].screenAsset
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: 36c917465aa7c4a8593904cd98de20df, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].iconTexture
+      value: 
+      objectReference: {fileID: 2800000, guid: 28bd0eb5a49346469d3e877929595e90, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].screenAsset
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: ba1bf9c06ec5481aa9a5f019ef8dadb3, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].iconTexture
+      value: 
+      objectReference: {fileID: 2800000, guid: e89b0a8f5abe447c87ee3516e0acc19b, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].screenAsset
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: bab48d3c97564effa9c9cd495c6853ed, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].screenAsset
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: bab48d3c97564effa9c9cd495c6853ed, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].screenRootName
+      value: watch-credits-screen
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].screenRootName
+      value: watch-browser-screen
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].screenRootName
+      value: watch-browser-screen
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: fishIcons.Array.data[1].caughtIcon
+      value: 
+      objectReference: {fileID: 2800000, guid: 6fe4ce6a02bbec843970587253ceec3d, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[1].price
+      value: 20000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[3].price
+      value: 50000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[0].uiModel
+      value: 
+      objectReference: {fileID: 778278154}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[1].uiModel
+      value: 
+      objectReference: {fileID: 147655934}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[2].uiModel
+      value: 
+      objectReference: {fileID: 1134654125}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[3].uiModel
+      value: 
+      objectReference: {fileID: 125837908}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[0].inGameModel
+      value: 
+      objectReference: {fileID: 4497325013450569011}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[1].inGameModel
+      value: 
+      objectReference: {fileID: 4497325014559016666}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[2].inGameModel
+      value: 
+      objectReference: {fileID: 3866951415972208995}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[3].inGameModel
+      value: 
+      objectReference: {fileID: 3866951417267280808}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[0].minigameEnhancer
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[1].minigameEnhancer
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[2].minigameEnhancer
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: buyableEquipment.Array.data[3].minigameEnhancer
+      value: 4
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8565884293656965266, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+    - {fileID: 3709867991247734004, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6801955918305024443, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1630653680}
+  m_SourcePrefab: {fileID: 100100000, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+--- !u!1 &1630653679 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6801955918305024443, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+  m_PrefabInstance: {fileID: 1630653678}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1630653680
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1630653679}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.8, y: 10.24, z: 0.01}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1631528619
 GameObject:
   m_ObjectHideFlags: 0
@@ -4215,8 +4555,37 @@ PrefabInstance:
     - {fileID: 3709867991247734004, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6801955918305024443, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1884079486}
   m_SourcePrefab: {fileID: 100100000, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+--- !u!1 &1884079485 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6801955918305024443, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+  m_PrefabInstance: {fileID: 1884079484}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1884079486
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884079485}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.8, y: 10.24, z: 0.01}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1884384501
 GameObject:
   m_ObjectHideFlags: 0
@@ -5347,6 +5716,7 @@ SceneRoots:
   - {fileID: 1396613579}
   - {fileID: 1371310487}
   - {fileID: 1514683003}
+  - {fileID: 1630653678}
   - {fileID: 433521242}
   - {fileID: 266489056}
   - {fileID: 723783776}
