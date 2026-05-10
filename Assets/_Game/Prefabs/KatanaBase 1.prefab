@@ -121,8 +121,8 @@ TrailRenderer:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.11490683
-        value: 0.7446809
+        time: 0.14615683
+        value: 0.51919067
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -236,7 +236,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3488830638890230973
 Transform:
   m_ObjectHideFlags: 0
@@ -463,10 +463,10 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3, y: 32, z: 5}
-  m_Center: {x: 0, y: 6, z: 0}
+  m_Size: {x: 0.07105197, y: 0.8103498, z: 0.1772766}
+  m_Center: {x: 0.02123386, y: 0.3763875, z: 0.03846741}
 --- !u!114 &5759029794890654843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -612,7 +612,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8415852941451347798, guid: f86d128d95533a7419c25a11ebf999b9, type: 3}
       propertyPath: m_LocalScale.y
-      value: 4.139133
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8415852941451347798, guid: f86d128d95533a7419c25a11ebf999b9, type: 3}
       propertyPath: m_LocalScale.z

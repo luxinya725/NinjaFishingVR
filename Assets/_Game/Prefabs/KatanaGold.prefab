@@ -90,8 +90,8 @@ TrailRenderer:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.11490683
-        value: 0.7446809
+        time: 0.17964225
+        value: 0.5240927
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -465,8 +465,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3, y: 32, z: 5}
-  m_Center: {x: 0, y: 6, z: 0}
+  m_Size: {x: 0.07105197, y: 0.8103498, z: 0.1772766}
+  m_Center: {x: 0.02123386, y: 0.3763875, z: 0.03846741}
 --- !u!114 &6032427212367429012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -612,7 +612,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5122372270025823916, guid: f47bdecd9e5ef4a40988217edc1dc147, type: 3}
       propertyPath: m_LocalScale.y
-      value: 4.139133
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5122372270025823916, guid: f47bdecd9e5ef4a40988217edc1dc147, type: 3}
       propertyPath: m_LocalScale.z
