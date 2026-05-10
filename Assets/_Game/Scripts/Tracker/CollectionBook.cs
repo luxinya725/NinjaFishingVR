@@ -111,9 +111,9 @@ public class CollectionBook : MonoBehaviour {
         // Update the entry
         lookup[name].totalNumberReeledIn++;
 
-        float largestSizeDim = Mathf.Max(size.x, Mathf.Max(size.y, size.z));
-        if (largestSizeDim > lookup[name].biggestCaught) {
-            lookup[name].biggestCaught = largestSizeDim;
+        float caughtLength = GetCaughtLength(lookup[name], size);
+        if (caughtLength > lookup[name].biggestCaught) {
+            lookup[name].biggestCaught = caughtLength;
         }
     }
 
@@ -185,5 +185,21 @@ public class CollectionBook : MonoBehaviour {
             entry?.lore ?? string.Empty,
             entry?.hasBeenViewedInCollectionBook ?? false
         );
+    }
+
+    private static float GetCaughtLength(SingleEntry entry, Vector3 scale)
+    {
+        if (entry == null)
+        {
+            return 0f;
+        }
+
+        if (entry.sizeAverage <= 0f)
+        {
+            return Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z));
+        }
+
+        float lengthScale = scale.z > 0f ? scale.z : 1f;
+        return entry.sizeAverage * lengthScale;
     }
 }
