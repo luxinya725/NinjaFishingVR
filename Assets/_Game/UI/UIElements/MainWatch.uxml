@@ -4,6 +4,7 @@
     <ui:VisualElement name="watch-home-root" class="watch-home-root" style="background-image: none; background-color: rgb(43, 52, 149);">
         <ui:VisualElement class="watch-glass">
             <ui:VisualElement class="watch-status-bar">
+                <ui:Label name="watch-money-label" text="$0" class="watch-money-label"/>
                 <ui:Label name="watch-time-label" text="19:02" class="watch-time-label"/>
             </ui:VisualElement>
             <ui:VisualElement name="watch-screen-stack" class="watch-screen-stack">
