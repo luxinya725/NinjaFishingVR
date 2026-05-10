@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class FishRaceManager : MonoBehaviour
@@ -71,6 +70,8 @@ public class FishRaceManager : MonoBehaviour
         if (allActiveFish.Count >= totalFishInLake) return;
 
         FishCompetitor chosenFish = ChooseRandomFishByWeight();
+        if (chosenFish == null) return;
+
         FishCompetitor newFish = Instantiate
         (
             chosenFish,
@@ -78,24 +79,58 @@ public class FishRaceManager : MonoBehaviour
             chosenFish.transform.rotation,
             transform
         );
+        EnsureFishAnimatorsAreRunning(newFish);
         newFish.InitializeIdle(this);
         allActiveFish.Add(newFish);
+    }
+
+    private static void EnsureFishAnimatorsAreRunning(FishCompetitor fish)
+    {
+        if (fish == null) return;
+
+        foreach (Animator animator in fish.GetComponentsInChildren<Animator>(true))
+        {
+            if (animator.runtimeAnimatorController == null) continue;
+
+            animator.enabled = true;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.Rebind();
+            animator.Update(0f);
+        }
     }
 
     // --- PROBABILITY SAMPLING ---
     private FishCompetitor ChooseRandomFishByWeight()
     {
-        if (fishPrefabs.Count == 0) { return null; }
+        if (fishPrefabs == null || fishPrefabs.Count == 0) { return null; }
 
-        float totalWeight = fishPrefabs.Sum(fish => fish.SpawnWeight);
+        float totalWeight = 0f;
+        foreach (FishCompetitor fish in fishPrefabs)
+        {
+            if (fish == null || fish.SpawnWeight <= 0f) continue;
+            totalWeight += fish.SpawnWeight;
+        }
 
-        float randomRoll = Random.Range(0, totalWeight);
+        if (totalWeight <= 0f)
+        {
+            foreach (FishCompetitor fish in fishPrefabs)
+            {
+                if (fish != null) { return fish; }
+            }
+
+            return null;
+        }
+
+        float randomRoll = Random.Range(0f, totalWeight);
 
         foreach (FishCompetitor fish in fishPrefabs)
         {
+            if (fish == null || fish.SpawnWeight <= 0f) continue;
+
             randomRoll -= fish.SpawnWeight;
             if (randomRoll <= 0) { return fish; }
         }
+
         return null;
     }
 

@@ -34,7 +34,7 @@ public class EquipmentSpawner : MonoBehaviour
 
     private void SpawnFishingRod()
     {
-        currentRod = Inventory.storage.fishingRod;
+        currentRod = Inventory.storage.fishingRod.inGameModel;
         if (currentRod == null)
             return;
 
@@ -51,7 +51,7 @@ public class EquipmentSpawner : MonoBehaviour
 
     private void SpawnKatana()
     {
-        currentKatana = Inventory.storage.katana;
+        currentKatana = Inventory.storage.katana.inGameModel;
         if (currentKatana == null)
             return;
         helper.SetObjectBody(1, currentKatana.GetComponent<Rigidbody>());
