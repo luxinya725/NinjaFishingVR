@@ -322,7 +322,9 @@ public class BaitHookMinigameController : MonoBehaviour
         {
             fishWasCaught = true;
             OneShotAudioManager.instance.PlayClip(audioFishCaught, transform.position);
-            CollectionBook.book.UpdateEntry(fish.fishName, fish.transform.localScale);
+            RandomFishVariant fishVariant = fish.GetComponentInChildren<RandomFishVariant>();
+            float lengthMultiplier = fishVariant != null ? fishVariant.LengthFactor : 1f;
+            CollectionBook.book.UpdateEntry(fish.fishName, lengthMultiplier);
             Debug.Log($"{fish.fishName} caught!!!");
             Debug.Log($"{CollectionBook.book.GetEntry(fish.fishName)}");
             // Debug.Log("Fish caught! Hook minigame complete.");
