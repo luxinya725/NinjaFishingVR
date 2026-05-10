@@ -124,6 +124,8 @@ public class FishCompetitor : MonoBehaviour
         if (grabInteractable == null) grabInteractable = GetComponent<XRGrabInteractable>();
         if (fishCatch == null) fishCatch = GetComponent<FishCatch>();
         if (fishRigidbody == null) fishRigidbody = GetComponent<Rigidbody>();
+        animators = GetComponentsInChildren<Animator>(includeInactive: true);
+        CacheDefaultAnimatorControllers();
         biteSpeed = swimSpeed*1.2f;
         UpdateFishAnimationState(force: true);
     }
@@ -216,6 +218,11 @@ public class FishCompetitor : MonoBehaviour
             FollowHookMinigameCircle();
         }
         // If state is Caught, do absolutely nothing. Let the bait carry the fish!
+    }
+
+    private void LateUpdate()
+    {
+        RestoreAnimatedModelScales();
     }
 
     private void FollowHoloTarget()
