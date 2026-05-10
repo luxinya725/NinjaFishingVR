@@ -8,6 +8,8 @@ public class RadarSystem : MonoBehaviour
     private Transform boat;
 
     [SerializeField] private GameObject radarDotPrefab;
+    [SerializeField] private float radarSweepAngleOffset = 0f;
+    [SerializeField] private Vector3 dotScale = Vector3.one;
 
     private float rotationSpeed = 60f;
     private float radarScale = 0.15f;
@@ -93,7 +95,7 @@ public class RadarSystem : MonoBehaviour
             localPos.y = 0f;
 
             // fish angle around boat
-            float fishAngle = Mathf.Atan2(localPos.x, localPos.z) * Mathf.Rad2Deg;
+            float fishAngle = Mathf.Atan2(localPos.x, localPos.z) * Mathf.Rad2Deg + radarSweepAngleOffset;
 
             // convert angle to 0-360
             fishAngle = (fishAngle + 360f) % 360f;
@@ -117,6 +119,13 @@ public class RadarSystem : MonoBehaviour
                 dot.transform.SetAsLastSibling();
 
                 dot.transform.localScale = Vector3.one * 0.1f;
+                
+                RectTransform rect = dot.GetComponent<RectTransform>();
+                if (rect != null)
+                {
+                    rect.localScale = Vector3.one;
+                    rect.sizeDelta = new Vector2(6f, 6f); // smaller dot
+                }
 
                 // radar UI position
                 Vector2 radarPos = new Vector2(localPos.x, localPos.z) * radarScale;
@@ -139,45 +148,33 @@ public class RadarSystem : MonoBehaviour
         }
     }
 
-    private IEnumerator BlipLifetime(GameObject obj, float holdTime, float fadeTime)
+    private IEnumerator BlipLifetime(GameObject dot, float holdTime, float fadeTime)
     {
         yield return new WaitForSeconds(holdTime);
 
-        if (obj == null) yield break;
+        if (dot == null) yield break;
 
-        CanvasGroup cg = obj.GetComponent<CanvasGroup>();
+        var sr = dot.GetComponent<SpriteRenderer>();
 
-        if (cg != null)
+        if (sr != null)
         {
+            sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, 1f);
+
             float t = 0f;
 
             while (t < fadeTime)
             {
                 t += Time.deltaTime;
-                cg.alpha = Mathf.Lerp(1f, 0f, t / fadeTime);
+                float alpha = Mathf.Lerp(1f, 0f, t / fadeTime);
+                Color col = new(sr.color.r, sr.color.g, sr.color.b, alpha);
+                sr.color = col;
                 yield return null;
             }
 
-            Destroy(obj);
+            Destroy(dot);
             yield break;
         }
 
-        // fallback: Image fade
-        UnityEngine.UI.Image img = obj.GetComponent<UnityEngine.UI.Image>();
-
-        if (img != null)
-        {
-            Color start = img.color;
-            float t = 0f;
-
-            while (t < fadeTime)
-            {
-                t += Time.deltaTime;
-                img.color = new Color(start.r, start.g, start.b, Mathf.Lerp(1f, 0f, t / fadeTime));
-                yield return null;
-            }
-        }
-
-        Destroy(obj);
+        Destroy(dot);
     }
 }
