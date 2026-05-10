@@ -144,6 +144,28 @@ MonoBehaviour:
     screenAsset: {fileID: 9197481963319205126, guid: 36c917465aa7c4a8593904cd98de20df, type: 3}
     screenRootName: watch-generic-app-screen
     kind: 2
+  - id: credits
+    title: Credits
+    subtitle: Crew
+    actionText: Open credits
+    iconText: CR
+    iconClass: app-card-icon-credits
+    iconTexture: {fileID: 0}
+    iconSprite: {fileID: 0}
+    screenAsset: {fileID: 9197481963319205126, guid: ba1bf9c06ec5481aa9a5f019ef8dadb3, type: 3}
+    screenRootName: watch-credits-screen
+    kind: 3
+  - id: browser
+    title: Browser
+    subtitle: Bookmarks
+    actionText: Open bookmarks
+    iconText: WB
+    iconClass: app-card-icon-browser
+    iconTexture: {fileID: 0}
+    iconSprite: {fileID: 0}
+    screenAsset: {fileID: 9197481963319205126, guid: bab48d3c97564effa9c9cd495c6853ed, type: 3}
+    screenRootName: watch-browser-screen
+    kind: 4
   - id: settings
     title: Settings
     subtitle: System
@@ -169,10 +191,25 @@ MonoBehaviour:
   collectionFishCodexScreenAsset: {fileID: 9197481963319205126, guid: 823818275c004bfda5a4c3cedce3c5f4, type: 3}
   collectionFishCodexScreenRootName: fish-codex-screen
   fishIcons:
+  - fishName: Angel Peelfish
+    caughtIcon: {fileID: 2800000, guid: 57da70f0ffa4b774eb9fd5dc6ed22a63, type: 3}
+    caughtSprite: {fileID: 0}
+    lockedIcon: {fileID: 2800000, guid: 2b2ad72574c8c9f4499d7d9ea5e699ea, type: 3}
+    lockedSprite: {fileID: 0}
   - fishName: Bass
     caughtIcon: {fileID: 2800000, guid: 57da70f0ffa4b774eb9fd5dc6ed22a63, type: 3}
     caughtSprite: {fileID: 0}
     lockedIcon: {fileID: 2800000, guid: 7a0a87d911dba4a43b1b0a6e1b5a639a, type: 3}
+    lockedSprite: {fileID: 0}
+  - fishName: GoldFish
+    caughtIcon: {fileID: 2800000, guid: b07f90476f4936b46911bb77f0bb4063, type: 3}
+    caughtSprite: {fileID: 0}
+    lockedIcon: {fileID: 2800000, guid: ec42597a2a3cd1f4092c9267ef0790a0, type: 3}
+    lockedSprite: {fileID: 0}
+  - fishName: Mermaid
+    caughtIcon: {fileID: 2800000, guid: 1b90829818e4aaf428a160337b72639d, type: 3}
+    caughtSprite: {fileID: 0}
+    lockedIcon: {fileID: 2800000, guid: 44ac5b1ab07bf184a998d3872cb31078, type: 3}
     lockedSprite: {fileID: 0}
   - fishName: Neon Tetra
     caughtIcon: {fileID: 2800000, guid: 5f112cd2435ff644a9b355937286a93c, type: 3}

@@ -1,0 +1,15 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Game/UI/UIElements/styles/ExampleButton.uss?fileID=7433441132597879392&amp;guid=2e00c3d42cc10dc41b66507748c011f0&amp;type=3#ExampleButton"/>
+    <ui:VisualElement name="watch-credits-screen" class="watch-screen credits-screen">
+        <ui:VisualElement class="app-page-header">
+            <ui:Button name="watch-app-back-button" text="&lt;" tooltip="Back to home" class="app-back-button"/>
+            <ui:VisualElement class="app-page-title-block">
+                <ui:Label text="Credits" class="app-page-title"/>
+                <ui:Label text="Fishing crew" class="app-page-subtitle"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:ScrollView name="credits-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" class="credits-scroll">
+            <ui:VisualElement name="credits-list" class="credits-list"/>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>
