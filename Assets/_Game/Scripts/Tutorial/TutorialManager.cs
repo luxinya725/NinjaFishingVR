@@ -424,7 +424,7 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator ShowSuccessAndAdvance()
     {
-        yield return TransitionText("Fish are biting!", "Great catch! Now reel it in.\nHold the B button on the right controller to reel.", false);
+        yield return TransitionText("Fish Caught!", "The fish will reel in automatically.\nGet your left hand ready to grab it with trigger.", false);
         yield return new WaitForSeconds(successLingerDuration);
 
         delayedAdvanceCoroutine = null;
@@ -479,49 +479,49 @@ public class TutorialManager : MonoBehaviour
 
             case CastBaitStep:
                 title = "Cast the Bait";
-                body = "Press the trigger button and swing the rod forward to launch the bobber into the water.";
+                body = "Press trigger while swinging the rod to throw the bobber into the water.";
                 imageForStep = castSprite;
                 flashImage = true;
                 break;
 
             case HookFishStep:
                 title = "Fish are biting!";
-                body = "Keep the bobber inside the moving circle. Use the right thumbstick to steer.";
+                body = "Use the thumbstick to steer the bobber and keep it within the circle.";
                 imageForStep = minigameSprite;
                 flashImage = true;
                 break;
 
             case ReelFishStep:
-                title = "Reel it in!";
-                body = "Hold the B button on the right controller to reel in the fish.";
+                title = "Fish Caught!";
+                body = "The fish will reel in automatically.\nUse your left hand trigger to grab it when it reaches you.";
                 imageForStep = reelSprite;
                 flashImage = true;
                 break;
 
             case StoreFishStep:
                 title = "Store the Fish";
-                body = "Drop the fish into the cooler by grabbing it with your hand or pressing A.";
+                body = "Grab the fish with your left hand trigger,\nor move it to the cooler and drop it inside.";
                 imageForStep = null;
                 flashImage = false;
                 break;
 
             case FaceCoolerStep:
-                title = "Slicing Game";
-                body = "Face the cooler to begin the slicing tutorial.";
+                title = "Face the Cooler";
+                body = "Face the cooler to line up the slicing mini game.";
                 imageForStep = sliceSprite;
                 flashImage = false;
                 break;
 
             case StartSlicingStep:
                 title = "Start Slicing";
-                body = "Press the trigger with the katana to launch fish from the cooler.";
+                body = "Press trigger to start the mini game.";
                 imageForStep = slicingTriggerSprite != null ? slicingTriggerSprite : castSprite;
                 flashImage = true;
                 break;
 
             case SliceFishStep:
                 title = "Slice the Fish";
-                body = "Swing through the airborne fish with the katana.";
+                body = "Swing the katana around to slice the fish.";
                 imageForStep = sliceSprite;
                 flashImage = false;
                 break;
