@@ -67,4 +67,19 @@ public class HelperManager : MonoBehaviour
         obj.body.linearVelocity = Vector3.zero;
         obj.body.angularVelocity = Vector3.zero;
     }
+
+    public void SetObjectBody(int index, Rigidbody newBody)
+    {
+        // 0 = fishing rod, 1 = katana, 2 = hologram
+        if (index < 0 || index >= objects.Count)
+            return;
+
+        objects[index].body = newBody;
+
+        if (newBody != null)
+        {
+            objects[index].startPosition = newBody.position;
+            objects[index].startRotation = newBody.rotation;
+        }
+    }
 }

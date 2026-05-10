@@ -836,6 +836,7 @@ MonoBehaviour:
   fishingRodSpawnPoint: {fileID: 1660902820}
   katanaSpawnPoint: {fileID: 67302102}
   bobber: {fileID: 1484808944}
+  helper: {fileID: 1371310486}
 --- !u!4 &314081711
 Transform:
   m_ObjectHideFlags: 0
@@ -909,11 +910,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
---- !u!54 &319130261 stripped
-Rigidbody:
-  m_CorrespondingSourceObject: {fileID: 6181479428123059990, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
-  m_PrefabInstance: {fileID: 7030906648759506222}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &433521240
 GameObject:
   m_ObjectHideFlags: 0
@@ -2879,16 +2875,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boatCollider: {fileID: 2068504420}
   objects:
-  - body: {fileID: 5046095252686336054}
+  - body: {fileID: 0}
     startPosition: {x: 0, y: 0, z: 0}
     startRotation: {x: 0, y: 0, z: 0, w: 0}
-  - body: {fileID: 319130261}
+  - body: {fileID: 0}
     startPosition: {x: 0, y: 0, z: 0}
     startRotation: {x: 0, y: 0, z: 0, w: 0}
   - body: {fileID: 688519498}
     startPosition: {x: 0, y: 0, z: 0}
     startRotation: {x: 0, y: 0, z: 0, w: 0}
-  resetDistance: 10
+  resetDistance: 6
   checkInterval: 0.2
 --- !u!4 &1371310487
 Transform:
@@ -4472,9 +4468,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -360.216
       objectReference: {fileID: 0}
+    - target: {fileID: 1941983058760953392, guid: 0743d208861e54228a7b3fd996b8a42b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3005718971169068259, guid: 0743d208861e54228a7b3fd996b8a42b, type: 3}
       propertyPath: m_Name
       value: FishingRodBase
+      objectReference: {fileID: 0}
+    - target: {fileID: 3005718971169068259, guid: 0743d208861e54228a7b3fd996b8a42b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4565933625737787188, guid: 0743d208861e54228a7b3fd996b8a42b, type: 3}
       propertyPath: bobber
@@ -4608,11 +4612,6 @@ TerrainCollider:
   serializedVersion: 2
   m_TerrainData: {fileID: 15600000, guid: faa0bedc60f7f8b449de68a112a7164f, type: 2}
   m_EnableTreeColliders: 1
---- !u!54 &5046095252686336054 stripped
-Rigidbody:
-  m_CorrespondingSourceObject: {fileID: 4445098772507741202, guid: 0743d208861e54228a7b3fd996b8a42b, type: 3}
-  m_PrefabInstance: {fileID: 3733557742648834908}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &5501465456675698705 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6329637090673361775, guid: 0743d208861e54228a7b3fd996b8a42b, type: 3}
