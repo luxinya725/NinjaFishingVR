@@ -189,7 +189,7 @@ public class SwordSequenceController : MonoBehaviour
         SetBehaviours(enableAtMaxDarkness, true);
         SetBehaviours(moveAndTurnLocomotion, false);
 
-        yield return new WaitUntil(() => false);
+        yield return new WaitForSeconds(10f);
 
         // Restore back to normal.
         elapsed = 0f;
