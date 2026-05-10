@@ -73,6 +73,7 @@ internal sealed class CollectionBookWatchAppController : IWatchAppController
     public void Open()
     {
         ShowCollectionBookScreen();
+        TutorialManager.NotifyCollectionBookOpened();
     }
 
     public void Close()
