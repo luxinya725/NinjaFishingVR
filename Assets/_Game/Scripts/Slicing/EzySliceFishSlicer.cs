@@ -211,9 +211,10 @@ public class EzySliceFishSlicer : MonoBehaviour
     if (rb == null)
       rb = hullObject.AddComponent<Rigidbody>();
 
+    rb.isKinematic = true;
     rb.linearVelocity = Vector3.zero;
     rb.angularVelocity = Vector3.zero;
-    rb.AddForce(forceDirection * explosionForce + Vector3.up * upwardForce, ForceMode.Impulse);
+    // rb.AddForce(forceDirection * explosionForce + Vector3.up * upwardForce, ForceMode.Impulse);
 
     hullObject.AddComponent<FishLife>();
     // Destroy(hullObject, destroyAfterSeconds);
