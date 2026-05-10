@@ -1,24 +1,29 @@
 {
   "fishList": [
     {
-      "name": "Bass",
-      "rarity": 1, 
-      "lore": "Heave-bodied fish with 70+ lateral line scales and a large mouth. Some say if you add it in your diet it reduces your cholesterol levels... but catching it will raise your blood pressure."
-    },
-    {
-      "name": "Neon Tetra",
-      "rarity": 1,
-      "lore": "Neon Tetras have the ability to alter the exact color of their stripes. In the light, the blue stripe has a blue-green color, and in the dark, it appears indigo. They do this by shifting reflective crystal structures in response to their habitat’s light."
-    },
-    {
       "name": "Angel Peelfish",
       "rarity": 1,
       "lore": "Do not be fooled by the name. It is not a delicious orange peel nor an angel. This fish has a surprisingly aggressive personality, especially to other smaller fish."
     },
     {
+      "name": "Bass",
+      "rarity": 1,
+      "lore": "Heavy-bodied fish with 70+ lateral line scales and a large mouth. Some say if you add it in your diet it reduces your cholesterol levels... but catching it will raise your blood pressure."
+    },
+    {
       "name": "GoldFish",
       "rarity": 2,
       "lore": "If personality tests actually existed underwater, the goldfish would break every result. No two are ever the same."
+    },
+    {
+      "name": "Mermaid",
+      "rarity": 3,
+      "lore": "Half legend, half trouble. Mermaids are rarely seen in the lake, and even more rarely caught."
+    },
+    {
+      "name": "Neon Tetra",
+      "rarity": 1,
+      "lore": "Neon Tetras have the ability to alter the exact color of their stripes. In the light, the blue stripe has a blue-green color, and in the dark, it appears indigo. They do this by shifting reflective crystal structures in response to their habitat's light."
     },
     {
       "name": "Pufferfish",
@@ -27,7 +32,7 @@
     },
     {
       "name": "Shark",
-      "rarity": 2, 
+      "rarity": 2,
       "lore": "Sharks first appeared over 400-500 million years ago, long before dinosaurs. Despite being ancient, they still cannot swim backwards."
     },
     {

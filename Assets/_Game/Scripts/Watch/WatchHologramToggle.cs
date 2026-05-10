@@ -14,8 +14,10 @@ public class WatchHologramToggle : MonoBehaviour
     [SerializeField] private bool ensureXRUIEventSystem = true;
     [SerializeField] private XRBaseInteractable triggerInteractable;
     [SerializeField] private bool allowSelectToggle;
+    [SerializeField] private bool toggleOnSelectEntered = true;
 
     private readonly List<IXRHoverInteractor> hoveringInteractors = new();
+    private int lastToggleFrame = -1;
 
     private void Awake()
     {
@@ -35,6 +37,7 @@ public class WatchHologramToggle : MonoBehaviour
 
         triggerInteractable.hoverEntered.AddListener(OnHoverEntered);
         triggerInteractable.hoverExited.AddListener(OnHoverExited);
+        triggerInteractable.selectEntered.AddListener(OnSelectEntered);
     }
 
     private void OnDisable()
@@ -43,6 +46,7 @@ public class WatchHologramToggle : MonoBehaviour
         {
             triggerInteractable.hoverEntered.RemoveListener(OnHoverEntered);
             triggerInteractable.hoverExited.RemoveListener(OnHoverExited);
+            triggerInteractable.selectEntered.RemoveListener(OnSelectEntered);
         }
 
         hoveringInteractors.Clear();
@@ -71,6 +75,13 @@ public class WatchHologramToggle : MonoBehaviour
 
     private void ToggleHologram()
     {
+        if (lastToggleFrame == Time.frameCount)
+        {
+            return;
+        }
+
+        lastToggleFrame = Time.frameCount;
+
         if (uiObject == null)
         {
             return;
@@ -110,6 +121,14 @@ public class WatchHologramToggle : MonoBehaviour
     private void OnHoverExited(HoverExitEventArgs args)
     {
         hoveringInteractors.Remove(args.interactorObject);
+    }
+
+    private void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        if (toggleOnSelectEntered || allowSelectToggle)
+        {
+            ToggleHologram();
+        }
     }
 
     private bool WasTriggerPressedByHoveringInteractor()

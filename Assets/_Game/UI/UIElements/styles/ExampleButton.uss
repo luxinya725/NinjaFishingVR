@@ -141,6 +141,7 @@
 }
 
 .app-card-focus {
+    z-index: 30;
     translate: 0 0;
     rotate: 0deg;
     scale: 1.12 1.12;
@@ -153,6 +154,7 @@
 }
 
 .app-card-left-one {
+    z-index: 20;
     translate: -243.2px 23.04px;
     rotate: -8deg;
     scale: 0.82 0.82;
@@ -160,6 +162,7 @@
 }
 
 .app-card-right-one {
+    z-index: 20;
     translate: 243.2px 23.04px;
     rotate: 8deg;
     scale: 0.82 0.82;
@@ -167,6 +170,7 @@
 }
 
 .app-card-left-two {
+    z-index: 10;
     translate: -409.6px 46.08px;
     rotate: -14deg;
     scale: 0.58 0.58;
@@ -174,6 +178,7 @@
 }
 
 .app-card-right-two {
+    z-index: 10;
     translate: 409.6px 46.08px;
     rotate: 14deg;
     scale: 0.58 0.58;
@@ -181,6 +186,7 @@
 }
 
 .app-card-hidden {
+    z-index: 0;
     translate: 0 92.16px;
     scale: 0.42 0.42;
     opacity: 0;
@@ -212,6 +218,14 @@
 
 .app-card-icon-equipment {
     background-color: #7865c8;
+}
+
+.app-card-icon-credits {
+    background-color: #9c6d34;
+}
+
+.app-card-icon-browser {
+    background-color: #2d8292;
 }
 
 .app-card-icon-settings {
@@ -287,6 +301,8 @@
 
 .collection-book-screen,
 .generic-app-screen,
+.credits-screen,
+.browser-screen,
 .fish-codex-screen {
     padding-top: 30.72px;
     padding-right: 23.04px;
@@ -366,6 +382,139 @@
     white-space: normal;
 }
 
+.credits-scroll {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.credits-list {
+    padding-top: 7.68px;
+    padding-right: 48.64px;
+    padding-bottom: 23.04px;
+    padding-left: 48.64px;
+}
+
+.credit-name-row {
+    height: 71.68px;
+    margin-bottom: 12.8px;
+    padding-left: 23.04px;
+    padding-right: 23.04px;
+    justify-content: center;
+    background-color: rgba(16, 42, 66, 0.9);
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
+    border-top-color: rgba(226, 246, 255, 0.42);
+    border-right-color: rgba(226, 246, 255, 0.22);
+    border-bottom-color: rgba(0, 0, 0, 0.72);
+    border-left-color: rgba(226, 246, 255, 0.22);
+    border-radius: 12.8px;
+}
+
+.credit-name-label {
+    color: #ffffff;
+    font-size: 30.72px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.browser-layout {
+    flex-grow: 1;
+    min-height: 0;
+    flex-direction: row;
+    padding-bottom: 23.04px;
+}
+
+.browser-bookmark-list {
+    width: 312.32px;
+    min-height: 0;
+    margin-right: 23.04px;
+}
+
+.browser-bookmark-button {
+    height: 84.48px;
+    margin-bottom: 15.36px;
+    padding-left: 20.48px;
+    padding-right: 20.48px;
+    color: #ffffff;
+    background-color: #143049;
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
+    border-top-color: rgba(226, 246, 255, 0.42);
+    border-right-color: rgba(226, 246, 255, 0.22);
+    border-bottom-color: rgba(0, 0, 0, 0.72);
+    border-left-color: rgba(226, 246, 255, 0.22);
+    border-radius: 12.8px;
+    font-size: 25.6px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.browser-bookmark-button:hover {
+    background-color: #225579;
+}
+
+.browser-bookmark-selected {
+    background-color: #2b6f99;
+    border-top-color: #c5efff;
+    border-right-color: #8ed6ff;
+    border-left-color: #8ed6ff;
+}
+
+.browser-preview-panel {
+    flex-grow: 1;
+    min-width: 0;
+    min-height: 0;
+    padding-top: 25.6px;
+    padding-right: 30.72px;
+    padding-bottom: 30.72px;
+    padding-left: 30.72px;
+    background-color: rgba(16, 42, 66, 0.9);
+    border-top-width: 2.56px;
+    border-right-width: 2.56px;
+    border-bottom-width: 5.12px;
+    border-left-width: 2.56px;
+    border-top-color: rgba(226, 246, 255, 0.5);
+    border-right-color: rgba(226, 246, 255, 0.28);
+    border-bottom-color: rgba(0, 0, 0, 0.72);
+    border-left-color: rgba(226, 246, 255, 0.28);
+    border-radius: 12.8px;
+}
+
+.browser-address-label {
+    height: 43.52px;
+    color: rgba(152, 213, 255, 0.88);
+    font-size: 23.04px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.browser-page-title {
+    height: 71.68px;
+    color: #ffffff;
+    font-size: 46.08px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.browser-page-body {
+    flex-grow: 1;
+    min-height: 0;
+    margin-top: 25.6px;
+    color: rgba(238, 247, 255, 0.92);
+    font-size: 33.28px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
 .fish-icon-scroll {
     flex-grow: 1;
     min-height: 0;
@@ -382,7 +531,7 @@
 
 .fish-entry-button {
     width: 189.44px;
-    height: 222.72px;
+    height: 248.32px;
     margin-left: 10.24px;
     margin-right: 10.24px;
     margin-top: 10.24px;
@@ -442,15 +591,28 @@
 
 .fish-entry-name {
     width: 161.28px;
-    height: 58.88px;
+    height: 48.64px;
     color: #ffffff;
     font-size: 23.04px;
     white-space: normal;
     -unity-text-align: middle-center;
 }
 
+.fish-entry-count {
+    width: 161.28px;
+    height: 30.72px;
+    color: rgba(225, 241, 255, 0.72);
+    font-size: 20.48px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
 .fish-entry-locked .fish-entry-name {
     color: rgba(222, 236, 246, 0.44);
+}
+
+.fish-entry-locked .fish-entry-count {
+    color: rgba(222, 236, 246, 0.38);
 }
 
 .fish-codex-screen {
