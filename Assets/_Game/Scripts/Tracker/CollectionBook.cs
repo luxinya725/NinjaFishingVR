@@ -95,7 +95,7 @@ public class CollectionBook : MonoBehaviour {
     }
 
     // The following method should be called by the fish class when caught
-    public void UpdateEntry(string name, Vector3 size) { // IMPLEMENT LATER FOR THE FISH, int size) {
+    public void UpdateEntry(string name, float lengthMultiplier = 1f) {
         if (!lookup.ContainsKey(name))
         {
             Debug.LogWarning($"The fish {name} could not be found in the database. \n Check Resources/fishdata for info on registered fishes");
@@ -111,7 +111,7 @@ public class CollectionBook : MonoBehaviour {
         // Update the entry
         lookup[name].totalNumberReeledIn++;
 
-        float caughtLength = GetCaughtLength(lookup[name], size);
+        float caughtLength = GetCaughtLength(lookup[name], lengthMultiplier);
         if (caughtLength > lookup[name].biggestCaught) {
             lookup[name].biggestCaught = caughtLength;
         }
@@ -187,7 +187,7 @@ public class CollectionBook : MonoBehaviour {
         );
     }
 
-    private static float GetCaughtLength(SingleEntry entry, Vector3 scale)
+    private static float GetCaughtLength(SingleEntry entry, float lengthMultiplier)
     {
         if (entry == null)
         {
@@ -196,10 +196,10 @@ public class CollectionBook : MonoBehaviour {
 
         if (entry.sizeAverage <= 0f)
         {
-            return Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z));
+            return Mathf.Max(0f, lengthMultiplier);
         }
 
-        float lengthScale = scale.z > 0f ? scale.z : 1f;
+        float lengthScale = lengthMultiplier > 0f ? lengthMultiplier : 1f;
         return entry.sizeAverage * lengthScale;
     }
 }

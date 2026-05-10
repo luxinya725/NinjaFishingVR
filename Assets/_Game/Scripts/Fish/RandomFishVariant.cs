@@ -8,6 +8,7 @@ public class RandomFishVariant : MonoBehaviour
     [SerializeField] private float lengthVariance = 0.2f;
 
     private static Shader HueShiftShader;
+    public float LengthFactor { get; private set; } = 1f;
 
     private void Start()
     {
@@ -30,6 +31,7 @@ public class RandomFishVariant : MonoBehaviour
         float thickFactor = Random.Range(1f-thickVariance, 1f+thickVariance);
         float lengthFactor = Random.Range(1f-lengthVariance, 1f+lengthVariance);
         if (thickVariance == lengthVariance) { lengthFactor = thickFactor; }
+        LengthFactor = lengthFactor;
         transform.localScale = Vector3.Scale(transform.localScale, new Vector3(thickFactor, thickFactor, lengthFactor));
 
         float hueShift = Random.Range(-hueShiftRange, hueShiftRange);
