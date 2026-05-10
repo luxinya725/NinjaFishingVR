@@ -14,6 +14,8 @@ public class Bait : MonoBehaviour
     [SerializeField] private Transform fishReleaseParent;
     [SerializeField] private Transform hookPoint;
     [SerializeField] private AudioVariation plopVariations;
+    [SerializeField] private RodLogic fishingRod;
+    [SerializeField] private float launchForce = 8f;
 
     // [Header("Attraction")]
     // [Tooltip("How often to refresh nearby fish attraction while the bait is in water and no fish is hooked.")]
@@ -89,6 +91,14 @@ public class Bait : MonoBehaviour
         RefreshAttractionIfReady();
     }
 
+    public void UpdateFishingRod(GameObject newRod)
+    {
+        if (fishingRod != null)
+        {
+            fishingRod = newRod.GetComponent<RodLogic>();
+        }
+    }
+
     public void AttractNearbyFish() { raceController?.AttractNearbyFish(); }
 
     public void DeclareWinner(FishCompetitor winner) { raceController?.DeclareWinner(winner); }
@@ -102,16 +112,6 @@ public class Bait : MonoBehaviour
         caughtFish = winner;
         caughtFishAttachedToBobber = false;
         hookMinigameController?.Begin(winner);
-    }
-
-    internal void HandleWaterEntered()
-    {
-        if (!hooked && !caughtFishAttachedToBobber && caughtFish == null)
-        {
-            AttractNearbyFish();
-            ScheduleNextAttractionRefresh();
-        }
-        OneShotAudioManager.instance.PlayVariation(plopVariations, transform.position, body.linearVelocity.magnitude);
     }
 
     internal void HandleWaterExited()
@@ -142,6 +142,11 @@ public class Bait : MonoBehaviour
             return;
         }
 
+        Vector3 toRodDir = (fishingRod.RodTipPosition - transform.position).normalized;
+        Vector3 launchDirection = (Vector3.up * 0.6f + toRodDir * 0.4f).normalized;
+
+        fishingRod.StartCaughtLaunchGrace();
+        body.AddForce(launchDirection * launchForce, ForceMode.Impulse);
         AttachCaughtFishToBobber();
     }
 
@@ -184,6 +189,7 @@ public class Bait : MonoBehaviour
     {
         if (!IsInWater || hooked || attractionRefreshInterval <= 0f) { return; }
         if (raceController == null || raceController.HasActiveRace || Time.time < nextAttractionRefreshTime) { return; }
+        if (!fishingRod.GrabInteractable.isSelected) return;
         AttractNearbyFish();
         ScheduleNextAttractionRefresh();
     }
@@ -226,7 +232,7 @@ public class Bait : MonoBehaviour
     {
         if (!other.collider.CompareTag("Water")) { return; }
         isInWater = true;
-        HandleWaterEntered();
+        OneShotAudioManager.instance.PlayVariation(plopVariations, transform.position, body.linearVelocity.magnitude);
     }
 
     private void OnCollisionExit(Collision other)

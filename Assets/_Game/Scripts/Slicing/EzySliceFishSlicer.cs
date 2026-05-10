@@ -65,7 +65,7 @@ public class EzySliceFishSlicer : MonoBehaviour
 
     if (swingSpeed > minSliceSoundSpeed)
     {
-      OneShotAudioManager.instance.PlayVariation(swooshAudio, transform.position, swingSpeed);
+      // OneShotAudioManager.instance.PlayVariation(swooshAudio, transform.position, swingSpeed);
     }
   }
 

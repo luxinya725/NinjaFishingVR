@@ -15,6 +15,10 @@ public class Inventory : MonoBehaviour {
         public int amountSushiIngredient;
     }
 
+    [SerializeField] private int money;
+    public Equipment fishingRod;
+    public Equipment katana;
+
     [SerializeField] private List<InventoryEntry> entries = new();
     private Dictionary<string, InventoryEntry> lookup = new();
 
@@ -36,6 +40,7 @@ public class Inventory : MonoBehaviour {
                 lookup[entry.fish.fishName] = entry;
         }
     }
+
     public void AddFishRaw(FishCompetitor fish)
     {
         if (!lookup.ContainsKey(fish.fishName))
@@ -97,9 +102,34 @@ public class Inventory : MonoBehaviour {
         return lookup.ContainsKey(fish.fishName) ? lookup[fish.fishName].amountRaw : 0;
     }
 
+    public int GetAmountRaw(string fishName)
+    {
+        if (string.IsNullOrEmpty(fishName))
+        {
+            return 0;
+        }
+
+        return lookup.ContainsKey(fishName) ? lookup[fishName].amountRaw : 0;
+    }
+
     public int GetAmountSushiIngredient(FishCompetitor fish)
     {
         return lookup.ContainsKey(fish.fishName) ? lookup[fish.fishName].amountSushiIngredient : 0;
+    }
+
+    public int GetAmountSushiIngredient(string fishName)
+    {
+        if (string.IsNullOrEmpty(fishName))
+        {
+            return 0;
+        }
+
+        return lookup.ContainsKey(fishName) ? lookup[fishName].amountSushiIngredient : 0;
+    }
+
+    public bool HasFish(string fishName)
+    {
+        return GetAmountRaw(fishName) > 0 || GetAmountSushiIngredient(fishName) > 0;
     }
 
     public List<FishCompetitor> GetAvailableRawFish()
@@ -120,5 +150,16 @@ public class Inventory : MonoBehaviour {
         }
 
         return availableFish;
+    }
+
+    public int CheckBalance()
+    {
+        return money;
+    }
+
+    public void UpdateBalance(int delta)
+    {
+        money += delta;
+        return;
     }
 }

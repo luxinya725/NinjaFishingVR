@@ -1,15 +1,11 @@
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class CoolerDetect : MonoBehaviour
 {
-    [SerializeField] private float detectionRadius = 1f;
-    [SerializeField] private LayerMask fishLayer;
-
+    [SerializeField] private GameObject blackholePlane;
     private CoolerAnimation coolerAnimation;
-    private readonly Collider[] hitBuffer = new Collider[16];
     private bool lidIsOpen = false;
+    private bool sawCollectableFishThisPhysicsStep;
 
     private void Awake()
     {
@@ -18,24 +14,49 @@ public class CoolerDetect : MonoBehaviour
 
     private void FixedUpdate()
     {
-        int count = Physics.OverlapSphereNonAlloc(
-            transform.position, detectionRadius, hitBuffer, fishLayer);
+        SetLidState(sawCollectableFishThisPhysicsStep);
+        sawCollectableFishThisPhysicsStep = false;
+    }
 
-        bool fishNearby = false;
-        for (int i = 0; i < count; i++)
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!IsValidFish(other)) return;
+        sawCollectableFishThisPhysicsStep = true;
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (!IsValidFish(other)) return;
+        sawCollectableFishThisPhysicsStep = true;
+    }
+
+    private bool IsValidFish(Collider other)
+    {
+        if (other == null) return false;
+        if (!other.CompareTag("Fish")) return false;
+        if (SlicingFishMarker.IsSlicingFish(other)) return false;
+
+        FishCompetitor fish = other.GetComponentInParent<FishCompetitor>();
+        if (fish == null) return false;
+
+        return fish.CanDetect();
+    }
+
+    private void SetLidState(bool shouldOpen)
+    {
+        if (shouldOpen == lidIsOpen) return;
+
+        lidIsOpen = shouldOpen;
+
+        if (lidIsOpen)
         {
-            Collider hit = hitBuffer[i];
-            if (hit != null && hit.CompareTag("Fish") && !SlicingFishMarker.IsSlicingFish(hit))
-            {
-                fishNearby = true;
-                break;
-            }
+            blackholePlane.SetActive(true);
+            coolerAnimation.Hide();
         }
-
-        if (fishNearby == lidIsOpen) return;
-
-        lidIsOpen = fishNearby;
-        if (lidIsOpen) coolerAnimation.Hide();
-        else coolerAnimation.Show();
+        else
+        {
+            blackholePlane.SetActive(false);
+            coolerAnimation.Show();
+        }
     }
 }

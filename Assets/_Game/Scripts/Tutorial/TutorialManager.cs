@@ -3,20 +3,43 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class TutorialManager : MonoBehaviour
 {
+    private enum Step
+    {
+        Hidden = -1,
+        Welcome,
+        ChooseWeapon,
+        CastBait,
+        HookFish,
+        ReelFish,
+        StoreFish,
+        CheckCollectionBook,
+        StartSlicing,
+        SliceFish
+    }
+
+    private readonly struct StepView
+    {
+        public StepView(string title, string body, Sprite sprite = null, bool flashImage = false)
+        {
+            Title = title;
+            Body = body;
+            Sprite = sprite;
+            FlashImage = flashImage;
+        }
+
+        public string Title { get; }
+        public string Body { get; }
+        public Sprite Sprite { get; }
+        public bool FlashImage { get; }
+    }
+
     private static TutorialManager activeTutorial;
 
-    private const int WelcomeStep = 0;
-    private const int ChooseWeaponStep = 1;
-    private const int CastBaitStep = 2;
-    private const int HookFishStep = 3;
-    private const int ReelFishStep = 4;
-    private const int StoreFishStep = 5;
-    private const int FaceCoolerStep = 6;
-    private const int StartSlicingStep = 7;
-    private const int SliceFishStep = 8;
+    [SerializeField] private bool showTutorial = true;
 
     [Header("UI References")]
     [SerializeField] private GameObject tutorialPanel;
@@ -26,11 +49,14 @@ public class TutorialManager : MonoBehaviour
 
     [Header("Game References")]
     [SerializeField] private Bait bait;
-    [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable rod;
-    [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable katana;
-    [SerializeField] private Transform tutorialCanvasRoot;
+    [SerializeField] private XRGrabInteractable rod;
+    [SerializeField] private XRGrabInteractable katana;
     [SerializeField] private FishSpawner fishSpawner;
-    [SerializeField] private Transform slicingFocusTarget;
+
+    [Header("Tutorial Glow")]
+    [SerializeField] private TutorialGlowTarget rodGlow;
+    [SerializeField] private TutorialGlowTarget katanaGlow;
+    [SerializeField] private TutorialGlowTarget coolerGlow;
 
     [Header("Step Sprites")]
     [SerializeField] private Sprite grabRodSprite;
@@ -41,93 +67,84 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private Sprite slicingTriggerSprite;
     [SerializeField] private Sprite controllerNoHighlightSprite;
 
-    [Header("Input Controls")]
-    private InputAction continueAction;
-    private InputAction goBackAction;
-
     [Header("Settings")]
     [SerializeField] private float fadeDuration = 0.4f;
     [SerializeField] private float successLingerDuration = 1.8f;
     [SerializeField] private float welcomeDuration = 2.5f;
+    [SerializeField] private float collectionBookLingerDuration = 20f;
     [SerializeField] private float autoAdvanceDelay = 0.35f;
     [SerializeField] private float reelCompleteDistance = 1.25f;
-    [SerializeField] private float facingCoolerDotThreshold = 0.7f;
 
-    private int currentStep = -1;
-    private bool stepComplete;
-    private bool tutorialFinished;
-    private int savedRodStep = CastBaitStep;
-    private int savedKatanaStep = FaceCoolerStep;
+    private Step currentStep = Step.Hidden;
+    private Step savedRodStep = Step.CastBait;
+    private Step savedKatanaStep = Step.StartSlicing;
+
     private CanvasGroup canvasGroup;
     private RodLogic rodLogic;
+    private InputAction goBackAction;
     private Coroutine imageFlashCoroutine;
     private Coroutine textTransitionCoroutine;
     private Coroutine delayedAdvanceCoroutine;
+    private Coroutine collectionBookLingerCoroutine;
+
+    private bool tutorialFinished;
+    private bool stepComplete;
     private bool fishDroppedInCooler;
     private bool slicingStarted;
     private bool fishSliced;
+    private bool fishingComplete;
+    private bool katanaComplete;
 
     private void Awake()
     {
-        activeTutorial = this;
-
-        continueAction = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/primaryButton");
-        goBackAction = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/secondaryButton");
-
         if (tutorialPanel == null)
         {
-            Debug.LogError("[Tutorial] tutorialPanel is not assigned!");
+            Debug.LogError("[Tutorial] tutorialPanel is not assigned!", this);
+            enabled = false;
             return;
         }
 
+        tutorialPanel.SetActive(showTutorial);
+        if (!showTutorial)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        activeTutorial = this;
         canvasGroup = tutorialPanel.GetComponent<CanvasGroup>() ?? tutorialPanel.AddComponent<CanvasGroup>();
         canvasGroup.alpha = 0f;
 
-        if (fishSpawner == null)
-        {
-            fishSpawner = FindAnyObjectByType<FishSpawner>();
-        }
+        fishSpawner ??= FindAnyObjectByType<FishSpawner>();
+        rodLogic = rod != null ? rod.GetComponent<RodLogic>() : null;
+        goBackAction = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/secondaryButton");
 
-        if (slicingFocusTarget == null && fishSpawner != null)
-        {
-            slicingFocusTarget = fishSpawner.transform;
-        }
-
-        if (rod != null)
-        {
-            rodLogic = rod.GetComponent<RodLogic>();
-        }
-
-        if (titleText == null) Debug.LogError("[Tutorial] titleText is not assigned!");
-        if (bodyText == null) Debug.LogError("[Tutorial] bodyText is not assigned!");
-        if (stepImage == null) Debug.LogWarning("[Tutorial] stepImage is not assigned - images will not show.");
-        if (bait == null) Debug.LogWarning("[Tutorial] bait is not assigned - fishing steps will never complete.");
-        if (rod == null) Debug.LogWarning("[Tutorial] rod is not assigned - rod tutorial will never start.");
-        if (katana == null) Debug.LogWarning("[Tutorial] katana is not assigned - slicing tutorial will never start.");
+        if (titleText == null) Debug.LogError("[Tutorial] titleText is not assigned!", this);
+        if (bodyText == null) Debug.LogError("[Tutorial] bodyText is not assigned!", this);
+        if (stepImage == null) Debug.LogWarning("[Tutorial] stepImage is not assigned - images will not show.", this);
+        if (bait == null) Debug.LogWarning("[Tutorial] bait is not assigned - fishing steps will never complete.", this);
+        if (rod == null) Debug.LogWarning("[Tutorial] rod is not assigned - rod tutorial will never start.", this);
+        if (katana == null) Debug.LogWarning("[Tutorial] katana is not assigned - slicing tutorial will never start.", this);
     }
 
     private void OnEnable()
     {
-        continueAction?.Enable();
-        continueAction.performed += OnContinuePerformed;
-
         goBackAction?.Enable();
-        goBackAction.performed += OnGoBackPerformed;
+        if (goBackAction != null)
+        {
+            goBackAction.performed += OnGoBackPerformed;
+        }
     }
 
     private void OnDisable()
     {
-        if (continueAction != null)
+        if (goBackAction == null)
         {
-            continueAction.performed -= OnContinuePerformed;
-            continueAction.Disable();
+            return;
         }
 
-        if (goBackAction != null)
-        {
-            goBackAction.performed -= OnGoBackPerformed;
-            goBackAction.Disable();
-        }
+        goBackAction.performed -= OnGoBackPerformed;
+        goBackAction.Disable();
     }
 
     private void OnDestroy()
@@ -140,22 +157,15 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator Start()
     {
-        if (rod != null)
-        {
-            rod.selectEntered.AddListener(_ => OnRodGrabbed());
-            rod.selectExited.AddListener(_ => OnWeaponDropped());
-        }
-
-        if (katana != null)
-        {
-            katana.selectEntered.AddListener(_ => OnKatanaGrabbed());
-            katana.selectExited.AddListener(_ => OnWeaponDropped());
-        }
+        rod?.selectEntered.AddListener(_ => OnRodGrabbed());
+        rod?.selectExited.AddListener(_ => OnWeaponDropped());
+        katana?.selectEntered.AddListener(_ => OnKatanaGrabbed());
+        katana?.selectExited.AddListener(_ => OnWeaponDropped());
 
         yield return null;
 
-        AdvanceTo(WelcomeStep);
-        ScheduleAdvance(ChooseWeaponStep, welcomeDuration);
+        AdvanceTo(Step.Welcome);
+        ScheduleAdvance(Step.ChooseWeapon, welcomeDuration);
     }
 
     private void Update()
@@ -167,163 +177,128 @@ public class TutorialManager : MonoBehaviour
 
         switch (currentStep)
         {
-            case CastBaitStep:
-                if (bait != null && bait.IsInWater && !bait.Hooked)
-                {
-                    CompleteAndAdvance(HookFishStep);
-                }
+            case Step.CastBait when bait != null && bait.IsInWater && !bait.Hooked:
+                CompleteAndAdvance(Step.HookFish);
                 break;
-
-            case HookFishStep:
-                if (bait != null && bait.FishWasCaughtInMinigame)
-                {
-                    CompleteWithSuccessMessage();
-                }
+            case Step.HookFish when bait != null && bait.FishWasCaughtInMinigame:
+                CompleteWithSuccessMessage();
                 break;
-
-            case ReelFishStep:
-                if (IsFishReeledCloseEnough())
-                {
-                    CompleteAndAdvance(StoreFishStep);
-                }
+            case Step.ReelFish when IsFishReeledCloseEnough():
+                CompleteAndAdvance(Step.StoreFish);
                 break;
-
-            case StoreFishStep:
-                if (fishDroppedInCooler)
-                {
-                    CompleteAndFinish();
-                }
+            case Step.StoreFish when fishDroppedInCooler:
+                CompleteAndAdvance(Step.CheckCollectionBook);
                 break;
-
-            case FaceCoolerStep:
-                if (IsFacingSlicingTarget())
-                {
-                    CompleteAndAdvance(StartSlicingStep);
-                }
+            case Step.StartSlicing when slicingStarted || (fishSpawner != null && fishSpawner.IsRunning):
+                CompleteAndAdvance(Step.SliceFish);
                 break;
-
-            case StartSlicingStep:
-                if (slicingStarted || (fishSpawner != null && fishSpawner.IsRunning))
-                {
-                    CompleteAndAdvance(SliceFishStep);
-                }
+            case Step.SliceFish when fishSliced:
+                CompleteKatanaBranch();
                 break;
-
-            case SliceFishStep:
-                if (fishSliced)
-                {
-                    CompleteAndFinish();
-                }
-                break;
-        }
-    }
-
-    private void OnContinuePerformed(InputAction.CallbackContext context)
-    {
-        if (tutorialFinished || currentStep != ChooseWeaponStep)
-        {
-            return;
         }
     }
 
     private void OnGoBackPerformed(InputAction.CallbackContext context)
     {
-        if (tutorialFinished)
+        if (CanRouteAwayFromCurrentStep())
         {
-            return;
-        }
-
-        if (currentStep >= CastBaitStep && currentStep <= StoreFishStep)
-        {
-            savedRodStep = currentStep;
-            AdvanceTo(ChooseWeaponStep);
-        }
-        else if (currentStep >= FaceCoolerStep && currentStep <= SliceFishStep)
-        {
-            savedKatanaStep = currentStep;
-            AdvanceTo(ChooseWeaponStep);
+            SaveCurrentBranchProgress();
+            AdvanceTo(Step.ChooseWeapon);
         }
     }
 
     private void OnRodGrabbed()
     {
-        if (tutorialFinished || currentStep != ChooseWeaponStep)
+        if (!tutorialFinished && currentStep == Step.ChooseWeapon && !fishingComplete)
         {
-            return;
+            AdvanceTo(savedRodStep);
         }
-
-        AdvanceTo(savedRodStep);
     }
 
     private void OnKatanaGrabbed()
     {
-        if (tutorialFinished || currentStep != ChooseWeaponStep)
+        if (!tutorialFinished && currentStep == Step.ChooseWeapon && !katanaComplete)
         {
-            return;
+            AdvanceTo(savedKatanaStep);
         }
-
-        AdvanceTo(savedKatanaStep);
     }
 
     private void OnWeaponDropped()
     {
-        if (tutorialFinished)
+        if (!CanRouteAwayFromCurrentStep())
         {
             return;
         }
 
-        if (currentStep >= CastBaitStep && currentStep <= StoreFishStep)
+        SaveCurrentBranchProgress();
+        AdvanceTo(Step.ChooseWeapon);
+    }
+
+    public void OnFishDroppedInCooler() => fishDroppedInCooler = true;
+    public void OnSlicingStarted() => slicingStarted = true;
+    public void OnFishSliced() => fishSliced = true;
+
+    public void OnCollectionBookOpened() { }
+
+    public static void NotifyFishDroppedInCooler() => activeTutorial?.OnFishDroppedInCooler();
+    public static void NotifySlicingStarted() => activeTutorial?.OnSlicingStarted();
+    public static void NotifyFishSliced() => activeTutorial?.OnFishSliced();
+    public static void NotifyCollectionBookOpened() => activeTutorial?.OnCollectionBookOpened();
+
+    private bool CanRouteAwayFromCurrentStep()
+    {
+        return !tutorialFinished &&
+            currentStep != Step.CheckCollectionBook &&
+            !(stepComplete && (fishingComplete || katanaComplete));
+    }
+
+    private void SaveCurrentBranchProgress()
+    {
+        if (IsFishingStep(currentStep))
         {
             savedRodStep = currentStep;
-            AdvanceTo(ChooseWeaponStep);
         }
-        else if (currentStep >= FaceCoolerStep && currentStep <= SliceFishStep)
+        else if (IsKatanaStep(currentStep))
         {
             savedKatanaStep = currentStep;
-            AdvanceTo(ChooseWeaponStep);
         }
     }
 
-    public void OnFishDroppedInCooler()
+    private static bool IsFishingStep(Step step)
     {
-        fishDroppedInCooler = true;
+        return step >= Step.CastBait && step <= Step.CheckCollectionBook;
     }
 
-    public void OnSlicingStarted()
+    private static bool IsKatanaStep(Step step)
     {
-        slicingStarted = true;
+        return step >= Step.StartSlicing && step <= Step.SliceFish;
     }
 
-    public void OnFishSliced()
-    {
-        fishSliced = true;
-    }
-
-    public static void NotifyFishDroppedInCooler()
-    {
-        activeTutorial?.OnFishDroppedInCooler();
-    }
-
-    public static void NotifySlicingStarted()
-    {
-        activeTutorial?.OnSlicingStarted();
-    }
-
-    public static void NotifyFishSliced()
-    {
-        activeTutorial?.OnFishSliced();
-    }
-
-    private void CompleteAndAdvance(int nextStep, float delay = -1f)
+    private void CompleteAndAdvance(Step nextStep, float delay = -1f)
     {
         CompleteCurrentStep();
         ScheduleAdvance(nextStep, delay >= 0f ? delay : autoAdvanceDelay);
     }
 
-    private void CompleteAndFinish(float delay = -1f)
+    private void CompleteFishingBranch(float delay = -1f)
     {
+        fishingComplete = true;
+        savedRodStep = Step.CheckCollectionBook;
         CompleteCurrentStep();
-        ScheduleAdvance(-1, delay >= 0f ? delay : autoAdvanceDelay);
+        ScheduleAdvance(GetStepAfterBranchComplete(), delay >= 0f ? delay : autoAdvanceDelay);
+    }
+
+    private void CompleteKatanaBranch(float delay = -1f)
+    {
+        katanaComplete = true;
+        savedKatanaStep = Step.SliceFish;
+        CompleteCurrentStep();
+        ScheduleAdvance(GetStepAfterBranchComplete(), delay >= 0f ? delay : autoAdvanceDelay);
+    }
+
+    private Step GetStepAfterBranchComplete()
+    {
+        return fishingComplete && katanaComplete ? Step.Hidden : Step.ChooseWeapon;
     }
 
     private void CompleteWithSuccessMessage()
@@ -340,15 +315,10 @@ public class TutorialManager : MonoBehaviour
 
     private void CompleteCurrentStep()
     {
-        if (stepComplete)
-        {
-            return;
-        }
-
         stepComplete = true;
     }
 
-    private void ScheduleAdvance(int nextStep, float delay)
+    private void ScheduleAdvance(Step nextStep, float delay)
     {
         if (delayedAdvanceCoroutine != null)
         {
@@ -358,7 +328,7 @@ public class TutorialManager : MonoBehaviour
         delayedAdvanceCoroutine = StartCoroutine(AdvanceAfterDelay(nextStep, Mathf.Max(0f, delay)));
     }
 
-    private IEnumerator AdvanceAfterDelay(int nextStep, float delay)
+    private IEnumerator AdvanceAfterDelay(Step nextStep, float delay)
     {
         if (delay > 0f)
         {
@@ -372,7 +342,7 @@ public class TutorialManager : MonoBehaviour
             yield break;
         }
 
-        if (nextStep < 0)
+        if (nextStep == Step.Hidden)
         {
             FinishTutorial();
         }
@@ -384,140 +354,176 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator ShowSuccessAndAdvance()
     {
-        yield return TransitionText("Fish are biting!", "Great catch! Now reel it in.\nHold the B button on the right controller to reel.", false);
+        yield return TransitionText(
+            "A Fine Catch!",
+            "The line draws tight. Ready your free hand.",
+            skipFadeOut: false);
         yield return new WaitForSeconds(successLingerDuration);
 
         delayedAdvanceCoroutine = null;
-
-        if (!tutorialFinished && currentStep == HookFishStep)
+        if (!tutorialFinished && currentStep == Step.HookFish)
         {
-            AdvanceTo(ReelFishStep);
+            AdvanceTo(Step.ReelFish);
         }
     }
 
-    private void AdvanceTo(int step)
+    private void AdvanceTo(Step step)
     {
-        if (tutorialFinished && step >= 0)
+        if (tutorialFinished && step != Step.Hidden)
         {
             return;
         }
 
         StopPendingTransitions();
-
         currentStep = step;
         stepComplete = false;
+        SetGlowForStep(step);
+        StopImageFlash();
 
-        if (imageFlashCoroutine != null)
+        StepView view = GetStepView(step);
+        if (view.Title == null)
         {
-            StopCoroutine(imageFlashCoroutine);
-            imageFlashCoroutine = null;
+            FinishTutorial();
+            return;
         }
 
-        string title;
-        string body;
-        Sprite imageForStep;
-        bool flashImage;
+        ApplyStepImage(view.Sprite, view.FlashImage);
+        textTransitionCoroutine = StartCoroutine(TransitionText(view.Title, view.Body, step == Step.Welcome));
 
-        switch (step)
+        if (step == Step.CheckCollectionBook)
         {
-            case WelcomeStep:
-                title = "Welcome to RealDeal!";
-                body = "Grab the rod or the katana to begin.";
-                imageForStep = null;
-                flashImage = false;
-                break;
+            collectionBookLingerCoroutine = StartCoroutine(CompleteFishingAfterCollectionBookDelay());
+        }
+    }
 
-            case ChooseWeaponStep:
-                title = "Choose Your Weapon";
-                body = "Pick up the fishing rod or the katana. The tutorial will continue from where you left off.";
-                imageForStep = grabRodSprite;
-                flashImage = true;
-                break;
+    private IEnumerator CompleteFishingAfterCollectionBookDelay()
+    {
+        yield return new WaitForSeconds(Mathf.Max(0f, collectionBookLingerDuration));
+        collectionBookLingerCoroutine = null;
 
-            case CastBaitStep:
-                title = "Cast the Bait";
-                body = "Press the trigger button and swing the rod forward to launch the bobber into the water.";
-                imageForStep = castSprite;
-                flashImage = true;
-                break;
+        if (!tutorialFinished && !fishingComplete && currentStep == Step.CheckCollectionBook)
+        {
+            CompleteFishingBranch(delay: 0f);
+        }
+    }
 
-            case HookFishStep:
-                title = "Fish are biting!";
-                body = "Keep the bobber inside the moving circle. Use the right thumbstick to steer.";
-                imageForStep = minigameSprite;
-                flashImage = true;
-                break;
+    private StepView GetStepView(Step step)
+    {
+        return step switch
+        {
+            Step.Welcome => new StepView(
+                "Welcome",
+                "Grab the fishing rod or the katana to begin."),
+            Step.ChooseWeapon => GetChooseWeaponView(),
+            Step.CastBait => new StepView(
+                "Cast the Line",
+                "Swing the rod, then press trigger to release the line.",
+                castSprite,
+                flashImage: true),
+            Step.HookFish => new StepView(
+                "Keep It Inside",
+                "Use the right thumbstick to keep the bobber inside the circle.",
+                minigameSprite,
+                flashImage: true),
+            Step.ReelFish => new StepView(
+                "Grab the Fish",
+                "The fish will reel in automatically. Grab it with your other hand.",
+                reelSprite,
+                flashImage: true),
+            Step.StoreFish => new StepView(
+                "Store the Fish",
+                "Throw the fish into the cooler, or walk it there with the left thumbstick."),
+            Step.CheckCollectionBook => new StepView(
+                "Check the Collection",
+                "Open the collection book on your watch."),
+            Step.StartSlicing => new StepView(
+                "Start Slicing",
+                "Grab the katana, then press trigger while holding it.",
+                slicingTriggerSprite != null ? slicingTriggerSprite : castSprite,
+                flashImage: true),
+            Step.SliceFish => new StepView(
+                "Slice the Fish",
+                "Slice as many times as you can before the buildup ends.",
+                sliceSprite),
+            _ => default
+        };
+    }
 
-            case ReelFishStep:
-                title = "Reel it in!";
-                body = "Hold the B button on the right controller to reel in the fish.";
-                imageForStep = reelSprite;
-                flashImage = true;
-                break;
-
-            case StoreFishStep:
-                title = "Store the Fish";
-                body = "Drop the fish into the cooler by grabbing it with your hand or pressing A.";
-                imageForStep = null;
-                flashImage = false;
-                break;
-
-            case FaceCoolerStep:
-                title = "Slicing Game";
-                body = "Face the cooler to begin the slicing tutorial.";
-                imageForStep = sliceSprite;
-                flashImage = false;
-                break;
-
-            case StartSlicingStep:
-                title = "Start Slicing";
-                body = "Press the trigger with the katana to launch fish from the cooler.";
-                imageForStep = slicingTriggerSprite != null ? slicingTriggerSprite : castSprite;
-                flashImage = true;
-                break;
-
-            case SliceFishStep:
-                title = "Slice the Fish";
-                body = "Swing through the airborne fish with the katana.";
-                imageForStep = sliceSprite;
-                flashImage = false;
-                break;
-
-            default:
-                FinishTutorial();
-                return;
+    private StepView GetChooseWeaponView()
+    {
+        if (fishingComplete)
+        {
+            return new StepView(
+                "Pick Up the Katana",
+                "Fishing is done. Grab the katana to learn slicing.",
+                grabRodSprite,
+                flashImage: true);
         }
 
-        if (stepImage != null)
+        if (katanaComplete)
         {
-            stepImage.enabled = imageForStep != null;
-            if (imageForStep != null)
-            {
-                if (flashImage)
-                {
-                    imageFlashCoroutine = StartCoroutine(FlashStepImage(imageForStep));
-                }
-                else
-                {
-                    stepImage.sprite = imageForStep;
-                }
-            }
+            return new StepView(
+                "Catch a Fish",
+                "Slicing is done. Pick up the fishing rod to catch a fish.",
+                grabRodSprite,
+                flashImage: true);
         }
 
-        textTransitionCoroutine = StartCoroutine(TransitionText(title, body, step == WelcomeStep));
+        return new StepView(
+            "Choose Your Tool",
+            "Pick up the fishing rod or the katana.",
+            grabRodSprite,
+            flashImage: true);
+    }
+
+    private void ApplyStepImage(Sprite sprite, bool flashImage)
+    {
+        if (stepImage == null)
+        {
+            return;
+        }
+
+        stepImage.enabled = sprite != null;
+        if (sprite == null)
+        {
+            return;
+        }
+
+        if (flashImage)
+        {
+            imageFlashCoroutine = StartCoroutine(FlashStepImage(sprite));
+        }
+        else
+        {
+            stepImage.sprite = sprite;
+        }
+    }
+
+    private void SetGlowForStep(Step step)
+    {
+        rodGlow?.SetGlow(step == Step.ChooseWeapon && !fishingComplete);
+        katanaGlow?.SetGlow(step == Step.ChooseWeapon && !katanaComplete);
+        coolerGlow?.SetGlow(step == Step.StoreFish || step == Step.StartSlicing);
     }
 
     private void FinishTutorial()
     {
         StopPendingTransitions();
+        SetGlowForStep(Step.Hidden);
         tutorialFinished = true;
-        currentStep = -1;
+        currentStep = Step.Hidden;
         stepComplete = true;
         textTransitionCoroutine = StartCoroutine(FadeOut());
     }
 
     private void StopPendingTransitions()
     {
+        if (collectionBookLingerCoroutine != null)
+        {
+            StopCoroutine(collectionBookLingerCoroutine);
+            collectionBookLingerCoroutine = null;
+        }
+
         if (delayedAdvanceCoroutine != null)
         {
             StopCoroutine(delayedAdvanceCoroutine);
@@ -531,6 +537,17 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
+    private void StopImageFlash()
+    {
+        if (imageFlashCoroutine == null)
+        {
+            return;
+        }
+
+        StopCoroutine(imageFlashCoroutine);
+        imageFlashCoroutine = null;
+    }
+
     private bool IsFishReeledCloseEnough()
     {
         if (bait == null || !bait.HasCaughtFishAttached || bait.HookMinigameActive)
@@ -538,39 +555,8 @@ public class TutorialManager : MonoBehaviour
             return false;
         }
 
-        if (rodLogic == null)
-        {
-            return bait.FishWasCaughtInMinigame;
-        }
-
-        return Vector3.Distance(bait.transform.position, rodLogic.RodTipPosition) <= reelCompleteDistance;
-    }
-
-    private bool IsFacingSlicingTarget()
-    {
-        Transform viewer = Camera.main != null ? Camera.main.transform : tutorialCanvasRoot;
-        Transform target = slicingFocusTarget != null ? slicingFocusTarget : fishSpawner != null ? fishSpawner.transform : null;
-
-        if (viewer == null || target == null)
-        {
-            return false;
-        }
-
-        Vector3 toTarget = target.position - viewer.position;
-        toTarget.y = 0f;
-        if (toTarget.sqrMagnitude < 0.001f)
-        {
-            return true;
-        }
-
-        Vector3 viewerForward = viewer.forward;
-        viewerForward.y = 0f;
-        if (viewerForward.sqrMagnitude < 0.001f)
-        {
-            return false;
-        }
-
-        return Vector3.Dot(viewerForward.normalized, toTarget.normalized) >= facingCoolerDotThreshold;
+        return rodLogic == null ||
+            Vector3.Distance(bait.transform.position, rodLogic.RodTipPosition) <= reelCompleteDistance;
     }
 
     private IEnumerator TransitionText(string title, string body, bool skipFadeOut)
@@ -608,36 +594,32 @@ public class TutorialManager : MonoBehaviour
         canvasGroup.alpha = 0f;
         titleText.text = title;
         bodyText.text = body;
-        yield return FadeIn();
+        yield return Fade(0f, 1f);
     }
 
     private IEnumerator SetText(string title, string body)
     {
-        yield return FadeOut();
+        yield return Fade(1f, 0f);
         titleText.text = title;
         bodyText.text = body;
-        yield return FadeIn();
+        yield return Fade(0f, 1f);
     }
 
-    private IEnumerator FadeIn()
+    private IEnumerator Fade(float from, float to)
     {
-        float t = 0f;
-        while (t < 1f)
+        float elapsed = 0f;
+        while (elapsed < fadeDuration)
         {
-            t += Time.deltaTime / fadeDuration;
-            canvasGroup.alpha = Mathf.Clamp01(t);
+            elapsed += Time.deltaTime;
+            canvasGroup.alpha = Mathf.Lerp(from, to, Mathf.Clamp01(elapsed / fadeDuration));
             yield return null;
         }
+
+        canvasGroup.alpha = to;
     }
 
     private IEnumerator FadeOut()
     {
-        float t = 1f;
-        while (t > 0f)
-        {
-            t -= Time.deltaTime / fadeDuration;
-            canvasGroup.alpha = Mathf.Clamp01(t);
-            yield return null;
-        }
+        yield return Fade(1f, 0f);
     }
 }

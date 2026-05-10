@@ -1,0 +1,15 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Game/UI/UIElements/styles/ExampleButton.uss?fileID=7433441132597879392&amp;guid=2e00c3d42cc10dc41b66507748c011f0&amp;type=3#ExampleButton"/>
+    <ui:VisualElement name="watch-generic-app-screen" class="watch-screen generic-app-screen">
+        <ui:VisualElement class="app-page-header">
+            <ui:Button name="watch-app-back-button" text="&lt;" tooltip="Back to home" class="app-back-button"/>
+            <ui:VisualElement class="app-page-title-block">
+                <ui:Label name="watch-generic-app-title" text="App Name" class="app-page-title" style="-unity-text-align: upper-left;"/>
+                <ui:Label name="watch-generic-app-subtitle" text="App subtitle" class="app-page-subtitle" style="-unity-text-align: lower-left;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="generic-app-body">
+            <ui:Label name="watch-generic-app-action" text="Add this app&apos;s UI here." class="generic-app-message"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

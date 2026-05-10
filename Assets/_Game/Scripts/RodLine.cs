@@ -45,6 +45,7 @@ public class RodLine : MonoBehaviour
 
     private LineParticle[] particles;
     public Vector3 secondLastPos;
+    public Vector3 lastPos;
 
     void Start()
     {
@@ -62,31 +63,22 @@ public class RodLine : MonoBehaviour
         previousEndpointPosition = GetBobberAnchorPosition();
     }
 
-    void FixedUpdate()
+    public void DoFixedUpdate(float dt)
     {
-        if (fishingRod == null || rodTip == null || bobber == null)
-        {
-            return;
-        }
-
+        if (fishingRod == null || rodTip == null || bobber == null) return;
         if (segmentCount != lastSegmentCount)
         {
             lastSegmentCount = Mathf.Max(2, segmentCount);
             InitializeSegments();
         }
-
         fishingRod.SyncReleasedLineLengthToDistance();
-        SimulateRope(Time.fixedDeltaTime);
-        ApplyBobberFromRope(Time.fixedDeltaTime);
+        SimulateRope(dt);
+        ApplyBobberFromRope(dt);
     }
 
-    void LateUpdate()
+    public void DoLateUpdate()
     {
-        if (fishingRod == null || rodTip == null || bobber == null || particles == null)
-        {
-            return;
-        }
-
+        if (fishingRod == null || rodTip == null || bobber == null || particles == null) { return; }
         UpdateRopeColor();
         UpdateLineRenderer();
     }
@@ -182,7 +174,7 @@ public class RodLine : MonoBehaviour
                 particles[last].OldPos = bobberAnchorPos - bobber.linearVelocity * dt;
             }
 
-            if (fishingRod.IsBobberInWater && !lineIsTaut)
+            if (fishingRod.IsBobberInWater && !lineIsTaut && !fishingRod.InCaughtLaunchGrace)
             {
                 Vector3 endPos = particles[last].Pos;
                 float offsetY = GetBobberAnchorYOffsetFromBody();
@@ -194,13 +186,23 @@ public class RodLine : MonoBehaviour
         }
 
         previousRodTipPosition = rodTip.position;
-        secondLastPos = particles[particles.Count()-2].Pos;
+        secondLastPos = particles[particles.Count()-4].Pos;
+        lastPos = particles[particles.Count()-1].Pos;
     }
 
     void ApplyBobberFromRope(float dt)
     {
         int last = particles.Length - 1;
         Vector3 bobberAnchorPos = GetBobberAnchorPosition();
+
+        if (fishingRod.InCaughtLaunchGrace)
+        {
+            particles[last].Pos = bobberAnchorPos;
+            particles[last].OldPos = bobberAnchorPos - bobber.linearVelocity * dt;
+            previousEndpointPosition = bobberAnchorPos;
+            return;
+        }
+
         bool lineIsTaut = Vector3.Distance(rodTip.position, bobberAnchorPos) >= fishingRod.LineLength - tautThreshold;
 
         if (!lineIsTaut)
@@ -223,7 +225,7 @@ public class RodLine : MonoBehaviour
             bobber.linearVelocity -= ropeDir * outward * tautVelocityDamping;
         }
 
-        if (fishingRod.IsBobberInWater)
+        if (fishingRod.IsBobberInWater && !fishingRod.InCaughtLaunchGrace)
         {
             Vector3 pos = bobber.position;
             pos.y = fishingRod.WaterSurfaceY - GetBobberAnchorYOffsetFromBody();

@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class CollectionBook : MonoBehaviour {
 
@@ -15,6 +13,7 @@ public class CollectionBook : MonoBehaviour {
         public float sizeAverage;
         public float biggestCaught = 0;
         public string lore;
+        public bool hasBeenViewedInCollectionBook = false;
 
         public SingleEntry() {} 
 
@@ -27,10 +26,40 @@ public class CollectionBook : MonoBehaviour {
 
     }
 
+    public readonly struct EntrySnapshot {
+        public EntrySnapshot(
+            string name,
+            int totalNumberReeledIn,
+            int rarity,
+            float sizeAverage,
+            float biggestCaught,
+            string lore,
+            bool hasBeenViewedInCollectionBook
+        ) {
+            Name = name;
+            TotalNumberReeledIn = totalNumberReeledIn;
+            Rarity = rarity;
+            SizeAverage = sizeAverage;
+            BiggestCaught = biggestCaught;
+            Lore = lore;
+            HasBeenViewedInCollectionBook = hasBeenViewedInCollectionBook;
+        }
+
+        public string Name { get; }
+        public int TotalNumberReeledIn { get; }
+        public int Rarity { get; }
+        public float SizeAverage { get; }
+        public float BiggestCaught { get; }
+        public string Lore { get; }
+        public bool HasBeenViewedInCollectionBook { get; }
+        public bool IsCaught => TotalNumberReeledIn > 0;
+        public bool ShouldHighlightInCollectionBook => IsCaught && !HasBeenViewedInCollectionBook;
+    }
+
     // Wrapper class to read the JSON file
     [Serializable]
     private class Entries {
-        public List<SingleEntry> fishList;
+        public List<SingleEntry> fishList = new();
     }
     
     public static CollectionBook book;
@@ -56,6 +85,7 @@ public class CollectionBook : MonoBehaviour {
         // Populate a dictionary for the data for easy lookup
         foreach (var entry in entries.fishList)
         {
+            entry.hasBeenViewedInCollectionBook = false;
             lookup[entry.name] = entry;
         }
     }
@@ -65,7 +95,7 @@ public class CollectionBook : MonoBehaviour {
     }
 
     // The following method should be called by the fish class when caught
-    public void UpdateEntry(string name, Vector3 size) { // IMPLEMENT LATER FOR THE FISH, int size) {
+    public void UpdateEntry(string name, float lengthMultiplier = 1f) {
         if (!lookup.ContainsKey(name))
         {
             Debug.LogWarning($"The fish {name} could not be found in the database. \n Check Resources/fishdata for info on registered fishes");
@@ -81,9 +111,9 @@ public class CollectionBook : MonoBehaviour {
         // Update the entry
         lookup[name].totalNumberReeledIn++;
 
-        float largestSizeDim = Mathf.Max(size.x, Mathf.Max(size.y, size.z));
-        if (largestSizeDim > lookup[name].biggestCaught) {
-            lookup[name].biggestCaught = largestSizeDim;
+        float caughtLength = GetCaughtLength(lookup[name], lengthMultiplier);
+        if (caughtLength > lookup[name].biggestCaught) {
+            lookup[name].biggestCaught = caughtLength;
         }
     }
 
@@ -96,5 +126,80 @@ public class CollectionBook : MonoBehaviour {
         }
 
         return $"{lookup[name].name}: {lookup[name].totalNumberReeledIn}";
+    }
+
+    public IReadOnlyList<EntrySnapshot> GetEntries()
+    {
+        List<EntrySnapshot> snapshots = new();
+
+        if (entries?.fishList == null)
+        {
+            return snapshots;
+        }
+
+        foreach (var entry in entries.fishList)
+        {
+            snapshots.Add(CreateSnapshot(entry));
+        }
+
+        return snapshots;
+    }
+
+    public bool TryGetEntry(string name, out EntrySnapshot entry)
+    {
+        if (!lookup.TryGetValue(name, out var storedEntry))
+        {
+            entry = default;
+            return false;
+        }
+
+        entry = CreateSnapshot(storedEntry);
+        return true;
+    }
+
+    public bool MarkEntryViewedInCollectionBook(string name)
+    {
+        if (!lookup.TryGetValue(name, out var storedEntry))
+        {
+            Debug.LogWarning($"The fish {name} could not be found in the database. \n Check Resources/fishdata for info on registered fishes");
+            return false;
+        }
+
+        if (storedEntry.hasBeenViewedInCollectionBook)
+        {
+            return false;
+        }
+
+        storedEntry.hasBeenViewedInCollectionBook = true;
+        return true;
+    }
+
+    private EntrySnapshot CreateSnapshot(SingleEntry entry)
+    {
+        return new EntrySnapshot(
+            entry?.name ?? string.Empty,
+            entry?.totalNumberReeledIn ?? 0,
+            entry?.rarity ?? 0,
+            entry?.sizeAverage ?? 0f,
+            entry?.biggestCaught ?? 0f,
+            entry?.lore ?? string.Empty,
+            entry?.hasBeenViewedInCollectionBook ?? false
+        );
+    }
+
+    private static float GetCaughtLength(SingleEntry entry, float lengthMultiplier)
+    {
+        if (entry == null)
+        {
+            return 0f;
+        }
+
+        if (entry.sizeAverage <= 0f)
+        {
+            return Mathf.Max(0f, lengthMultiplier);
+        }
+
+        float lengthScale = lengthMultiplier > 0f ? lengthMultiplier : 1f;
+        return entry.sizeAverage * lengthScale;
     }
 }
