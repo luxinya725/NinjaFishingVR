@@ -638,6 +638,9 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4349326914520662969, guid: e1e2bb991373bb84480a900f81a3b5d8, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 1470003772}
     - targetCorrespondingSourceObject: {fileID: 1726064632066605561, guid: e1e2bb991373bb84480a900f81a3b5d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2072990333}
@@ -2803,6 +2806,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6057186472161513970, guid: b35c3df8dc7383c45914c55964efed7c, type: 3}
   m_PrefabInstance: {fileID: 1405424089}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1470003771
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 266489057}
+    m_Modifications:
+    - target: {fileID: 573161827484528085, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_Name
+      value: drone blue
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -500
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.000000021855694
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+--- !u!4 &1470003772 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 918618916815058799, guid: 323885c14529a9142b1f9dbaabda8e4a, type: 3}
+  m_PrefabInstance: {fileID: 1470003771}
+  m_PrefabAsset: {fileID: 0}
 --- !u!54 &1484808944 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 8448189500737546700, guid: 269dd27ef68b51d4b816960188efa2e3, type: 3}
@@ -2919,6 +2996,32 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6c98bdf24d98ae74398f90b44f3d13a7, type: 3}
+--- !u!1 &1516695381 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6801955918305024443, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+  m_PrefabInstance: {fileID: 1884079484}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1516695388
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516695381}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.8, y: 10.24, z: 0.01}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1548979283
 GameObject:
   m_ObjectHideFlags: 0
@@ -4101,6 +4204,154 @@ PrefabInstance:
       value: 50000
       objectReference: {fileID: 0}
     - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].id
+      value: sushi-recipes
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].id
+      value: equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].id
+      value: credits
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].id
+      value: browser
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].kind
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].kind
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].kind
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].kind
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].title
+      value: Sushi Recipes
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].title
+      value: Equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].title
+      value: Credits
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].title
+      value: Browser
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].iconText
+      value: SR
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].subtitle
+      value: Kitchen log
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].iconText
+      value: EQ
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].subtitle
+      value: Upgrade equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].iconText
+      value: CR
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].subtitle
+      value: Crew
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].iconText
+      value: WB
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].subtitle
+      value: Bookmarks
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].iconClass
+      value: app-card-icon-sushi
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].iconClass
+      value: app-card-icon-equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].iconClass
+      value: app-card-icon-credits
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].iconClass
+      value: app-card-icon-browser
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].actionText
+      value: Open the kitchen log
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].actionText
+      value: Upgrade your equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].actionText
+      value: Open credits
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].actionText
+      value: Open bookmarks
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[1].screenAsset
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: 67eae83800a24353b80e04b80f0abc41, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].screenAsset
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: 36c917465aa7c4a8593904cd98de20df, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].screenAsset
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: ba1bf9c06ec5481aa9a5f019ef8dadb3, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].screenAsset
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: bab48d3c97564effa9c9cd495c6853ed, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: collectionFishCodexScreenAsset
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: 823818275c004bfda5a4c3cedce3c5f4, type: 3}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[2].screenRootName
+      value: watch-generic-app-screen
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[3].screenRootName
+      value: watch-credits-screen
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
+      propertyPath: apps.Array.data[4].screenRootName
+      value: watch-browser-screen
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
       propertyPath: buyableEquipment.Array.data[0].uiModel
       value: 
       objectReference: {fileID: 778278154}
@@ -4132,31 +4383,14 @@ PrefabInstance:
       propertyPath: buyableEquipment.Array.data[3].inGameModel
       value: 
       objectReference: {fileID: 3866951417267280808}
-    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
-      propertyPath: buyableEquipment.Array.data[0].minigameEnhancer
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
-      propertyPath: buyableEquipment.Array.data[1].minigameEnhancer
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
-      propertyPath: buyableEquipment.Array.data[2].minigameEnhancer
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7241562616490585490, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
-      propertyPath: buyableEquipment.Array.data[3].minigameEnhancer
-      value: 4
-      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8565884293656965266, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
-    - {fileID: 3709867991247734004, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6801955918305024443, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1884079486}
+      addedObject: {fileID: 1516695388}
   m_SourcePrefab: {fileID: 100100000, guid: bb091f5285bdc5a4ba1bfa8d1e61e3a0, type: 3}
 --- !u!1 &1884079485 stripped
 GameObject:
