@@ -49,11 +49,22 @@
 }
 
 .watch-time-label {
-    flex-grow: 1;
+    width: 168.96px;
     color: #ffffff;
     font-size: 48.64px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+}
+
+.watch-money-label {
+    flex-grow: 1;
+    min-width: 0;
+    margin-right: 25.6px;
+    color: #ffd76a;
+    font-size: 35.84px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+    white-space: nowrap;
 }
 
 .watch-home-header {
