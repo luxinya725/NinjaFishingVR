@@ -31,7 +31,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 542479028105248497}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.23905568, y: 0.6567529, z: -0.22961088, w: -0.67735285}
+  m_LocalRotation: {x: -0.23905402, y: 0.6567548, z: -0.22961402, w: -0.67735046}
   m_LocalPosition: {x: 438.517, y: 29.874043, z: 508.991}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
@@ -384,14 +384,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 542479028105248497}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0572cc8050e50448fb738d9c9b9e1ea8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialGlowTarget
   targetRenderers:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 2775421500854312350}
+  - {fileID: 656859072346447442}
   glowMaterial: {fileID: 2100000, guid: 1317307f165db477ca2bff7053cdfc12, type: 2}
   blink: 1
   blinkWaitSeconds: 2
@@ -793,6 +793,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8044675bd7d6f7941869215a5bece9b4, type: 3}
+--- !u!23 &656859072346447442 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3905036008520419425, guid: 8044675bd7d6f7941869215a5bece9b4, type: 3}
+  m_PrefabInstance: {fileID: 4552251194764678707}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2775421500854312350 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1848902957738544045, guid: 8044675bd7d6f7941869215a5bece9b4, type: 3}
+  m_PrefabInstance: {fileID: 4552251194764678707}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3360310971981976012 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1265196286494017535, guid: 8044675bd7d6f7941869215a5bece9b4, type: 3}
