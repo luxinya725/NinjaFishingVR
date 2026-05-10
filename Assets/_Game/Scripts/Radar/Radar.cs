@@ -11,11 +11,13 @@ public class RadarSystem : MonoBehaviour
     [SerializeField] private float radarSweepAngleOffset = 0f;
     [SerializeField] private Vector3 dotScale = Vector3.one;
 
-    private float rotationSpeed = 60f;
-    private float radarScale = 0.15f;
-    private float radarRange = 50f;
+    [SerializeField] private float rotationSpeed = 60f;
+    [SerializeField] private float radarScale = 0.15f;
+    [SerializeField] private float radarRange = 50f;
 
     [SerializeField] private float radarRadius = 120f;
+    [SerializeField] private float holdTime = 1f;
+    [SerializeField] private float fadeTime = 0.5f;
 
     private float lastSweepAngle;
 
@@ -118,17 +120,23 @@ public class RadarSystem : MonoBehaviour
 
                 dot.transform.SetAsLastSibling();
 
-                dot.transform.localScale = Vector3.one * 0.1f;
-                
-                RectTransform rect = dot.GetComponent<RectTransform>();
-                if (rect != null)
-                {
-                    rect.localScale = Vector3.one;
-                    rect.sizeDelta = new Vector2(6f, 6f); // smaller dot
-                }
+                dot.transform.localScale = dotScale;
 
-                // radar UI position
-                Vector2 radarPos = new Vector2(localPos.x, localPos.z) * radarScale;
+                
+                // Map world distance to radar UI distance proportionally
+                float distanceWorld = new Vector2(localPos.x, localPos.z).magnitude;
+                float distanceUI = (distanceWorld / radarRange) * radarRadius;
+
+                // Clamp to radar circle edge
+                distanceUI = Mathf.Min(distanceUI, radarRadius);
+
+                // Get direction and apply UI distance
+                Vector2 direction = new Vector2(localPos.x, localPos.z).normalized;
+                Vector2 radarPos = direction * distanceUI;
+
+                dot.transform.localPosition = (Vector3)radarPos;
+
+
 
                 // clamp inside radar circle
                 if (radarPos.magnitude > radarRadius)
@@ -136,14 +144,9 @@ public class RadarSystem : MonoBehaviour
                     radarPos = radarPos.normalized * radarRadius;
                 }
 
-                dot.transform.localPosition = new Vector3(radarPos.x, radarPos.y, 0f);
+                dot.transform.localPosition = (Vector3)radarPos;
 
-                var img = dot.GetComponent<UnityEngine.UI.Image>();
-
-                if (img != null)
-                    img.color = Color.red;
-
-                StartCoroutine(BlipLifetime(dot, 1f, 0.5f));
+                StartCoroutine(BlipLifetime(dot, holdTime, fadeTime));
             }
         }
     }
