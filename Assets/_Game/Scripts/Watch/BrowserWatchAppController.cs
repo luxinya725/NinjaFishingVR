@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 internal sealed class BrowserWatchAppController : IWatchAppController
@@ -34,11 +36,14 @@ internal sealed class BrowserWatchAppController : IWatchAppController
     private Label siteTitle;
     private Label pageBody;
 
-    public BrowserWatchAppController(string appId, WatchScreenRouter router, VisualElement screen)
+    private readonly Action playSelectSound;
+
+    public BrowserWatchAppController(string appId, WatchScreenRouter router, VisualElement screen, Action playSelectSound)
     {
         this.appId = appId;
         this.router = router;
         this.screen = screen;
+        this.playSelectSound = playSelectSound;
     }
 
     public string AppId => appId;
@@ -117,6 +122,7 @@ internal sealed class BrowserWatchAppController : IWatchAppController
     {
         if (evt.currentTarget is VisualElement element && element.userData is int bookmarkIndex)
         {
+            playSelectSound?.Invoke();
             ShowBookmark(bookmarkIndex);
             evt.StopPropagation();
         }

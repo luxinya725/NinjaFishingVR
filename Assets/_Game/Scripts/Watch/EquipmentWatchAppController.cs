@@ -16,6 +16,7 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
     private readonly ModelPreviewSpawner spawner;
     private readonly List<Equipment> buyableEquipment;
     private readonly Action playPurchaseSound;
+    private readonly Action playSelectSound;
 
     private VisualElement buttonStack;
     private VisualElement previewSlot;
@@ -30,7 +31,8 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
         RenderTexture renderTexture,
         ModelPreviewSpawner spawner,
         List<Equipment> buyableEquipment,
-        Action playPurchaseSound
+        Action playPurchaseSound,
+        Action playSelectSound
     )
     {
         this.appId = appId;
@@ -41,6 +43,7 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
         this.spawner = spawner;
         this.buyableEquipment = buyableEquipment;
         this.playPurchaseSound = playPurchaseSound;
+        this.playSelectSound = playSelectSound;
     }
 
     public string AppId => appId;
@@ -128,6 +131,7 @@ internal sealed class EquipmentWatchAppController : IWatchAppController
         }
 
         Debug.Log($"[Carousel] Selected equipment {equipment.name}");
+        playSelectSound?.Invoke();
         currentSelectedItem = equipment;
 
         if (previewSlot != null && renderTexture != null)

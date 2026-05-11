@@ -18,6 +18,8 @@ internal sealed class CollectionBookWatchAppController : IWatchAppController
     private readonly IReadOnlyList<WatchHomeCarousel.FishIconSet> fishIcons;
     private readonly bool allowFallbackToCatchLog;
 
+    private readonly Action playSelectSound;
+
     private CollectionBook collectionBook;
     private Inventory inventory;
     private Label collectionProgressLabel;
@@ -38,7 +40,8 @@ internal sealed class CollectionBookWatchAppController : IWatchAppController
         Func<CollectionBook> collectionBookProvider,
         Func<Inventory> inventoryProvider,
         IReadOnlyList<WatchHomeCarousel.FishIconSet> fishIcons,
-        bool allowFallbackToCatchLog
+        bool allowFallbackToCatchLog,
+        Action playSelectSound
     )
     {
         this.appId = appId;
@@ -49,6 +52,7 @@ internal sealed class CollectionBookWatchAppController : IWatchAppController
         this.inventoryProvider = inventoryProvider;
         this.fishIcons = fishIcons;
         this.allowFallbackToCatchLog = allowFallbackToCatchLog;
+        this.playSelectSound = playSelectSound;
     }
 
     public string AppId => appId;
@@ -197,6 +201,8 @@ internal sealed class CollectionBookWatchAppController : IWatchAppController
 
     private void ShowFishCodex(CollectionBook.EntrySnapshot entry)
     {
+        playSelectSound?.Invoke();
+        
         if (collectionBook != null)
         {
             collectionBook.MarkEntryViewedInCollectionBook(entry.Name);

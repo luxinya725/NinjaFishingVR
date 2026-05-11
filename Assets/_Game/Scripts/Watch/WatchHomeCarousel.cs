@@ -37,6 +37,7 @@ public partial class WatchHomeCarousel : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private SoundDefinition watchStart;
     [SerializeField] private SoundDefinition watchClick;
+    [SerializeField] private SoundDefinition watchSelect;
     [SerializeField] private SoundDefinition watchScroll;
     [SerializeField] private SoundDefinition watchBack;
     [SerializeField] private SoundDefinition watchEnd;
@@ -186,7 +187,8 @@ public partial class WatchHomeCarousel : MonoBehaviour
                 ResolveCollectionBook,
                 ResolveInventory,
                 fishIcons,
-                allowCollectionBookFallbackToCatchLog
+                allowCollectionBookFallbackToCatchLog,
+                PlaySelectSound
             );
         }
 
@@ -200,7 +202,8 @@ public partial class WatchHomeCarousel : MonoBehaviour
                 renderTexture,
                 spawner,
                 buyableEquipment,
-                PlayMoneySound
+                PlayMoneySound,
+                PlaySelectSound
             );
             return equipmentAppController;
         }
@@ -212,7 +215,7 @@ public partial class WatchHomeCarousel : MonoBehaviour
 
         if (app.Kind == WatchAppKind.Browser || app.Id == BrowserAppId)
         {
-            return new BrowserWatchAppController(app.Id, screenRouter, appScreen);
+            return new BrowserWatchAppController(app.Id, screenRouter, appScreen, PlaySelectSound);
         }
 
         return new GenericWatchAppController(app, screenRouter, appScreen);
@@ -471,6 +474,11 @@ public partial class WatchHomeCarousel : MonoBehaviour
     private void PlayMoneySound()
     {
         PlayClip(watchMoney);
+    }
+
+    private void PlaySelectSound()
+    {
+        PlayClip(watchSelect);
     }
 
 }
