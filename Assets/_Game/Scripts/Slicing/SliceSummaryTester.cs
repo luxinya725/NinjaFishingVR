@@ -18,12 +18,12 @@ public class SliceSummaryTester : MonoBehaviour
     [SerializeField] private SliceMoneyCalculator moneyCalculator;
     [SerializeField] private SliceSummaryUI summaryUI;
 
-    [Header("Fake Previous Balance")]
-    [SerializeField] private float previousBalance = 250f;
+    // [Header("Fake Previous Balance")]
+    // [SerializeField] private float previousBalance = 250f;
 
-    [Header("Test Cut Quality")]
-    [Range(0f, 2f)]
-    [SerializeField] private float testCutQuality = 0.85f;
+    // [Header("Test Cut Quality")]
+    // [Range(0f, 2f)]
+    // [SerializeField] private float testCutQuality = 0.85f;
 
     [ContextMenu("TEST/Generate Fake Summary")]
     public void GenerateFakeSummary()

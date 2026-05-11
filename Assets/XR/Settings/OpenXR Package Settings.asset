@@ -253,17 +253,17 @@ MonoBehaviour:
   - {fileID: -6544997253216523274}
   - {fileID: -8072378460152974638}
   - {fileID: 5379758597413487358}
-  - {fileID: -217683119725056819}
+  - {fileID: -5480558860352034616}
   - {fileID: 2031613201201905682}
   - {fileID: -6212524485949347191}
   - {fileID: -8730833955535481711}
   - {fileID: 1466933431552711436}
   - {fileID: -2961003166172863637}
-  - {fileID: -3405367744923718883}
+  - {fileID: 7604993059011293588}
   - {fileID: -9201394453661368986}
   - {fileID: 3840482889336929942}
   - {fileID: 5840425664406855018}
-  - {fileID: -405612794202550183}
+  - {fileID: 2605414419349038062}
   - {fileID: 5966803019211909213}
   - {fileID: -6701367210729918212}
   - {fileID: -7964684857216336607}
@@ -276,10 +276,10 @@ MonoBehaviour:
   - {fileID: 3233255170462279547}
   - {fileID: 9120548869203837338}
   - {fileID: 4744296258746548633}
-  - {fileID: 7789865653293098679}
+  - {fileID: 2862915435405937566}
   - {fileID: 584549981288618432}
   - {fileID: -2881630755260986917}
-  - {fileID: 4551173268035480466}
+  - {fileID: -8426391745052422879}
   - {fileID: 3822710896110136086}
   - {fileID: 6596492414193875691}
   - {fileID: 6165301233732526865}
@@ -1567,7 +1567,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6096094d69d82cc40947df806f66ab34, type: 3}
   m_Name: OpenXRCompositionLayersFeature Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.CompositionLayers.OpenXRCompositionLayersFeature
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Composition Layers Support
   version: 1.0.0
   featureIdInternal: com.unity.openxr.feature.compositionlayers

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using Unity.XR.CoreUtils;
-using UnityEditor.Experimental.GraphView;
 
 // This is a horrible script that my good friend cooked up
 // I'm a terrible person for allowing this messy script
@@ -171,7 +170,7 @@ public class SwordSequenceController : MonoBehaviour
         SetBehaviours(enableAtMaxDarkness, true);
         SetBehaviours(moveAndTurnLocomotion, false);
 
-        OneShotAudioManager.instance.PlayClip(audioBuildUp, coolerTransform.position);
+        OneShotAudioManager.instance.PlayClip(audioBuildUp, coolerTransform.position, soundName:"audioBuildUp");
         yield return new WaitForSecondsRealtime(audioBuildUp.clip.length);
 
         // Restore back to normal.
