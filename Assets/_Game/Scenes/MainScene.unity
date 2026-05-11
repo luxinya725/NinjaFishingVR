@@ -1711,6 +1711,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 566473651}
     - target: {fileID: 2752995774538169512, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: watchMoney.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 4156c57170eb14d20b437c3bb974c1f2, type: 3}
+    - target: {fileID: 2752995774538169512, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      propertyPath: watchMoney.volume
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752995774538169512, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
       propertyPath: buyableEquipment.Array.data[0].uiModel
       value: 
       objectReference: {fileID: 778278154}
