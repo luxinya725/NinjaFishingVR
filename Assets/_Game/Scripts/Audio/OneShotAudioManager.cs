@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class OneShotAudioManager : MonoBehaviour {
+public class OneShotAudioManager : MonoBehaviour
+{
     public static OneShotAudioManager instance;
 
     [SerializeField] private AudioSource soundFXPrefab;
     [SerializeField] private AudioMixerGroup sfxGroup;
-    [SerializeField] private int maxPolyphony = 2;
+    [SerializeField] private int maxPolyphony = 20;
 
     private void Awake()
     {
@@ -21,7 +22,7 @@ public class OneShotAudioManager : MonoBehaviour {
         if (transform.childCount >= maxPolyphony) { return; }
         // Spawn GameObject
         AudioSource source = Instantiate(soundFXPrefab, position, Quaternion.identity, transform);
-        
+
         // Assign the AudioClip and volume
         source.clip = sound.clip;
         source.volume = sound.volume * volumeMultiplier;
