@@ -1798,7 +1798,10 @@ PrefabInstance:
     - {fileID: 5030488747237708033, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2030788191354292353, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1021930487}
   m_SourcePrefab: {fileID: 100100000, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
 --- !u!1001 &751759605
 PrefabInstance:
@@ -2398,6 +2401,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcf25bd21cbf64bc2af7f96954bf3b21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
+--- !u!1 &1021930479 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2030788191354292353, guid: 7dd3e572827b1f44ea3b2edfd77b78a9, type: 3}
+  m_PrefabInstance: {fileID: 723783776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1021930487
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021930479}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.8, y: 10.24, z: 0.01}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1034338478
 GameObject:
   m_ObjectHideFlags: 0
@@ -2640,6 +2669,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 500903191}
     - target: {fileID: 2824391351878537554, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: audioSplat.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 045fd7ab5e3cc40beb115278ff128dc4, type: 3}
+    - target: {fileID: 2824391351878537554, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
       propertyPath: audioThrow.clip
       value: 
       objectReference: {fileID: 8300000, guid: a2b63bc4ed93746208547898e633a251, type: 3}
@@ -2659,6 +2692,10 @@ PrefabInstance:
       propertyPath: audioBuildUp.clip
       value: 
       objectReference: {fileID: 8300000, guid: 25da18734f1b41d41a48b5cfcf5684f6, type: 3}
+    - target: {fileID: 2824391351878537554, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: audioSplat.volume
+      value: 0.798
+      objectReference: {fileID: 0}
     - target: {fileID: 2824391351878537554, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
       propertyPath: audioThrow.volume
       value: 0.483
@@ -2730,6 +2767,38 @@ PrefabInstance:
     - target: {fileID: 8372725271943658018, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
       propertyPath: m_LocalPosition.y
       value: 59.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493074099173881821, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: priceTable.Array.data[0].price
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493074099173881821, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: priceTable.Array.data[1].price
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493074099173881821, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: priceTable.Array.data[2].price
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493074099173881821, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: priceTable.Array.data[3].price
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493074099173881821, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: priceTable.Array.data[4].price
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493074099173881821, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: priceTable.Array.data[5].price
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493074099173881821, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: priceTable.Array.data[6].price
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493074099173881821, guid: 30a222a9f0760f346a8e81d1253b50db, type: 3}
+      propertyPath: priceTable.Array.data[7].price
+      value: 300
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

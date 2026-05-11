@@ -190,6 +190,8 @@ public class SwordSequenceController : MonoBehaviour
             sceneDarkener.SetDarkness(0f);
 
         ApplyTimeScale(1f);
+        OneShotAudioManager.instance.PlayClip(audioSplat, coolerTransform.position);
+
         // SetHullRigidbodiesKinematic(false);
         TurnOnGravityOnChildren(fishSpawnPoint3.gameObject);
         SetBehaviours(enableAtMaxDarkness, true);
