@@ -166,7 +166,10 @@ public class EzySliceFishSlicer : MonoBehaviour
     SetupHull(lowerHull, meshObject.transform, -splitForceDirection, parsed_fish_type);
 
     // Success on creating hull :D count that!
-    SliceCounter.counter.UpdateCount(parsed_fish_type);
+    if (SliceCounter.counter != null)
+    {
+      SliceCounter.counter.UpdateCount(parsed_fish_type);
+    }
 
     SlicingFishMarkerAll slicingMarker = rootObject.GetComponent<SlicingFishMarkerAll>();
 
