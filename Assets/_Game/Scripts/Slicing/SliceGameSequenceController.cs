@@ -40,6 +40,10 @@ public class SwordSequenceController : MonoBehaviour
     [SerializeField] private FishSpawnerAir fishSpawnPoint;
     [SerializeField] private FishSpawner fishSpawnPoint2;
     [SerializeField] private FishSpawnerAll fishSpawnPoint3;
+
+    [Header("Summarizer")]
+    [SerializeField] private SliceSummaryUI summaryUI;
+
     public bool ThrowDetected = false;
 
     // other random stuff
@@ -148,7 +152,7 @@ public class SwordSequenceController : MonoBehaviour
         if (fishSpawnPoint3 != null)
         {
             fishSpawnPoint3.StartSpawning();
-
+            SliceCounter.counter.StartCount();
             yield return new WaitUntil(() => fishSpawnPoint3.isSlowingDown);
         }
 
@@ -201,6 +205,12 @@ public class SwordSequenceController : MonoBehaviour
         SetBehaviours(moveAndTurnLocomotion, true);
 
         running = false;
+        SliceCounter.counter.StopCount();
+
+        summaryUI.gameObject.SetActive(true);
+        summaryUI.Refresh();
+        yield return new WaitForSeconds(10f);
+        summaryUI.gameObject.SetActive(false);
     }
     private void ReleaseHeldObjects()
     {

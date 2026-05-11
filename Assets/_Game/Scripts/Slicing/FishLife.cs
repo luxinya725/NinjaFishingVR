@@ -1,8 +1,10 @@
+using System.Runtime.Serialization;
 using UnityEngine;
 
 public class FishLife : MonoBehaviour
 {
     private float createdTime;
+    public HologramProjector.FishType fishType;
 
     private void Awake()
     {

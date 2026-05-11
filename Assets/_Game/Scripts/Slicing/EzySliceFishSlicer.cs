@@ -1,5 +1,6 @@
 using UnityEngine;
 using EzySlice;
+using System;
 using System.Collections.Generic;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
@@ -82,6 +83,7 @@ public class EzySliceFishSlicer : MonoBehaviour
   private void TrySlice(Collider other)
   {
     if (!grabInteractable.isSelected) { return; }
+    HologramProjector.FishType parsed_fish_type = HologramProjector.FishType.None;
 
     if (other == null)
       return;
@@ -95,11 +97,19 @@ public class EzySliceFishSlicer : MonoBehaviour
 
     // Make sure it's a caught fish
     FishCompetitor fish = rootObject.GetComponent<FishCompetitor>();
-    if (fish != null && !fish.IsSliceable) { return; }
+    if (fish != null && !fish.IsSliceable)
+    {
+      return;
+    }
+    else if (fish != null)
+    {
+      parsed_fish_type = (HologramProjector.FishType)Enum.Parse(typeof(HologramProjector.FishType), fish.fishName);
+    }
 
     // Make sure cooldown has been reached before enable slicing
     FishLife lifetime = rootObject.GetComponent<FishLife>();
     if (lifetime != null && !lifetime.SliceCoolDownReached(sliceCooldown)) { return; }
+    else if (lifetime != null) { parsed_fish_type = lifetime.fishType; }
 
     int rootId = rootObject.GetInstanceID();
     if (slicedRoots.Contains(rootId))
@@ -152,10 +162,13 @@ public class EzySliceFishSlicer : MonoBehaviour
       ? swingDirection.normalized
       : transform.forward;
 
-    SetupHull(upperHull, meshObject.transform, splitForceDirection);
-    SetupHull(lowerHull, meshObject.transform, -splitForceDirection);
+    SetupHull(upperHull, meshObject.transform, splitForceDirection, parsed_fish_type);
+    SetupHull(lowerHull, meshObject.transform, -splitForceDirection, parsed_fish_type);
 
-    SlicingFishMarker slicingMarker = rootObject.GetComponent<SlicingFishMarker>();
+    // Success on creating hull :D count that!
+    SliceCounter.counter.UpdateCount(parsed_fish_type);
+
+    SlicingFishMarkerAll slicingMarker = rootObject.GetComponent<SlicingFishMarkerAll>();
 
     if (fish != null && Inventory.storage != null)
     {
@@ -186,7 +199,7 @@ public class EzySliceFishSlicer : MonoBehaviour
     // Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
   }
 
-  private void SetupHull(GameObject hullObject, Transform sourceTransform, Vector3 forceDirection)
+  private void SetupHull(GameObject hullObject, Transform sourceTransform, Vector3 forceDirection, HologramProjector.FishType fishname)
   {
     if (hullObject == null)
       return;
@@ -211,12 +224,13 @@ public class EzySliceFishSlicer : MonoBehaviour
     if (rb == null)
       rb = hullObject.AddComponent<Rigidbody>();
 
-    rb.isKinematic = true;
+    // rb.isKinematic = true;
     rb.linearVelocity = Vector3.zero;
     rb.angularVelocity = Vector3.zero;
     // rb.AddForce(forceDirection * explosionForce + Vector3.up * upwardForce, ForceMode.Impulse);
 
-    hullObject.AddComponent<FishLife>();
+    var fishlife = hullObject.AddComponent<FishLife>();
+    fishlife.fishType = fishname;
     // Destroy(hullObject, destroyAfterSeconds);
   }
 }
