@@ -470,7 +470,7 @@ public partial class WatchHomeCarousel : MonoBehaviour
 
     private void PlayMoneySound()
     {
-        PlayClip(watchMoney?.clip != null ? watchMoney : watchClick);
+        PlayClip(watchMoney);
     }
 
 }
