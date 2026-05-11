@@ -43,6 +43,7 @@ public class TutorialManager : MonoBehaviour
 
     [Header("UI References")]
     [SerializeField] private GameObject tutorialPanel;
+    [SerializeField] private Transform tutorialCanvasRoot;
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text bodyText;
     [SerializeField] private Image stepImage;
@@ -107,6 +108,7 @@ public class TutorialManager : MonoBehaviour
         tutorialPanel.SetActive(showTutorial);
         if (!showTutorial)
         {
+            DestroyTutorialCanvasRoot();
             gameObject.SetActive(false);
             return;
         }
@@ -621,5 +623,24 @@ public class TutorialManager : MonoBehaviour
     private IEnumerator FadeOut()
     {
         yield return Fade(1f, 0f);
+        textTransitionCoroutine = null;
+        DestroyTutorialCanvasRoot();
+    }
+
+    private void DestroyTutorialCanvasRoot()
+    {
+        if (activeTutorial == this)
+        {
+            activeTutorial = null;
+        }
+
+        GameObject rootObject = tutorialCanvasRoot != null
+            ? tutorialCanvasRoot.gameObject
+            : tutorialPanel;
+
+        if (rootObject != null)
+        {
+            Destroy(rootObject);
+        }
     }
 }
