@@ -37,7 +37,7 @@ public class SliceMoneyCalculator : MonoBehaviour
     [SerializeField] private List<FishPriceEntry> priceTable = new List<FishPriceEntry>();
 
     [Header("Multipliers")]
-    [SerializeField] private float cutQuality = 1f;
+    [SerializeField] private float cutQuality = 1;
 
     public float CutQuality => cutQuality;
 
@@ -69,6 +69,7 @@ public class SliceMoneyCalculator : MonoBehaviour
         {
             previousBalance = previousBalance
         };
+        cutQuality = Inventory.storage.katana.minigameEnhancer;
         foreach (var kvp in SliceCounter.counter.GetAllCounts())
         {
             int count = kvp.Value;
