@@ -342,14 +342,3 @@ public class SlicingFishMarker : MonoBehaviour
     }
   }
 }
-
-public class FishLife : MonoBehaviour
-{
-  private void OnCollisionEnter(Collision collision)
-  {
-    if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Water"))
-    {
-      Destroy(gameObject);
-    }
-  }
-}

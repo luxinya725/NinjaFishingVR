@@ -1,5 +1,6 @@
 using UnityEngine;
 using EzySlice;
+using System;
 using System.Collections.Generic;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
@@ -15,6 +16,8 @@ public class EzySliceFishSlicer : MonoBehaviour
   public float explosionForce = 3f;
   public float upwardForce = 1f;
   public float destroyAfterSeconds = 4f;
+  // How long to wait after FishLife object is spawned before it can be sliced in seconds
+  public float sliceCooldown = 0.5f;
 
   private Vector3 lastTipPosition;
   private Vector3 lastBasePosition;
@@ -80,6 +83,7 @@ public class EzySliceFishSlicer : MonoBehaviour
   private void TrySlice(Collider other)
   {
     if (!grabInteractable.isSelected) { return; }
+    HologramProjector.FishType parsed_fish_type = HologramProjector.FishType.None;
 
     if (other == null)
       return;
@@ -91,8 +95,21 @@ public class EzySliceFishSlicer : MonoBehaviour
     if (!rootObject.CompareTag("Fish"))
       return;
 
+    // Make sure it's a caught fish
     FishCompetitor fish = rootObject.GetComponent<FishCompetitor>();
-    if (!fish.IsSliceable) { return; }
+    if (fish != null && !fish.IsSliceable)
+    {
+      return;
+    }
+    else if (fish != null)
+    {
+      parsed_fish_type = (HologramProjector.FishType)Enum.Parse(typeof(HologramProjector.FishType), fish.fishName);
+    }
+
+    // Make sure cooldown has been reached before enable slicing
+    FishLife lifetime = rootObject.GetComponent<FishLife>();
+    if (lifetime != null && !lifetime.SliceCoolDownReached(sliceCooldown)) { return; }
+    else if (lifetime != null) { parsed_fish_type = lifetime.fishType; }
 
     int rootId = rootObject.GetInstanceID();
     if (slicedRoots.Contains(rootId))
@@ -145,10 +162,16 @@ public class EzySliceFishSlicer : MonoBehaviour
       ? swingDirection.normalized
       : transform.forward;
 
-    SetupHull(upperHull, meshObject.transform, splitForceDirection);
-    SetupHull(lowerHull, meshObject.transform, -splitForceDirection);
+    SetupHull(upperHull, meshObject.transform, splitForceDirection, parsed_fish_type);
+    SetupHull(lowerHull, meshObject.transform, -splitForceDirection, parsed_fish_type);
 
-    SlicingFishMarker slicingMarker = rootObject.GetComponent<SlicingFishMarker>();
+    // Success on creating hull :D count that!
+    if (SliceCounter.counter != null)
+    {
+      SliceCounter.counter.UpdateCount(parsed_fish_type);
+    }
+
+    SlicingFishMarkerAll slicingMarker = rootObject.GetComponent<SlicingFishMarkerAll>();
 
     if (fish != null && Inventory.storage != null)
     {
@@ -167,18 +190,26 @@ public class EzySliceFishSlicer : MonoBehaviour
 
     OneShotAudioManager.instance.PlayVariation(splatAudio, transform.position);
     TutorialManager.NotifyFishSliced();
-    fish.Slice();
+    if (fish != null)
+    {
+      fish.Slice();
+    }
+    else
+    {
+      Destroy(rootObject);
+    }
+
     // Debug.Log($"[EzySliceFishSlicer] Fish sliced successfully: {rootObject.name}");
   }
 
-  private void SetupHull(GameObject hullObject, Transform sourceTransform, Vector3 forceDirection)
+  private void SetupHull(GameObject hullObject, Transform sourceTransform, Vector3 forceDirection, HologramProjector.FishType fishname)
   {
     if (hullObject == null)
       return;
 
     // Prevent freshly sliced halves from being sliced again while they are still
     // overlapping the blade trigger, which was causing recursive fragmentation.
-    hullObject.tag = "Untagged";
+    hullObject.tag = "Fish";
 
     // EzySlice creates a fresh GameObject at root, so re-apply the source mesh's
     // world transform to keep the halves where the fish was cut.
@@ -196,10 +227,13 @@ public class EzySliceFishSlicer : MonoBehaviour
     if (rb == null)
       rb = hullObject.AddComponent<Rigidbody>();
 
+    // rb.isKinematic = true;
     rb.linearVelocity = Vector3.zero;
     rb.angularVelocity = Vector3.zero;
-    rb.AddForce(forceDirection * explosionForce + Vector3.up * upwardForce, ForceMode.Impulse);
+    // rb.AddForce(forceDirection * explosionForce + Vector3.up * upwardForce, ForceMode.Impulse);
 
-    Destroy(hullObject, destroyAfterSeconds);
+    var fishlife = hullObject.AddComponent<FishLife>();
+    fishlife.fishType = fishname;
+    // Destroy(hullObject, destroyAfterSeconds);
   }
 }

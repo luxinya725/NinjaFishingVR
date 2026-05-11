@@ -1,0 +1,21 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Game/UI/UIElements/styles/SliceSummary.uss?fileID=7433441132597879392&amp;guid=05499fdd892d2b64ca9c5b6e44469e50&amp;type=3#SliceSummary"/>
+    <ui:VisualElement name="Root" class="slice-summary-root" style="-unity-material: url(&quot;project://database/Assets/AlexHologram%201.shadergraph?fileID=-876546973899608171&amp;guid=2032c98351081ab4dbfb08e1d080cb09&amp;type=3#AlexHologram 1&quot;);">
+        <ui:VisualElement name="Background" picking-mode="Ignore" class="slice-summary-bg" style="background-image: url(&quot;project://database/Assets/_Game/Textures/Manual/popup_empty.png?fileID=2800000&amp;guid=7945cf8ec0e6b3c48ab636d64b1d50af&amp;type=3#popup_empty&quot;);"/>
+        <ui:VisualElement name="Card" class="slice-summary-card" style="-unity-material: url(&quot;&quot;);">
+            <ui:Label text="Slice Earnings" class="slice-summary-title"/>
+            <ui:Label text="# pieces × price × cut quality = payout" class="slice-summary-explainer"/>
+            <ui:VisualElement name="RowsContainer" class="slice-summary-rows"/>
+            <ui:VisualElement class="slice-summary-footer">
+                <ui:VisualElement class="footer-row">
+                    <ui:Label text="Total earned" class="footer-label"/>
+                    <ui:Label name="TotalEarnedValue" text="0.00" class="footer-value"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="footer-row">
+                    <ui:Label text="New balance" class="footer-label"/>
+                    <ui:Label name="NewBalanceValue" text="0.00" class="footer-value"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
