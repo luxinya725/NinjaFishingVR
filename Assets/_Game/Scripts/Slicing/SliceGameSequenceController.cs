@@ -13,7 +13,8 @@ public class SwordSequenceController : MonoBehaviour
     [Header("Rig")]
     [SerializeField] private XROrigin xrOrigin;
     [SerializeField] private Transform teleportDestination;
-    [SerializeField] private Transform coolerTransform;
+    [SerializeField] private CoolerAnimation cooler;
+    private Transform coolerTransform;
 
     [Header("Visuals")]
     [SerializeField] private ScreenFadeOverlay fadeOverlay;
@@ -56,6 +57,7 @@ public class SwordSequenceController : MonoBehaviour
 
     private void Awake()
     {
+        coolerTransform = cooler.transform;
         originalFixedDeltaTime = Time.fixedDeltaTime;
         if (fadeOverlay != null)
             fadeOverlay.SetAlpha(0f);
@@ -121,7 +123,7 @@ public class SwordSequenceController : MonoBehaviour
 
         // Spit out the fish
         int count = availableFishPrefabList.Count;
-
+        cooler.Hide();
         for (int i = 0; i < count; i++)
         {
             FishCompetitor fish = Instantiate(availableFishPrefabList[i], coolerTransform.position, Quaternion.identity);
@@ -136,7 +138,7 @@ public class SwordSequenceController : MonoBehaviour
         {
             yield return null;
         }
-
+        cooler.Show();
         // Let the fish fall
         if (fishSpawnPoint3 != null)
         {
