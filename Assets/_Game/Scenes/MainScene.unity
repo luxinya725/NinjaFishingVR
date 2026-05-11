@@ -2832,6 +2832,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5759029794890654843, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
+      propertyPath: destroyAfterSeconds
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 6415812108477084738, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
       propertyPath: m_Name
       value: KatanaBase

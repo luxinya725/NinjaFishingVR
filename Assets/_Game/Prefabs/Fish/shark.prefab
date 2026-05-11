@@ -126,7 +126,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_Name
-      value: shark
+      value: Shark
       objectReference: {fileID: 0}
     - target: {fileID: 17965221408114545, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_TagString
@@ -160,6 +160,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.816
       objectReference: {fileID: 0}
+    - target: {fileID: 6502409041828686792, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: d6f2bd25faea8b74fb937defed32621d, type: 3}
+    - target: {fileID: 6502409041828686792, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 8d033403d92031d49b1796d5f1d3e0ca, type: 2}
     - target: {fileID: 6692285556455253840, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

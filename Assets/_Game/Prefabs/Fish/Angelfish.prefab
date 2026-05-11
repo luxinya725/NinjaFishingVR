@@ -32,6 +32,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.0745
       objectReference: {fileID: 0}
+    - target: {fileID: 6502409041828686792, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 3481d66875052164fa1eeb67c66399b4, type: 3}
+    - target: {fileID: 6502409041828686792, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 6ca59063d21fcf5419c51ee07fc621f4, type: 2}
     - target: {fileID: 6692285556455253840, guid: 6c7c43978e94c5f439862afd319eb990, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
