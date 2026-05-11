@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class FishSpawnerAll : MonoBehaviour
 {
-    [SerializeField] private float spawnedFishLifetime = 30f;
+    [SerializeField] private float spawnedFishLifetime = 20f;
 
     [Header("Fall controls")]
     [SerializeField] private Transform startStoppingHeight;
     [SerializeField] private Transform TargetHeight;
-    [SerializeField] private float stopDuration = 1f;
+    public float stopDuration = 1f;
     [SerializeField] private float normalFallSpeed = 5f;
 
     [Header("Spawn controls")]

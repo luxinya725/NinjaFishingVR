@@ -402,7 +402,19 @@ MonoBehaviour:
       m_Calls: []
   m_Activated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: SwordSequenceController, Assembly-CSharp
+        m_MethodName: StartSequenceFromTrigger
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_Deactivated:
     m_PersistentCalls:
       m_Calls: []
@@ -474,7 +486,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6415812108477084738}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41de61f70fdece74e8f0fe1a9faecdc1, type: 3}
   m_Name: 
@@ -498,7 +510,8 @@ MonoBehaviour:
   minSliceSpeed: 0.2
   explosionForce: 2
   upwardForce: 1
-  destroyAfterSeconds: 1
+  destroyAfterSeconds: 5
+  sliceCooldown: 0.5
   swooshAudio:
     audioClips:
     - {fileID: 8300000, guid: f4393d72484c74c808708091d1fa1d46, type: 3}

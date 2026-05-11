@@ -8,17 +8,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1163705098970460060, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2972601523674816319, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2972601523674816319, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2972601523674816319, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2972601523674816319, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartSequenceFromTrigger
+      objectReference: {fileID: 0}
+    - target: {fileID: 2972601523674816319, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SwordSequenceController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2972601523674816319, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
+      propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3488830638890230973, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 435.8268
       objectReference: {fileID: 0}
     - target: {fileID: 3488830638890230973, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 29.6135
       objectReference: {fileID: 0}
     - target: {fileID: 3488830638890230973, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 508.5349
       objectReference: {fileID: 0}
     - target: {fileID: 3488830638890230973, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
       propertyPath: m_LocalRotation.w
@@ -90,7 +118,11 @@ PrefabInstance:
       objectReference: {fileID: 4744851087849173851}
     - target: {fileID: 6415812108477084738, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
       propertyPath: m_Name
-      value: KatanaSilv
+      value: KatanaSilver
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415812108477084738, guid: 038bdc9b6649244399e901d4b6ca71ae, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

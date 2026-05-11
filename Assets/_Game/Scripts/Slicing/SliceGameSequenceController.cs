@@ -30,12 +30,6 @@ public class SwordSequenceController : MonoBehaviour
     [SerializeField] private float restoreDuration = 2f;
     [SerializeField] private float slowestTimeScale = 0.2f;
 
-    [Header("ThrowDetection")]
-    [SerializeField] private HandChecker swordGrabTracker;
-    public Transform LeftHand;
-    public Transform RightHand;
-    public FishThrowDetector fishThrowDetector;
-
     [Header("Spawnpoint")]
     [SerializeField] private FishSpawnerAir fishSpawnPoint;
     [SerializeField] private FishSpawner fishSpawnPoint2;
@@ -43,6 +37,14 @@ public class SwordSequenceController : MonoBehaviour
 
     [Header("Summarizer")]
     [SerializeField] private SliceSummaryUI summaryUI;
+
+    [Header("Audio")]
+    [SerializeField] private SoundDefinition audioThrow;
+    [SerializeField] private SoundDefinition audioSplat;
+    [SerializeField] private SoundDefinition audioBeginSlicing;
+    [SerializeField] private SoundDefinition audioBuildUp;
+    [SerializeField] private SoundDefinition audioBreath;
+
 
     public bool ThrowDetected = false;
 
@@ -57,6 +59,10 @@ public class SwordSequenceController : MonoBehaviour
         originalFixedDeltaTime = Time.fixedDeltaTime;
         if (fadeOverlay != null)
             fadeOverlay.SetAlpha(0f);
+
+        // Override the durations so audio will match
+        fishSpawnPoint3.stopDuration = audioBreath.clip.length;
+        darkenDuration = audioBreath.clip.length;
 
     }
     private void Update()
@@ -108,53 +114,37 @@ public class SwordSequenceController : MonoBehaviour
 
         SetBehaviours(moveAndTurnLocomotion, false);
 
-        // Decide which hand is free.
-        Transform freeHand;
-        string katanaHand = swordGrabTracker.GetHandName();
-
-        if (katanaHand == "left")
-        {
-            freeHand = RightHand;
-        }
-        else if (katanaHand == "right")
-        {
-            freeHand = LeftHand;
-        }
-        else
-        {
-            Debug.LogError("Couldn't find free hand, skipping throw scene.");
-            freeHand = null;
-        }
-
-        if (freeHand == null)
-        {
-            running = false;
-            yield break;
-        }
-
-        // Step 1: instantiate held objects while the screen is still black.
-        yield return StartCoroutine(SpawnHoldThenThrow(freeHand));
-
         // Fade back in.
         if (fadeOverlay != null)
             yield return fadeOverlay.Fade(1f, 0f, blinkDuration);
 
-        // Only now start tracking the throw.
-        fishThrowDetector.StartTracking(freeHand);
-        yield return new WaitUntil(() => fishThrowDetector.ThrowDetected);
-        Debug.Log("Throw detected!");
-        fishThrowDetector.ResetDetection();
 
-        // Release the held objects once the throw is detected.
-        ReleaseHeldObjects();
-        yield return new WaitForSeconds(1f);
+        // Spit out the fish
+        int count = availableFishPrefabList.Count;
 
+        for (int i = 0; i < count; i++)
+        {
+            FishCompetitor fish = Instantiate(availableFishPrefabList[i], coolerTransform.position, Quaternion.identity);
+            GameObject obj = fish.gameObject;
+
+            var thrown = obj.AddComponent<ThrownPrefab>();
+            thrown.Init();
+            OneShotAudioManager.instance.PlayClip(audioThrow, coolerTransform.position);
+        }
+        // a little cursed, but oh well :)
+        while (FindObjectsByType<ThrownPrefab>(FindObjectsSortMode.None).Length > 0)
+        {
+            yield return null;
+        }
+
+        // Let the fish fall
         if (fishSpawnPoint3 != null)
         {
             fishSpawnPoint3.StartSpawning();
             SliceCounter.counter.StartCount();
             yield return new WaitUntil(() => fishSpawnPoint3.isSlowingDown);
         }
+        OneShotAudioManager.instance.PlayClip(audioBreath, coolerTransform.position);
 
         // Darken the world and slow time together.
         float elapsed = 0f;
@@ -179,8 +169,8 @@ public class SwordSequenceController : MonoBehaviour
         SetBehaviours(enableAtMaxDarkness, true);
         SetBehaviours(moveAndTurnLocomotion, false);
 
-        // TODO: Change to sync with audio
-        yield return new WaitForSecondsRealtime(10f);
+        OneShotAudioManager.instance.PlayClip(audioBuildUp, coolerTransform.position);
+        yield return new WaitForSecondsRealtime(audioBuildUp.clip.length);
 
         // Restore back to normal.
         elapsed = 0f;
@@ -200,7 +190,8 @@ public class SwordSequenceController : MonoBehaviour
             sceneDarkener.SetDarkness(0f);
 
         ApplyTimeScale(1f);
-
+        // SetHullRigidbodiesKinematic(false);
+        TurnOnGravityOnChildren(fishSpawnPoint3.gameObject);
         SetBehaviours(enableAtMaxDarkness, true);
         SetBehaviours(moveAndTurnLocomotion, true);
 
@@ -212,46 +203,36 @@ public class SwordSequenceController : MonoBehaviour
         yield return new WaitForSeconds(10f);
         summaryUI.gameObject.SetActive(false);
     }
-    private void ReleaseHeldObjects()
+    public static void TurnOnGravityOnChildren(GameObject root)
     {
-        for (int i = 0; i < heldObjects.Count; i++)
+        if (root == null)
+            return;
+
+        Rigidbody[] rigidbodies = root.GetComponentsInChildren<Rigidbody>(true);
+
+        foreach (Rigidbody rb in rigidbodies)
         {
-            if (heldObjects[i] != null)
-                heldObjects[i].Release();
+            if (rb.gameObject == root)
+                continue;
+
+            rb.useGravity = true;
         }
-
-        heldObjects.Clear();
     }
+    // public static void SetHullRigidbodiesKinematic(bool isKinematic)
+    // {
+    //     Rigidbody[] rigidbodies = Object.FindObjectsByType<Rigidbody>(
+    //         FindObjectsInactive.Include,
+    //         FindObjectsSortMode.None
+    //     );
 
-    // Manages throwing the fish to the air
-    private readonly List<HeldThenThrow> heldObjects = new List<HeldThenThrow>();
-
-    private IEnumerator SpawnHoldThenThrow(Transform hand)
-    {
-        heldObjects.Clear();
-
-        var availableFishPrefabList = Inventory.storage != null
-            ? Inventory.storage.GetAvailableRawFish()
-            : null;
-
-        if (availableFishPrefabList == null || availableFishPrefabList.Count == 0)
-            yield break;
-
-        int count = availableFishPrefabList.Count;
-
-        for (int i = 0; i < count; i++)
-        {
-            FishCompetitor fish = Instantiate(availableFishPrefabList[i]);
-            GameObject obj = fish.gameObject;
-
-            var held = obj.AddComponent<HeldThenThrow>();
-            held.Init(hand);
-
-            heldObjects.Add(held);
-        }
-
-        yield break;
-    }
+    //     foreach (Rigidbody rb in rigidbodies)
+    //     {
+    //         if (rb.gameObject.name.Contains("_Hull"))
+    //         {
+    //             rb.isKinematic = isKinematic;
+    //         }
+    //     }
+    // }
 
     // Force the player to look somwheter after blink
     public void ForceLookAt(Transform target)
@@ -289,7 +270,6 @@ public class SwordSequenceController : MonoBehaviour
 }
 
 
-// --------------- Warning! Below is a mess I'm too lazy to clean up, proceed at your own caution ------------
 public class ThrownPrefab : MonoBehaviour
 {
     [SerializeField] private float upwardSpeed = 8f;
@@ -352,77 +332,6 @@ public class ThrownPrefab : MonoBehaviour
             rb.angularVelocity = Vector3.zero;
             rb.useGravity = false;
             rb.isKinematic = true;
-        }
-    }
-}
-
-
-// Messsyyyy could also just have created the fish as children but I'm in a rush sooooo
-public class HeldThenThrow : MonoBehaviour
-{
-    private Transform hand;
-    private bool isHeld = true;
-    private Vector3 localOffset;
-
-    private ThrownPrefab thrownPrefab;
-
-    public void Init(Transform handTransform)
-    {
-        hand = handTransform;
-
-        // random offset so they don't overlap perfectly
-        localOffset = Random.insideUnitSphere * 0.15f;
-
-        // prepare thrown behaviour but don't activate yet
-        thrownPrefab = gameObject.AddComponent<ThrownPrefab>();
-        thrownPrefab.enabled = false;
-
-        DisableAllColliders();
-        DisableAllBehavioursExceptSelf();
-        DisableRigidbodies();
-    }
-
-    private void Update()
-    {
-        if (!isHeld || hand == null)
-            return;
-
-        // follow hand
-        transform.position = hand.position + hand.TransformDirection(localOffset);
-        transform.rotation = hand.rotation;
-    }
-
-    public void Release()
-    {
-        isHeld = false;
-
-        transform.parent = null;
-
-        thrownPrefab.enabled = true;
-        thrownPrefab.Init();
-    }
-
-    private void DisableAllColliders()
-    {
-        foreach (var col in GetComponentsInChildren<Collider>())
-            col.enabled = false;
-    }
-
-    private void DisableAllBehavioursExceptSelf()
-    {
-        foreach (var b in GetComponentsInChildren<MonoBehaviour>())
-        {
-            if (b != this && !(b is ThrownPrefab))
-                b.enabled = false;
-        }
-    }
-
-    private void DisableRigidbodies()
-    {
-        foreach (var rb in GetComponentsInChildren<Rigidbody>())
-        {
-            rb.isKinematic = true;
-            rb.useGravity = false;
         }
     }
 }
