@@ -5,6 +5,7 @@ public class FishLife : MonoBehaviour
 {
     private float createdTime;
     public HologramProjector.FishType fishType;
+    private float lifetime = 15f;
 
     private void Awake()
     {
@@ -26,6 +27,11 @@ public class FishLife : MonoBehaviour
     {
         // Destroy if the fish slips through the terrain
         if (transform.position.y < 0)
+        {
+            Destroy(gameObject);
+        }
+        // Destroy it after some time if the collider didn't >:(
+        if (Time.unscaledTime - createdTime >= lifetime)
         {
             Destroy(gameObject);
         }
